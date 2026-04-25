@@ -97,8 +97,8 @@ public class IKLegs : MonoBehaviour
 
     private void Awake()
     {
-        AbdomenSpring = new SpringVec3(0.12f, 0.5f, 0.5f, Vector3.zero, 5.0f);
-        ChestSpring = new SpringVec3(0.25f, 0.5f, 0.5f, Vector3.zero, 3.0f);
+        AbdomenSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
+        ChestSpring = new SpringVec3(0.75f, 0.5f, 0.6f, Vector3.zero, 6.0f);
         CamPosSpring = new SpringVec3(0.5f, 0.5f, 0.5f, Vector3.zero, 3.0f);
 
         controls = new PlayerControls();
