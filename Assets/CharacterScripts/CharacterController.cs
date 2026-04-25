@@ -1,0 +1,262 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class IKLegs : MonoBehaviour
+{
+    [Header("IK Legs")]
+
+    [SerializeField] private GameObject Hip;
+    [SerializeField] private GameObject InnerUpperLeg;
+    [SerializeField] private GameObject InnerLowerLeg;
+    [SerializeField] private GameObject InnerAnkleL;
+    [SerializeField] private GameObject InnerAnkleR;
+    [SerializeField] private GameObject OuterUpperLeg;
+    [SerializeField] private GameObject OuterLowerLeg;
+    [SerializeField] private GameObject OuterAnkleL;
+    [SerializeField] private GameObject OuterAnkleR;
+
+    [Header("Torso")]
+    [SerializeField] private GameObject Pelvis;
+    [SerializeField] private GameObject PivotAbdomen;
+    [SerializeField] private GameObject Abdomen;
+    [SerializeField] private GameObject PivotChest;
+    [SerializeField] private GameObject Chest;
+    [SerializeField] private GameObject NeckL;
+    [SerializeField] private GameObject NeckR;
+    [SerializeField] private GameObject HeadPivot;
+
+    [Header("Feet")]
+
+    [SerializeField] private GameObject InnerFoot;
+    [SerializeField] private GameObject OuterFoot;
+
+    [Header("IK Arms")]
+
+    [SerializeField] private GameObject Shoulder;
+    [SerializeField] private GameObject InnerUpperArm;
+    [SerializeField] private GameObject InnerLowerArm;
+    [SerializeField] private GameObject InnerWrist;
+    [SerializeField] private GameObject OuterUpperArm;
+    [SerializeField] private GameObject OuterLowerArm;
+    [SerializeField] private GameObject OuterWrist;
+
+    [Header("Sprites")]
+
+    [SerializeField] private GameObject SpriteIUL;
+    [SerializeField] private GameObject SpriteILL;
+    [SerializeField] private GameObject SpriteOUL;
+    [SerializeField] private GameObject SpriteOLL;
+    [SerializeField] private GameObject SpriteIUA;
+    [SerializeField] private GameObject SpriteILA;
+    [SerializeField] private GameObject SpriteIH;
+    [SerializeField] private GameObject SpriteOUA;
+    [SerializeField] private GameObject SpriteOLA;
+    [SerializeField] private GameObject SpriteOH;
+    [SerializeField] private GameObject SpriteHead;
+
+    [Header("Rigid Body")]
+
+    [SerializeField] private GameObject GroundCheck;
+    [SerializeField] private LayerMask GroundLayer;
+    [SerializeField] private Rigidbody2D RBD;
+
+    [Header("Other")]
+
+    [SerializeField] private GameObject LookAnchor;
+    [SerializeField] private GameObject Gun;
+
+    private PlayerControls controls;
+
+    private IKSolver InnerLeg = new IKSolver(0.5f, 0.5f, false);
+    private IKSolver OuterLeg = new IKSolver(0.5f, 0.5f, false);
+
+    private IKSolver InnerArm = new IKSolver(0.4f, 0.5f, true);
+    private IKSolver OuterArm = new IKSolver(0.4f, 0.5f, true);
+
+    private SpringVec3 AbdomenSpring;
+    private SpringVec3 ChestSpring;
+    private SpringVec3 CamPosSpring;
+
+    private float gravity = 9.0f;
+    private float walkSpeed = 2.0f;
+
+    private Vector2 aimDir;
+    private bool facingLeft = false;
+
+    private bool isWalking = false;
+    private bool isJumping = false;
+    private bool isGrounded;
+    private float wishX = 0;
+    private Vector2 velocity = Vector2.zero;
+    private float walkDir;
+
+    private Foot innerFootClass;
+    private Foot outerFootClass;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    private void Awake()
+    {
+        AbdomenSpring = new SpringVec3(0.12f, 0.5f, 0.5f, Vector3.zero, 5.0f);
+        ChestSpring = new SpringVec3(0.25f, 0.5f, 0.5f, Vector3.zero, 3.0f);
+        CamPosSpring = new SpringVec3(0.5f, 0.5f, 0.5f, Vector3.zero, 3.0f);
+
+        controls = new PlayerControls();
+    }
+
+    private void OnEnable()
+    {
+        controls.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls.Disable();
+    }
+    private void Start()
+    {
+
+        innerFootClass = new Foot(InnerFoot, 0.5f);
+        outerFootClass = new Foot(OuterFoot, 0.0f);
+
+        controls.Player.Walk.started += ctx => StartWalk(ctx);
+        controls.Player.Walk.canceled += ctx => EndWalk(ctx);
+
+        controls.Player.Attack.started += ctx => Attack(ctx);
+    }
+
+    private void StartWalk(InputAction.CallbackContext context)
+    {
+        print("walking");
+        print(context.ReadValue<float>());
+        walkDir = context.ReadValue<float>();
+    }
+    private void EndWalk(InputAction.CallbackContext context)
+    {
+        print("stopped walking");
+        print(context.ReadValue<float>());
+        walkDir = context.ReadValue<float>();
+    }
+
+    private void Attack(InputAction.CallbackContext context)
+    {
+        print("BANG");
+    }
+
+    // Update is called once per frame
+    private void Update()
+    {
+        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+
+        aimDir = (mousePos - (Vector2)LookAnchor.transform.position).normalized;
+        float aimAngle = Mathf.Atan2(aimDir.y, aimDir.x);
+        OuterWrist.transform.localPosition = aimDir * 0.5f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0);
+        OuterWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg);
+        InnerWrist.transform.localPosition = aimDir * 0.5f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0);
+        InnerWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg);
+
+        if (facingLeft) {
+            HeadPivot.transform.position = NeckL.transform.position;
+            InnerLeg.Solve(Hip.transform.position, InnerAnkleL.transform.position, InnerUpperLeg.transform, InnerLowerLeg.transform, 90.0f);
+            OuterLeg.Solve(Hip.transform.position, OuterAnkleL.transform.position, OuterUpperLeg.transform, OuterLowerLeg.transform, 90.0f);
+
+            InnerLeg.SetInvert(true);
+            OuterLeg.SetInvert(true);
+            InnerArm.SetInvert(false);
+            OuterArm.SetInvert(false);
+
+            SpriteIUL.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteILL.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteOUL.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteOLL.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteIUA.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteILA.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteOUA.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteOLA.GetComponent<SpriteRenderer>().flipY = true;
+            SpriteHead.GetComponent<SpriteRenderer>().flipX = true;
+            SpriteOH.GetComponent<SpriteRenderer>().flipY = true;
+            Gun.GetComponent<SpriteRenderer>().flipY = true;
+            Pelvis.GetComponent<SpriteRenderer>().flipX = true;
+            Abdomen.GetComponent<SpriteRenderer>().flipX = true;
+            Chest.GetComponent<SpriteRenderer>().flipX = true;
+            InnerFoot.GetComponent<SpriteRenderer>().flipX = true;
+            OuterFoot.GetComponent<SpriteRenderer>().flipX = true;
+
+            HeadPivot.transform.rotation = Quaternion.FromToRotation(-Vector2.right, aimDir);
+
+            AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * -15f);
+            ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * -5f);
+
+            //AbdomenSpring.setTarget(Quaternion.FromToRotation(-Vector2.right, aimDir).eulerAngles * 1f);
+            //ChestSpring.setTarget(Quaternion.FromToRotation(-Vector2.right, aimDir).eulerAngles * 0.5f);
+        } else {
+            HeadPivot.transform.position = NeckR.transform.position;
+            InnerLeg.Solve(Hip.transform.position, InnerAnkleR.transform.position, InnerUpperLeg.transform, InnerLowerLeg.transform, 90.0f);
+            OuterLeg.Solve(Hip.transform.position, OuterAnkleR.transform.position, OuterUpperLeg.transform, OuterLowerLeg.transform, 90.0f);
+
+            InnerLeg.SetInvert(false);
+            OuterLeg.SetInvert(false);
+            InnerArm.SetInvert(true);
+            OuterArm.SetInvert(true);
+
+            SpriteIUL.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteILL.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteOUL.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteOLL.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteIUA.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteILA.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteOUA.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteOLA.GetComponent<SpriteRenderer>().flipY = false;
+            SpriteHead.GetComponent<SpriteRenderer>().flipX = false;
+            SpriteOH.GetComponent<SpriteRenderer>().flipY = false;
+            Gun.GetComponent<SpriteRenderer>().flipY = false;
+            Pelvis.GetComponent<SpriteRenderer>().flipX = false;
+            Abdomen.GetComponent<SpriteRenderer>().flipX = false;
+            Chest.GetComponent<SpriteRenderer>().flipX = false;
+            InnerFoot.GetComponent<SpriteRenderer>().flipX = false;
+            OuterFoot.GetComponent<SpriteRenderer>().flipX = false;
+
+            HeadPivot.transform.rotation = Quaternion.FromToRotation(Vector2.right, aimDir);
+
+            AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * 15f);
+            ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * 5f);
+
+            //AbdomenSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 1f);
+            //ChestSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 0.5f);
+        }
+
+        //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
+
+        InnerArm.Solve(Shoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
+        OuterArm.Solve(Shoulder.transform.position, OuterWrist.transform.position, OuterUpperArm.transform, OuterLowerArm.transform, 90.0f);
+
+        wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
+        velocity.x = wishX * walkSpeed;
+        //velocity.y -= gravity * Time.deltaTime;
+        //print(isGrounded);
+        if (isGrounded)
+        {
+            velocity.y = 0;
+        }
+        RBD.linearVelocity = velocity;
+
+        innerFootClass.Move(wishX);
+        outerFootClass.Move(wishX);
+
+        float k = (float)(Time.time % 1);
+        Pelvis.transform.localPosition = new Vector2(0, 0.25f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 0.12f) * Mathf.Abs(wishX);
+
+        PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 15.0f));
+        PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, wishX * 5.0f));
+
+        CamPosSpring.setTarget(LookAnchor.transform.position + new Vector3(0, 0.0f, 0));
+        Camera.main.transform.position = CamPosSpring.getPosition();
+    }
+
+    private void FixedUpdate()
+    {
+        isGrounded = Physics2D.OverlapCircle(GroundCheck.transform.position, 0.2f, GroundLayer);
+        isWalking = velocity.x > 0;
+        facingLeft = aimDir.x < 0;
+    }
+}

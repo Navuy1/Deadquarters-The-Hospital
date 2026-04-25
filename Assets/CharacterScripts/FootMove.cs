@@ -59,6 +59,6 @@ public class FootMove : MonoBehaviour
     {
         float k = (float)((Time.time + timeOffset) % 1);
         this.transform.localPosition = new Vector2(getX(k), getY(k)*0.4f);
-        this.transform.rotation = Quaternion.EulerAngles(0, 0, getRot(k));
+        this.transform.rotation = Quaternion.Euler(0, 0, getRot(k) * Mathf.Rad2Deg);
     }
 }
