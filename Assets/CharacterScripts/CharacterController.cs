@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 
 public class IKLegs : MonoBehaviour
 {
@@ -60,10 +62,22 @@ public class IKLegs : MonoBehaviour
     [SerializeField] private LayerMask GroundLayer;
     [SerializeField] private Rigidbody2D RBD;
 
+    [Header("Audio")]
+    [SerializeField] private GameObject CharacterAudioSource;
+
+    [SerializeField] public AudioClip HandgunFire;
+    [SerializeField] public AudioClip FlashlightSound;
+
     [Header("Other")]
 
     [SerializeField] private GameObject LookAnchor;
     [SerializeField] private GameObject Gun;
+    [SerializeField] private Light2D MuzzleFlash;
+    [SerializeField] private Light2D FlashlightMain;
+    [SerializeField] private Light2D FlashlightGlow;
+    [SerializeField] private Light2D FlashlightRim;
+    [SerializeField] private ParticleSystem MuzzleFX;
+    [SerializeField] private ParticleSystem SmokeFX;
 
     private PlayerControls controls;
 
@@ -76,6 +90,8 @@ public class IKLegs : MonoBehaviour
     private SpringVec3 AbdomenSpring;
     private SpringVec3 ChestSpring;
     private SpringVec3 CamPosSpring;
+    private SpringVec3 RecoilPos;
+    private SpringF RecoilRot;
 
     private float gravity = 9.0f;
     private float walkSpeed = 2.0f;
@@ -93,6 +109,10 @@ public class IKLegs : MonoBehaviour
     private Foot innerFootClass;
     private Foot outerFootClass;
 
+    private float muzzleFlashLength = 0.03f;
+    private float lastShot;
+    private bool flashlightOn = true;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -100,6 +120,8 @@ public class IKLegs : MonoBehaviour
         AbdomenSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
         ChestSpring = new SpringVec3(0.75f, 0.5f, 0.6f, Vector3.zero, 6.0f);
         CamPosSpring = new SpringVec3(0.5f, 0.5f, 0.5f, Vector3.zero, 3.0f);
+        RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
+        RecoilRot = new SpringF(0.25f, 0.6f, 0.8f, 0, 6.0f);
 
         controls = new PlayerControls();
     }
@@ -123,8 +145,8 @@ public class IKLegs : MonoBehaviour
         controls.Player.Walk.canceled += ctx => EndWalk(ctx);
 
         controls.Player.Attack.started += ctx => Attack(ctx);
+        controls.Player.Flashlight.started += ctx => ToggleFlashlight(ctx);
     }
-
     private void StartWalk(InputAction.CallbackContext context)
     {
         print("walking");
@@ -141,6 +163,36 @@ public class IKLegs : MonoBehaviour
     private void Attack(InputAction.CallbackContext context)
     {
         print("BANG");
+        lastShot = Time.time;
+        MuzzleFlash.enabled = true;
+        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+        soundSource.clip = HandgunFire;
+        soundSource.Play();
+        MuzzleFX.Play();
+        SmokeFX.Play();
+        if (facingLeft)
+        {
+            RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
+            RecoilRot.push(-30);
+            RecoilRot.setPosition(RecoilRot.getPosition() - 45);
+            AbdomenSpring.push(new Vector3(0, 0, -15));
+            ChestSpring.push(new Vector3(0, 0, -15));
+        } else
+        {
+            RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
+            RecoilRot.push(30);
+            RecoilRot.setPosition(RecoilRot.getPosition() + 45);
+            AbdomenSpring.push(new Vector3(0, 0, 15));
+            ChestSpring.push(new Vector3(0, 0, 15));
+        }
+    }
+    private void ToggleFlashlight(InputAction.CallbackContext context)
+    {
+        print("toggle flashlight");
+        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+        soundSource.clip = FlashlightSound;
+        soundSource.Play();
+        flashlightOn = !flashlightOn;
     }
 
     // Update is called once per frame
@@ -150,10 +202,10 @@ public class IKLegs : MonoBehaviour
 
         aimDir = (mousePos - (Vector2)LookAnchor.transform.position).normalized;
         float aimAngle = Mathf.Atan2(aimDir.y, aimDir.x);
-        OuterWrist.transform.localPosition = aimDir * 0.5f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0);
-        OuterWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg);
-        InnerWrist.transform.localPosition = aimDir * 0.5f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0);
-        InnerWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg);
+        OuterWrist.transform.localPosition = aimDir * 0.6f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
+        OuterWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
+        InnerWrist.transform.localPosition = aimDir * 0.6f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
+        InnerWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
 
         if (facingLeft) {
             HeadPivot.transform.position = NeckL.transform.position;
@@ -251,6 +303,15 @@ public class IKLegs : MonoBehaviour
 
         CamPosSpring.setTarget(LookAnchor.transform.position + new Vector3(0, 0.0f, 0));
         Camera.main.transform.position = CamPosSpring.getPosition();
+
+        if (Time.time - lastShot > muzzleFlashLength)
+        {
+            MuzzleFlash.enabled = false;
+        }
+
+        FlashlightMain.enabled = flashlightOn;
+        FlashlightGlow.enabled = flashlightOn;
+        FlashlightRim.enabled = flashlightOn;
     }
 
     private void FixedUpdate()
