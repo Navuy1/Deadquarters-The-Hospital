@@ -6826,7 +6826,7 @@ MonoBehaviour:
   MuzzleFX: {fileID: 1262307888550820252}
   SmokeFX: {fileID: 8737330410287361034}
   Muzzle: {fileID: 5385826934954290542}
-  Tracer: {fileID: 6489540416905761305, guid: 8a5392ad81252104e8bfb10edbb3fe81, type: 3}
+  TracerPrefab: {fileID: 6489540416905761305, guid: 8a5392ad81252104e8bfb10edbb3fe81, type: 3}
   EjectionPort: {fileID: 6743049913048622058}
   CasingFX: {fileID: 5387323378813610931}
   Footsteps: {fileID: 8130342160240214870}

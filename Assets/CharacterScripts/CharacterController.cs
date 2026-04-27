@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -83,7 +84,8 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private ParticleSystem MuzzleFX;
     [SerializeField] private ParticleSystem SmokeFX;
     [SerializeField] private GameObject Muzzle;
-    [SerializeField] private GameObject Tracer;
+    [SerializeField] private GameObject TracerPrefab;
+    [SerializeField] private GameObject BulletContainer;
     [SerializeField] private GameObject EjectionPort;
     [SerializeField] private ParticleSystem CasingFX;
     [SerializeField] private AudioSource Footsteps;
@@ -127,6 +129,8 @@ public class CharacterController : MonoBehaviour
     private float shotCooldown = 60f / 400f;
     private bool flashlightOn = true;
 
+    private List<Bullet> bullets = new List<Bullet>();
+
     private List<AudioSource> soundSources = new List<AudioSource>();
 
     private bool melee = false;
@@ -164,7 +168,7 @@ public class CharacterController : MonoBehaviour
         controls.Player.Walk.started += ctx => StartWalk(ctx);
         controls.Player.Walk.canceled += ctx => EndWalk(ctx);
 
-        //controls.Player.Jump.started += ctx => Jump(ctx);
+        controls.Player.Jump.started += ctx => Jump(ctx);
 
         controls.Player.Attack.started += ctx => Attack(ctx);
         controls.Player.Flashlight.started += ctx => ToggleFlashlight(ctx);
@@ -209,11 +213,12 @@ public class CharacterController : MonoBehaviour
             MuzzleFX.Emit(10);
             SmokeFX.Emit(10);
 
-            /*GameObject bullet = Instantiate(Tracer);
+            GameObject tracer = Instantiate(TracerPrefab);
+            tracer.transform.SetParent(BulletContainer.transform, true);
             Vector3 fireDir = Muzzle.transform.right;
-            bullet.transform.localScale = new Vector3(10, 0.25f, 1);
-            bullet.transform.localPosition = Muzzle.transform.position + fireDir * 5;
-            bullet.transform.rotation = Quaternion.FromToRotation(Vector3.right, fireDir);*/
+            tracer.transform.localScale = new Vector3(0, 0, 0);
+            tracer.transform.localPosition = Muzzle.transform.position;
+            bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 250.0f));
 
             if (facingLeft)
             {
@@ -449,6 +454,19 @@ public class CharacterController : MonoBehaviour
         wasGrounded = isGrounded;
 
         FootAnchor.transform.localRotation = Quaternion.Lerp(FootAnchor.transform.localRotation, Quaternion.Euler(0, 0, isGrounded ? 0 : (facingLeft ? 45 : -45)), Time.deltaTime * 30);
+
+        for (int i = 0; i < bullets.Count; i++)
+        {
+            var bullet = bullets[i];
+            bullet.Move();
+
+            if (bullet.getLifetime() > 2.0f)
+            {
+                Destroy(bullet.getTracer());
+                bullets.Remove(bullet);
+                i--;
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -464,6 +482,7 @@ public class CharacterController : MonoBehaviour
             {
                 soundSources.Remove(source);
                 Destroy(source);
+                i--;
             }
         }
     }
