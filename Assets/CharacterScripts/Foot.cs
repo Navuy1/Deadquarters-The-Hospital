@@ -68,7 +68,7 @@ public class Foot
 
         AudioClip[] stepSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Footsteps");
 
-        if (Mathf.Abs(strength) > 0.1 && k - 0.25f < 0.01 && Time.time - lastStep > soundCooldown && stepSounds.Length > 0)
+        if (Mathf.Abs(strength) > 0.1 && k - 0.3f < 0.01 && Time.time - lastStep > soundCooldown && stepSounds.Length > 0)
         {
             lastStep = Time.time;
             Debug.Log("step");
