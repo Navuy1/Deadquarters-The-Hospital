@@ -29,6 +29,7 @@ public class CharacterController : MonoBehaviour
 
     [Header("Feet")]
 
+    [SerializeField] private GameObject FootAnchor;
     [SerializeField] private GameObject InnerFoot;
     [SerializeField] private GameObject OuterFoot;
 
@@ -101,19 +102,22 @@ public class CharacterController : MonoBehaviour
     private SpringF CamRotSpring;
     private SpringVec3 RecoilPos;
     private SpringF RecoilRot;
+    private SpringVec3 PelvisSpring;
 
-    private float gravity = 9.0f;
-    private float walkSpeed = 2.0f;
+    private float gravity = 16.0f;
+    private float walkSpeed = 4.0f;
 
     private Vector2 aimDir;
     private bool facingLeft = false;
 
     private bool isWalking = false;
     private bool isJumping = false;
+    private bool wasGrounded;
     private bool isGrounded;
     private float wishX = 0;
     private Vector2 velocity = Vector2.zero;
     private float walkDir;
+    private float walkInfluence;
 
     private Foot innerFootClass;
     private Foot outerFootClass;
@@ -135,6 +139,7 @@ public class CharacterController : MonoBehaviour
         CamRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 8.0f);
         RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
         RecoilRot = new SpringF(0.25f, 0.6f, 0.8f, 0, 6.0f);
+        PelvisSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
 
         controls = new PlayerControls();
     }
@@ -157,6 +162,8 @@ public class CharacterController : MonoBehaviour
         controls.Player.Walk.started += ctx => StartWalk(ctx);
         controls.Player.Walk.canceled += ctx => EndWalk(ctx);
 
+        controls.Player.Jump.started += ctx => Jump(ctx);
+
         controls.Player.Attack.started += ctx => Attack(ctx);
         controls.Player.Flashlight.started += ctx => ToggleFlashlight(ctx);
 
@@ -174,6 +181,15 @@ public class CharacterController : MonoBehaviour
         print("stopped walking");
         print(context.ReadValue<float>());
         walkDir = context.ReadValue<float>();
+    }
+
+    private void Jump(InputAction.CallbackContext context)
+    {
+        if (isGrounded)
+        {
+            velocity.y = 8.0f;
+            PelvisSpring.push(new Vector3(0, -0.5f, 0));
+        }
     }
 
     private void Attack(InputAction.CallbackContext context)
@@ -361,32 +377,42 @@ public class CharacterController : MonoBehaviour
             FlashlightRim.enabled = false;
         }
 
-            //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
+        //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
 
-            InnerArm.Solve(Shoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
+        InnerArm.Solve(Shoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
         OuterArm.Solve(Shoulder.transform.position, OuterWrist.transform.position, OuterUpperArm.transform, OuterLowerArm.transform, 90.0f);
 
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
         velocity.x = wishX * walkSpeed;
-        //velocity.y -= gravity * Time.deltaTime;
-        //print(isGrounded);
-        if (isGrounded)
+        print("grounded: "+isGrounded);
+        if (isGrounded && velocity.y < 0)
         {
             velocity.y = 0;
+        } else
+        {
+            velocity.y -= gravity * Time.deltaTime;
         }
         RBD.linearVelocity = velocity;
 
-        innerFootClass.Move(wishX);
-        outerFootClass.Move(wishX);
+        if (isGrounded)
+        {
+            walkInfluence = Mathf.Lerp(walkInfluence, wishX, Time.deltaTime * 15);
+        } else
+        {
+            walkInfluence = Mathf.Lerp(walkInfluence, 0, Time.deltaTime * 15);
+        }
+        
+        innerFootClass.Move(walkInfluence);
+        outerFootClass.Move(walkInfluence);
 
         float k = (float)(Time.time % 1);
-        Pelvis.transform.localPosition = new Vector2(0, 0.25f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 0.12f) * Mathf.Abs(wishX);
+        Pelvis.transform.localPosition = new Vector2(0, 0.25f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 0.12f) * Mathf.Abs(wishX) + (Vector2)PelvisSpring.getPosition();
 
         PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
         PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
 
-        CamPosSpring.setTarget(LookAnchor.transform.position + new Vector3(0, 0.0f, 0));
-        CamRotSpring.setTarget(velocity.x);
+        CamPosSpring.setTarget(LookAnchor.transform.position);
+        CamRotSpring.setTarget(wishX);
         Camera.main.transform.position = CamPosSpring.getPosition();
         Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition());
 
@@ -411,6 +437,14 @@ public class CharacterController : MonoBehaviour
             FlashlightRim.intensity = Mathf.Lerp(FlashlightMain.intensity, 0, Time.deltaTime * 45);
             FlashlightGlow.intensity = Mathf.Lerp(FlashlightMain.intensity, 0, Time.deltaTime * 45);
         }
+
+        if (isGrounded && !wasGrounded)
+        {
+            PelvisSpring.push(new Vector3(0, -0.25f, 0));
+        }
+        wasGrounded = isGrounded;
+
+        FootAnchor.transform.localRotation = Quaternion.Lerp(FootAnchor.transform.localRotation, Quaternion.Euler(0, 0, isGrounded ? 0 : (facingLeft ? 45 : -45)), Time.deltaTime * 30);
     }
 
     private void FixedUpdate()

@@ -64,7 +64,7 @@ public class Foot
     {
         float k = (float)((Time.time + timeOffset) % 1);
         foot.transform.localPosition = new Vector2(getX(k) * strength, getY(k) * 0.4f * Mathf.Abs(strength));
-        foot.transform.rotation = Quaternion.Euler(0, 0, getRot(k) * Mathf.Rad2Deg * strength);
+        foot.transform.localRotation = Quaternion.Euler(0, 0, getRot(k) * Mathf.Rad2Deg * strength);
 
         AudioClip[] stepSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Footsteps");
 
