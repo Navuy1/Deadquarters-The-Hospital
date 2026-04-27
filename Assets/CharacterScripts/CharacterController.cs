@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
-public class IKLegs : MonoBehaviour
+public class CharacterController : MonoBehaviour
 {
     [Header("IK Legs")]
 
@@ -72,6 +72,7 @@ public class IKLegs : MonoBehaviour
 
     [SerializeField] private GameObject LookAnchor;
     [SerializeField] private GameObject Gun;
+    [SerializeField] private GameObject Machete;
     [SerializeField] private Light2D MuzzleFlash1;
     [SerializeField] private Light2D MuzzleFlash2;
     [SerializeField] private Light2D MuzzleFlash3;
@@ -122,6 +123,8 @@ public class IKLegs : MonoBehaviour
     private float shotCooldown = 60f / 400f;
     private bool flashlightOn = true;
 
+    private bool melee = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -156,6 +159,9 @@ public class IKLegs : MonoBehaviour
 
         controls.Player.Attack.started += ctx => Attack(ctx);
         controls.Player.Flashlight.started += ctx => ToggleFlashlight(ctx);
+
+        controls.Player.ReadyMelee.started += ctx => ReadyMelee(ctx);
+        controls.Player.ReadyMelee.canceled += ctx => ReadyGun(ctx);
     }
     private void StartWalk(InputAction.CallbackContext context)
     {
@@ -197,8 +203,8 @@ public class IKLegs : MonoBehaviour
                 RecoilRot.setPosition(RecoilRot.getPosition() - 45);
                 AbdomenSpring.push(new Vector3(0, 0, -15));
                 ChestSpring.push(new Vector3(0, 0, -15));
-                CamPosSpring.push(new Vector3(0.5f, 0, 0));
-                CamRotSpring.push(-15);
+                CamPosSpring.push(new Vector3(0.2f, 0, 0));
+                CamRotSpring.push(-5);
             }
             else
             {
@@ -207,8 +213,8 @@ public class IKLegs : MonoBehaviour
                 RecoilRot.setPosition(RecoilRot.getPosition() + 45);
                 AbdomenSpring.push(new Vector3(0, 0, 15));
                 ChestSpring.push(new Vector3(0, 0, 15));
-                CamPosSpring.push(new Vector3(-0.5f, 0, 0));
-                CamRotSpring.push(15);
+                CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+                CamRotSpring.push(5);
             }
 
             CasingFX.Emit(1);
@@ -221,6 +227,16 @@ public class IKLegs : MonoBehaviour
         soundSource.clip = FlashlightSound;
         soundSource.Play();
         flashlightOn = !flashlightOn;
+    }
+
+    private void ReadyMelee(InputAction.CallbackContext context)
+    {
+        melee = true;
+    }
+
+    private void ReadyGun(InputAction.CallbackContext context)
+    {
+        melee = false;
     }
 
     // Update is called once per frame
@@ -267,6 +283,11 @@ public class IKLegs : MonoBehaviour
             EjectionPort.transform.localPosition = new Vector3(0, -0.1f, 0);
             EjectionPort.transform.localRotation = Quaternion.Euler(0, 0, 180);
 
+            if (melee)
+            {
+                Machete.transform.localScale = new Vector3(1, -1, 1);
+            }
+
             if (aimDir.x != 0)
             {
                 HeadPivot.transform.rotation = Quaternion.FromToRotation(-Vector2.right, aimDir);
@@ -306,6 +327,11 @@ public class IKLegs : MonoBehaviour
             EjectionPort.transform.localPosition = new Vector3(0, 0.1f, 0);
             EjectionPort.transform.localRotation = Quaternion.Euler(0, 0, 0);
 
+            if (melee)
+            {
+                Machete.transform.localScale = new Vector3(1, 1, 1);
+            }
+
 
             if (aimDir.x != 0)
             {
@@ -319,9 +345,25 @@ public class IKLegs : MonoBehaviour
             //ChestSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 0.5f);
         }
 
-        //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
+        if (!melee)
+        {
+            Machete.transform.localScale = Vector3.zero;
 
-        InnerArm.Solve(Shoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
+            Gun.transform.localScale = Vector3.one;
+            FlashlightMain.enabled = true;
+            FlashlightGlow.enabled = true;
+            FlashlightRim.enabled = true;
+        } else
+        {
+            Gun.transform.localScale = Vector3.zero;
+            FlashlightMain.enabled = false;
+            FlashlightGlow.enabled = false;
+            FlashlightRim.enabled = false;
+        }
+
+            //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
+
+            InnerArm.Solve(Shoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
         OuterArm.Solve(Shoulder.transform.position, OuterWrist.transform.position, OuterUpperArm.transform, OuterLowerArm.transform, 90.0f);
 
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);

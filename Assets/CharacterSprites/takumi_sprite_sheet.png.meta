@@ -397,6 +397,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_11
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 218
+        width: 7
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5439c939ddca30a49a45a430d319033f
+      internalID: 144765052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -416,6 +438,7 @@ TextureImporter:
       takumi_sprite_sheet_0: -1570964258124774036
       takumi_sprite_sheet_1: 7173370098852868014
       takumi_sprite_sheet_10: -6002182959394962222
+      takumi_sprite_sheet_11: 144765052
       takumi_sprite_sheet_2: 5347731864129491498
       takumi_sprite_sheet_3: 316691578051220379
       takumi_sprite_sheet_4: 1732843449975254050
