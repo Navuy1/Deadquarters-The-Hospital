@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Unity.VectorGraphics;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -89,6 +90,9 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private GameObject EjectionPort;
     [SerializeField] private ParticleSystem CasingFX;
     [SerializeField] private AudioSource Footsteps;
+    [SerializeField] private AnimationCurve CamShakeX;
+    [SerializeField] private AnimationCurve CamShakeY;
+    [SerializeField] private AnimationCurve CamShakeRot;
 
     private PlayerControls controls;
 
@@ -120,6 +124,7 @@ public class CharacterController : MonoBehaviour
     private Vector2 velocity = Vector2.zero;
     private float walkDir;
     private float walkInfluence;
+    private float camShakeTime;
 
     private Foot innerFootClass;
     private Foot outerFootClass;
@@ -242,6 +247,7 @@ public class CharacterController : MonoBehaviour
             }
 
             CasingFX.Emit(1);
+            camShakeTime = 0;
         }
     }
     private void ToggleFlashlight(InputAction.CallbackContext context)
@@ -422,8 +428,8 @@ public class CharacterController : MonoBehaviour
 
         CamPosSpring.setTarget(LookAnchor.transform.position);
         CamRotSpring.setTarget(wishX);
-        Camera.main.transform.position = CamPosSpring.getPosition();
-        Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition());
+        Camera.main.transform.position = CamPosSpring.getPosition() + new Vector3(CamShakeX.Evaluate(camShakeTime), CamShakeY.Evaluate(camShakeTime), 0) * 0.25f;
+        Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition() + CamShakeRot.Evaluate(camShakeTime) * 5.0f);
 
         if (Time.time - lastShot > muzzleFlashLength)
         {
@@ -452,6 +458,9 @@ public class CharacterController : MonoBehaviour
             PelvisSpring.push(new Vector3(0, -0.25f, 0));
         }
         wasGrounded = isGrounded;
+
+        if (camShakeTime < 1)
+        camShakeTime += Time.deltaTime;
 
         FootAnchor.transform.localRotation = Quaternion.Lerp(FootAnchor.transform.localRotation, Quaternion.Euler(0, 0, isGrounded ? 0 : (facingLeft ? 45 : -45)), Time.deltaTime * 30);
 
