@@ -232,9 +232,9 @@ public class IKLegs : MonoBehaviour
         if (aimDir.x != 0)
         {
             float aimAngle = Mathf.Atan2(aimDir.y, aimDir.x);
-            OuterWrist.transform.localPosition = aimDir * 0.6f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
+            OuterWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, -0.25f) + (Vector2)RecoilPos.getPosition();
             OuterWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
-            InnerWrist.transform.localPosition = aimDir * 0.6f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
+            InnerWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, -0.25f) + (Vector2)RecoilPos.getPosition();
             InnerWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
         }
 
@@ -272,7 +272,7 @@ public class IKLegs : MonoBehaviour
                 HeadPivot.transform.rotation = Quaternion.FromToRotation(-Vector2.right, aimDir);
 
                 AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * -15f);
-                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * -5f);
+                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * -30f);
             }
 
             //AbdomenSpring.setTarget(Quaternion.FromToRotation(-Vector2.right, aimDir).eulerAngles * 1f);
@@ -312,7 +312,7 @@ public class IKLegs : MonoBehaviour
                 HeadPivot.transform.rotation = Quaternion.FromToRotation(Vector2.right, aimDir);
 
                 AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * 15f);
-                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * 5f);
+                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * 30f);
             }
 
             //AbdomenSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 1f);
@@ -340,8 +340,8 @@ public class IKLegs : MonoBehaviour
         float k = (float)(Time.time % 1);
         Pelvis.transform.localPosition = new Vector2(0, 0.25f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 0.12f) * Mathf.Abs(wishX);
 
-        PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 15.0f));
-        PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, wishX * 5.0f));
+        PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
+        PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
 
         CamPosSpring.setTarget(LookAnchor.transform.position + new Vector3(0, 0.0f, 0));
         CamRotSpring.setTarget(velocity.x);

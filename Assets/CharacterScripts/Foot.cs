@@ -1,6 +1,5 @@
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.WSA;
 public class Foot
 {
     private GameObject foot;
