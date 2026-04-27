@@ -104,7 +104,7 @@ public class CharacterController : MonoBehaviour
     private SpringF RecoilRot;
     private SpringVec3 PelvisSpring;
 
-    private float gravity = 16.0f;
+    private float gravity = 32.0f;
     private float walkSpeed = 4.0f;
 
     private Vector2 aimDir;
@@ -126,6 +126,8 @@ public class CharacterController : MonoBehaviour
     private float lastShot = 0f;
     private float shotCooldown = 60f / 400f;
     private bool flashlightOn = true;
+
+    private List<AudioSource> soundSources = new List<AudioSource>();
 
     private bool melee = false;
 
@@ -162,7 +164,7 @@ public class CharacterController : MonoBehaviour
         controls.Player.Walk.started += ctx => StartWalk(ctx);
         controls.Player.Walk.canceled += ctx => EndWalk(ctx);
 
-        controls.Player.Jump.started += ctx => Jump(ctx);
+        //controls.Player.Jump.started += ctx => Jump(ctx);
 
         controls.Player.Attack.started += ctx => Attack(ctx);
         controls.Player.Flashlight.started += ctx => ToggleFlashlight(ctx);
@@ -187,7 +189,7 @@ public class CharacterController : MonoBehaviour
     {
         if (isGrounded)
         {
-            velocity.y = 8.0f;
+            velocity.y = 12.0f;
             PelvisSpring.push(new Vector3(0, -0.5f, 0));
         }
     }
@@ -203,6 +205,7 @@ public class CharacterController : MonoBehaviour
             AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
             soundSource.clip = HandgunFire;
             soundSource.Play();
+            soundSources.Add(soundSource);
             MuzzleFX.Emit(10);
             SmokeFX.Emit(10);
 
@@ -242,6 +245,7 @@ public class CharacterController : MonoBehaviour
         AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
         soundSource.clip = FlashlightSound;
         soundSource.Play();
+        soundSources.Add(soundSource);
         flashlightOn = !flashlightOn;
     }
 
@@ -452,5 +456,15 @@ public class CharacterController : MonoBehaviour
         isGrounded = Physics2D.OverlapCircle(GroundCheck.transform.position, 0.2f, GroundLayer);
         isWalking = velocity.x > 0;
         facingLeft = aimDir.x < 0;
+
+        for (int i = 0; i < soundSources.Count; i++)
+        {
+            var source = soundSources[i];
+            if (!source.isPlaying)
+            {
+                soundSources.Remove(source);
+                Destroy(source);
+            }
+        }
     }
 }
