@@ -1545,8 +1545,24 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   RBD: {fileID: 1890161045049264752}
+  CharacterAudioSource: {fileID: 0}
+  HandgunFire: {fileID: 0}
+  FlashlightSound: {fileID: 0}
   LookAnchor: {fileID: 3473106571282785165}
   Gun: {fileID: 6907215250738169050}
+  MuzzleFlash1: {fileID: 0}
+  MuzzleFlash2: {fileID: 0}
+  MuzzleFlash3: {fileID: 0}
+  FlashlightMain: {fileID: 0}
+  FlashlightGlow: {fileID: 0}
+  FlashlightRim: {fileID: 0}
+  MuzzleFX: {fileID: 0}
+  SmokeFX: {fileID: 0}
+  Muzzle: {fileID: 0}
+  Tracer: {fileID: 0}
+  EjectionPort: {fileID: 0}
+  CasingFX: {fileID: 0}
+  Footsteps: {fileID: 0}
 --- !u!1 &4346079457119018745
 GameObject:
   m_ObjectHideFlags: 0

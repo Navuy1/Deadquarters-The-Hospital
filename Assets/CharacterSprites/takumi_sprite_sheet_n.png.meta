@@ -5,12 +5,42 @@ TextureImporter:
   - first:
       213: 1557365942382038345
     second: takumi_sprite_sheet_n_0
+  - first:
+      213: 4895054691659154612
+    second: takumi_sprite_sheet_n_1
+  - first:
+      213: -4065063408848742151
+    second: takumi_sprite_sheet_n_2
+  - first:
+      213: 3982891067736005977
+    second: takumi_sprite_sheet_n_3
+  - first:
+      213: -1757523516255823606
+    second: takumi_sprite_sheet_n_4
+  - first:
+      213: 8931053996184135947
+    second: takumi_sprite_sheet_n_5
+  - first:
+      213: -8047665038868558061
+    second: takumi_sprite_sheet_n_6
+  - first:
+      213: -1847908276417664512
+    second: takumi_sprite_sheet_n_7
+  - first:
+      213: 8764976126107392844
+    second: takumi_sprite_sheet_n_8
+  - first:
+      213: 6530781198005844736
+    second: takumi_sprite_sheet_n_9
+  - first:
+      213: -1751706811213029433
+    second: takumi_sprite_sheet_n_10
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
-    sRGBTexture: 1
+    sRGBTexture: 0
     linearTexture: 0
     fadeOut: 0
     borderMipMap: 0
@@ -51,13 +81,13 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 1
+  alphaIsTransparency: 0
   spriteTessellationDetail: -1
-  textureType: 8
+  textureType: 1
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -96,6 +126,32 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -104,11 +160,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 256
-        height: 256
+        y: 240
+        width: 21
+        height: 13
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -121,11 +177,231 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_1
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 241
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b404749e4abee340800000000000000
+      internalID: 4895054691659154612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_2
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 242
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f8d1260e5ef597c0800000000000000
+      internalID: -4065063408848742151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_3
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 241
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d1b77e252164730800000000000000
+      internalID: 3982891067736005977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_4
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 241
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a091d297ca50c97e0800000000000000
+      internalID: -1757523516255823606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_5
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 215
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0963607a4a71fb70800000000000000
+      internalID: 8931053996184135947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 217
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31fc8e61943f05090800000000000000
+      internalID: -8047665038868558061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_7
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 215
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00aee969639ea56e0800000000000000
+      internalID: -1847908276417664512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_8
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 218
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4b196d095373a970800000000000000
+      internalID: 8764976126107392844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_9
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 219
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00b30f4e5eef1aa50800000000000000
+      internalID: 6530781198005844736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: takumi_sprite_sheet_n_10
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 220
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfd307afefa0b7e0800000000000000
+      internalID: -1751706811213029433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 271fdf7a54fdc8f46a41a5edc35409ad
     internalID: 0
     vertices: []
     indices: 
@@ -136,6 +412,16 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       takumi_sprite_sheet_n_0: 1557365942382038345
+      takumi_sprite_sheet_n_1: 4895054691659154612
+      takumi_sprite_sheet_n_10: -1751706811213029433
+      takumi_sprite_sheet_n_2: -4065063408848742151
+      takumi_sprite_sheet_n_3: 3982891067736005977
+      takumi_sprite_sheet_n_4: -1757523516255823606
+      takumi_sprite_sheet_n_5: 8931053996184135947
+      takumi_sprite_sheet_n_6: -8047665038868558061
+      takumi_sprite_sheet_n_7: -1847908276417664512
+      takumi_sprite_sheet_n_8: 8764976126107392844
+      takumi_sprite_sheet_n_9: 6530781198005844736
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
