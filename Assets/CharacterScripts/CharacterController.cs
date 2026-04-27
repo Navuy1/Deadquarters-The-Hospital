@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Unity.VectorGraphics;
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
@@ -429,7 +427,7 @@ public class CharacterController : MonoBehaviour
         CamPosSpring.setTarget(LookAnchor.transform.position);
         CamRotSpring.setTarget(wishX);
         Camera.main.transform.position = CamPosSpring.getPosition() + new Vector3(CamShakeX.Evaluate(camShakeTime), CamShakeY.Evaluate(camShakeTime), 0) * 0.25f;
-        Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition() + CamShakeRot.Evaluate(camShakeTime) * 5.0f);
+        Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition() + CamShakeRot.Evaluate(camShakeTime) * 2.5f);
 
         if (Time.time - lastShot > muzzleFlashLength)
         {
