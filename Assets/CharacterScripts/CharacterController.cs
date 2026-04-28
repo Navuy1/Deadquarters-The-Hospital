@@ -83,6 +83,7 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private Light2D FlashlightGlow;
     [SerializeField] private Light2D FlashlightRim;
     [SerializeField] private ParticleSystem MuzzleFX;
+    [SerializeField] private ParticleSystem GasFX;
     [SerializeField] private ParticleSystem SmokeFX;
     [SerializeField] private GameObject Muzzle;
     [SerializeField] private GameObject TracerPrefab;
@@ -223,7 +224,7 @@ public class CharacterController : MonoBehaviour
             soundSource.Play();
             soundSources.Add(soundSource);
             MuzzleFX.Emit(10);
-            SmokeFX.Emit(10);
+            GasFX.Emit(10);
 
             GameObject tracer = Instantiate(TracerPrefab);
             tracer.transform.SetParent(BulletContainer.transform, true);
@@ -301,6 +302,8 @@ public class CharacterController : MonoBehaviour
 
         camShakeTime = 0;
 
+        BloodFX.SetFloat("Amount", Mathf.Lerp(8, 128, bloodFactor));
+
         if (bloodFactor < 1.0f)
         {
             bloodFactor += 0.1f;
@@ -314,14 +317,14 @@ public class CharacterController : MonoBehaviour
         if (facingLeft)
         {
             AbdomenSpring.push(new Vector3(0, 0, -30));
-            ChestSpring.push(new Vector3(0, 0, -30));
+            ChestSpring.push(new Vector3(0, 0, 30));
             CamPosSpring.push(new Vector3(0.2f, 0, 0));
             CamRotSpring.push(-15);
         }
         else
         {
             AbdomenSpring.push(new Vector3(0, 0, 30));
-            ChestSpring.push(new Vector3(0, 0, 30));
+            ChestSpring.push(new Vector3(0, 0, -30));
             CamPosSpring.push(new Vector3(-0.2f, 0, 0));
             CamRotSpring.push(15);
         }
@@ -476,7 +479,7 @@ public class CharacterController : MonoBehaviour
         {
             walkInfluence = Mathf.Lerp(walkInfluence, 0, Time.deltaTime * 15);
         }
-        
+
         innerFootClass.Move(walkInfluence);
         outerFootClass.Move(walkInfluence);
 
@@ -520,7 +523,7 @@ public class CharacterController : MonoBehaviour
         wasGrounded = isGrounded;
 
         if (camShakeTime < 1)
-        camShakeTime += Time.deltaTime;
+            camShakeTime += Time.deltaTime;
 
         FootAnchor.transform.localRotation = Quaternion.Lerp(FootAnchor.transform.localRotation, Quaternion.Euler(0, 0, isGrounded ? 0 : (facingLeft ? 45 : -45)), Time.deltaTime * 30);
 
@@ -560,6 +563,15 @@ public class CharacterController : MonoBehaviour
         }*/
 
         //print(Abdomen.GetComponent<SpriteRenderer>().material.GetFloat("_BloodFactor"));
+
+        if (Time.time - lastShot < 2.0f)
+        {
+            //if (!SmokeFX.isPlaying) SmokeFX.Play();
+            SmokeFX.Emit(1);
+        } else
+        {
+            //SmokeFX.Stop();
+        }
     }
 
     private void FixedUpdate()
