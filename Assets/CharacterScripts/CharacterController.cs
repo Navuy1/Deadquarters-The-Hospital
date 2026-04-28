@@ -231,7 +231,7 @@ public class CharacterController : MonoBehaviour
             Vector3 fireDir = Muzzle.transform.right;
             tracer.transform.localScale = new Vector3(0, 0, 0);
             tracer.transform.localPosition = Muzzle.transform.position;
-            bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 250.0f));
+            bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f));
 
             if (facingLeft)
             {
@@ -336,6 +336,10 @@ public class CharacterController : MonoBehaviour
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
 
         aimDir = (mousePos - (Vector2)LookAnchor.transform.position).normalized;
+        var aimVec = new Vector2(Mouse.current.position.ReadValue().x/Screen.width - 0.5f, Mouse.current.position.ReadValue().y / Screen.height - 0.5f);
+        //aimDir = aimVec.normalized;
+        aimDir = (mousePos - (Vector2)LookAnchor.transform.position).normalized;
+
         if (aimDir.x != 0)
         {
             float aimAngle = Mathf.Atan2(aimDir.y, aimDir.x);
@@ -489,8 +493,10 @@ public class CharacterController : MonoBehaviour
         PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
         PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
 
-        CamPosSpring.setTarget(LookAnchor.transform.position);
+        CamPosSpring.setTarget(LookAnchor.transform.position + new Vector3(aimVec.x * 10, 0, 0));
         CamRotSpring.setTarget(wishX);
+        Camera.main.orthographicSize = 2 + Mathf.Abs(aimVec.x) * 6;
+
         Camera.main.transform.position = CamPosSpring.getPosition() + new Vector3(CamShakeX.Evaluate(camShakeTime), CamShakeY.Evaluate(camShakeTime), 0) * 0.25f;
         Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition() + CamShakeRot.Evaluate(camShakeTime) * 2.5f);
 

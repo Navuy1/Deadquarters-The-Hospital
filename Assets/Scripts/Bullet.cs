@@ -9,7 +9,7 @@ public class Bullet
 
     private float lifetime = 0;
 
-    private float gravity = 96.2f;
+    private float gravity = 9.1f;
 
     public Bullet(GameObject tracer,  Vector3 origin, Vector3 direction, float initialSpeed)
     {
@@ -42,13 +42,13 @@ public class Bullet
                 Debug.Log("hit");
                 Debug.Log(hit.point.x + ", " + hit.point.y);
                 Debug.Log(hit.transform.GetInstanceID());
-                position = hit.point;
-                lifetime = 100;
+                //position = hit.point;
+                //lifetime = 100;
             }
 
             tracer.transform.position = Vector3.Lerp(lastPos, position, 0.5f);
             tracer.transform.rotation = Quaternion.FromToRotation(Vector3.right, (position - lastPos).normalized);
-            tracer.transform.localScale = new Vector3((position - lastPos).magnitude, 0.25f, 1);
+            tracer.transform.localScale = new Vector3((position - lastPos).magnitude, 0.1f, 1);
             lifetime += Time.deltaTime;
         }
     }

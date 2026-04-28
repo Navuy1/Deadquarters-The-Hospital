@@ -53,5 +53,8 @@ TagManager:
   - name: Effects
     uniqueID: 586203047
     locked: 0
+  - name: HUD
+    uniqueID: 1060351023
+    locked: 0
   m_RenderingLayers:
   - Default
