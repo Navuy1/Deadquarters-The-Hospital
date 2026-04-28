@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public class Bullet
 {
@@ -33,6 +34,18 @@ public class Bullet
             var lastPos = position;
             position += velocity * Time.deltaTime;
             velocity -= new Vector3(0, gravity * Time.deltaTime, 0);
+
+            RaycastHit2D hit = Physics2D.Raycast(lastPos, (position - lastPos));
+
+            if (hit)
+            {
+                Debug.Log("hit");
+                Debug.Log(hit.point.x + ", " + hit.point.y);
+                Debug.Log(hit.transform.GetInstanceID());
+                position = hit.point;
+                lifetime = 100;
+            }
+
             tracer.transform.position = Vector3.Lerp(lastPos, position, 0.5f);
             tracer.transform.rotation = Quaternion.FromToRotation(Vector3.right, (position - lastPos).normalized);
             tracer.transform.localScale = new Vector3((position - lastPos).magnitude, 0.25f, 1);

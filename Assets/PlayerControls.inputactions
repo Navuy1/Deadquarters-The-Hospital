@@ -77,6 +77,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "TestHurt",
+                    "type": "Button",
+                    "id": "7ca48bc4-1a66-4f11-a778-c2e5f0e43db7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -330,6 +339,17 @@
                     "processors": "",
                     "groups": "Keyboard&Mouse",
                     "action": "ReadyMelee",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "90f48293-c7ac-46c7-b143-51a0a9ac1543",
+                    "path": "<Keyboard>/backspace",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "TestHurt",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

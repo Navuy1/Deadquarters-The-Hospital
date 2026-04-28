@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.VFX;
 
 public class CharacterController : MonoBehaviour
 {
@@ -91,6 +93,8 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private AnimationCurve CamShakeX;
     [SerializeField] private AnimationCurve CamShakeY;
     [SerializeField] private AnimationCurve CamShakeRot;
+    [SerializeField] private VisualEffect BloodFX;
+    [SerializeField] private GameObject CustomCursor;
 
     private PlayerControls controls;
 
@@ -132,6 +136,8 @@ public class CharacterController : MonoBehaviour
     private float shotCooldown = 60f / 400f;
     private bool flashlightOn = true;
 
+    private float bloodFactor = 0;
+
     private List<Bullet> bullets = new List<Bullet>();
 
     private List<AudioSource> soundSources = new List<AudioSource>();
@@ -164,6 +170,7 @@ public class CharacterController : MonoBehaviour
     }
     private void Start()
     {
+        Cursor.visible = false;
 
         innerFootClass = new Foot(InnerFoot, 0.5f, Footsteps);
         outerFootClass = new Foot(OuterFoot, 0.0f, Footsteps);
@@ -178,6 +185,8 @@ public class CharacterController : MonoBehaviour
 
         controls.Player.ReadyMelee.started += ctx => ReadyMelee(ctx);
         controls.Player.ReadyMelee.canceled += ctx => ReadyGun(ctx);
+
+        controls.Player.TestHurt.started += ctx => TestHurt(ctx);
     }
     private void StartWalk(InputAction.CallbackContext context)
     {
@@ -266,6 +275,56 @@ public class CharacterController : MonoBehaviour
     private void ReadyGun(InputAction.CallbackContext context)
     {
         melee = false;
+    }
+
+    private void TestHurt(InputAction.CallbackContext context)
+    {
+        AudioClip[] hurtSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Takumi/Hurt");
+
+        if (hurtSounds.Length > 0)
+        {
+            Debug.Log("hurt");
+            int randomIndex = Random.Range(0, hurtSounds.Length);
+
+            AudioClip randomSound = hurtSounds[randomIndex];
+
+            AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource1.clip = randomSound;
+            soundSource1.Play();
+            soundSources.Add(soundSource1);
+        }
+
+        /*AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
+        soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/impact1");
+        soundSource2.Play();
+        soundSources.Add(soundSource2);*/
+
+        camShakeTime = 0;
+
+        if (bloodFactor < 1.0f)
+        {
+            bloodFactor += 0.1f;
+            BloodFX.SendEvent("OnPlay");
+        }
+        else
+        {
+            bloodFactor = 0.0f;
+        }
+
+        if (facingLeft)
+        {
+            AbdomenSpring.push(new Vector3(0, 0, -30));
+            ChestSpring.push(new Vector3(0, 0, -30));
+            CamPosSpring.push(new Vector3(0.2f, 0, 0));
+            CamRotSpring.push(-15);
+        }
+        else
+        {
+            AbdomenSpring.push(new Vector3(0, 0, 30));
+            ChestSpring.push(new Vector3(0, 0, 30));
+            CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+            CamRotSpring.push(15);
+        }
     }
 
     // Update is called once per frame
@@ -374,6 +433,9 @@ public class CharacterController : MonoBehaviour
             //ChestSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 0.5f);
         }
 
+        CustomCursor.transform.position = mousePos;
+        CustomCursor.transform.rotation = Quaternion.FromToRotation(new Vector3(-1, 1, 0).normalized, aimDir);
+
         if (!melee)
         {
             Machete.transform.localScale = Vector3.zero;
@@ -397,7 +459,7 @@ public class CharacterController : MonoBehaviour
 
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
         velocity.x = wishX * walkSpeed;
-        print("grounded: "+isGrounded);
+        //print("grounded: "+isGrounded);
         if (isGrounded && velocity.y < 0)
         {
             velocity.y = 0;
@@ -474,6 +536,30 @@ public class CharacterController : MonoBehaviour
                 i--;
             }
         }
+
+        Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        Abdomen.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        Chest.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteHead.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteIH.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteOH.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteILA.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteIUA.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteOLA.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteOUA.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteILL.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteIUL.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteOLL.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        SpriteOUL.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        InnerFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        OuterFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        /*var properties = Abdomen.GetComponent<SpriteRenderer>().material.GetPropertyNames(MaterialPropertyType.Float);
+        for (int i = 0; i < properties.Length; i++)
+        {
+            print(properties[i]);
+        }*/
+
+        //print(Abdomen.GetComponent<SpriteRenderer>().material.GetFloat("_BloodFactor"));
     }
 
     private void FixedUpdate()
