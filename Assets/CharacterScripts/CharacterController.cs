@@ -151,7 +151,7 @@ public class CharacterController : MonoBehaviour
     {
         AbdomenSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
         ChestSpring = new SpringVec3(0.75f, 0.5f, 0.6f, Vector3.zero, 6.0f);
-        CamPosSpring = new SpringVec3(0.5f, 0.5f, 0.5f, Vector3.zero, 3.0f);
+        CamPosSpring = new SpringVec3(1f, 0.5f, 0.8f, Vector3.zero, 2.0f);
         CamRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 8.0f);
         RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
         RecoilRot = new SpringF(0.25f, 0.6f, 0.8f, 0, 6.0f);
@@ -236,8 +236,8 @@ public class CharacterController : MonoBehaviour
             if (facingLeft)
             {
                 RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
-                RecoilRot.push(-30);
-                RecoilRot.setPosition(RecoilRot.getPosition() - 45);
+                RecoilRot.push(-15);
+                RecoilRot.setPosition(RecoilRot.getPosition() - 15);
                 AbdomenSpring.push(new Vector3(0, 0, -15));
                 ChestSpring.push(new Vector3(0, 0, -15));
                 CamPosSpring.push(new Vector3(0.2f, 0, 0));
@@ -246,8 +246,8 @@ public class CharacterController : MonoBehaviour
             else
             {
                 RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
-                RecoilRot.push(30);
-                RecoilRot.setPosition(RecoilRot.getPosition() + 45);
+                RecoilRot.push(15);
+                RecoilRot.setPosition(RecoilRot.getPosition() + 15);
                 AbdomenSpring.push(new Vector3(0, 0, 15));
                 ChestSpring.push(new Vector3(0, 0, 15));
                 CamPosSpring.push(new Vector3(-0.2f, 0, 0));
@@ -497,8 +497,8 @@ public class CharacterController : MonoBehaviour
         CamRotSpring.setTarget(wishX);
         Camera.main.orthographicSize = 2 + Mathf.Abs(aimVec.x) * 6;
 
-        Camera.main.transform.position = CamPosSpring.getPosition() + new Vector3(CamShakeX.Evaluate(camShakeTime), CamShakeY.Evaluate(camShakeTime), 0) * 0.25f;
-        Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition() + CamShakeRot.Evaluate(camShakeTime) * 2.5f);
+        Camera.main.transform.position = CamPosSpring.getPosition() + new Vector3(CamShakeX.Evaluate(camShakeTime), CamShakeY.Evaluate(camShakeTime), 0) * 0.1f;
+        Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition() + CamShakeRot.Evaluate(camShakeTime));
 
         if (Time.time - lastShot > muzzleFlashLength)
         {
