@@ -343,9 +343,9 @@ public class CharacterController : MonoBehaviour
         if (aimDir.x != 0)
         {
             float aimAngle = Mathf.Atan2(aimDir.y, aimDir.x);
-            OuterWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, -0.25f) + (Vector2)RecoilPos.getPosition();
+            OuterWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
             OuterWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
-            InnerWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.5f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, -0.25f) + (Vector2)RecoilPos.getPosition();
+            InnerWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
             InnerWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
         }
 
@@ -387,8 +387,8 @@ public class CharacterController : MonoBehaviour
             {
                 HeadPivot.transform.rotation = Quaternion.FromToRotation(-Vector2.right, aimDir);
 
-                AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * -15f);
-                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * -30f);
+                AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * -10f);
+                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * -15f);
             }
 
             //AbdomenSpring.setTarget(Quaternion.FromToRotation(-Vector2.right, aimDir).eulerAngles * 1f);
@@ -432,8 +432,8 @@ public class CharacterController : MonoBehaviour
             {
                 HeadPivot.transform.rotation = Quaternion.FromToRotation(Vector2.right, aimDir);
 
-                AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * 15f);
-                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * 30f);
+                AbdomenSpring.setTarget(new Vector3(0, 0, aimDir.y) * 10f);
+                ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * 15f);
             }
 
             //AbdomenSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 1f);
