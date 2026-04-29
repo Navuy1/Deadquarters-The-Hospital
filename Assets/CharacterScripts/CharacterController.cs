@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.VFX;
 
@@ -80,26 +82,42 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private GameObject LookAnchor;
     [SerializeField] private GameObject Gun;
     [SerializeField] private GameObject Machete;
+
     [SerializeField] private Light2D MuzzleFlash1;
     [SerializeField] private Light2D MuzzleFlash2;
     [SerializeField] private Light2D MuzzleFlash3;
+
     [SerializeField] private Light2D FlashlightMain;
     [SerializeField] private Light2D FlashlightGlow;
     [SerializeField] private Light2D FlashlightRim;
+
     [SerializeField] private ParticleSystem MuzzleFX;
     [SerializeField] private ParticleSystem GasFX;
     [SerializeField] private ParticleSystem SmokeFX;
+
     [SerializeField] private GameObject Muzzle;
+
     [SerializeField] private GameObject TracerPrefab;
     [SerializeField] private GameObject BulletContainer;
+
     [SerializeField] private GameObject EjectionPort;
     [SerializeField] private ParticleSystem CasingFX;
+
     [SerializeField] private AudioSource Footsteps;
+
     [SerializeField] private AnimationCurve CamShakeX;
     [SerializeField] private AnimationCurve CamShakeY;
     [SerializeField] private AnimationCurve CamShakeRot;
+
     [SerializeField] private VisualEffect BloodFX;
+
     [SerializeField] private GameObject CustomCursor;
+
+    [SerializeField] private Volume GlobalVolume;
+
+    [SerializeField] private AnimationCurve SwingX;
+    [SerializeField] private AnimationCurve SwingY;
+    [SerializeField] private AnimationCurve SwingRot;
 
     private PlayerControls controls;
 
@@ -113,9 +131,12 @@ public class CharacterController : MonoBehaviour
     private SpringVec3 ChestSpring;
     private SpringVec3 CamPosSpring;
     private SpringF CamRotSpring;
+    private SpringF CamZoomSpring;
     private SpringVec3 RecoilPos;
     private SpringF RecoilRot;
     private SpringVec3 PelvisSpring;
+    private SpringVec3 MachetePosSpring;
+    private SpringF MacheteRotSpring;
 
     private float gravity = 32.0f;
     private float walkSpeed = 4.0f;
@@ -148,6 +169,11 @@ public class CharacterController : MonoBehaviour
     private List<AudioSource> soundSources = new List<AudioSource>();
 
     private bool melee = false;
+    private bool swingingMelee = false;
+    private float meleeSwingTime = 0;
+    private float meleeSwingLength = 1;
+    private float meleeSwingInfluence = 0;
+    private float lastMeleeSwing = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -155,11 +181,14 @@ public class CharacterController : MonoBehaviour
     {
         AbdomenSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
         ChestSpring = new SpringVec3(0.75f, 0.5f, 0.6f, Vector3.zero, 6.0f);
-        CamPosSpring = new SpringVec3(1f, 0.5f, 0.8f, Vector3.zero, 2.0f);
+        CamPosSpring = new SpringVec3(1.0f, 0.5f, 0.8f, Vector3.zero, 2.0f);
         CamRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 8.0f);
+        CamZoomSpring = new SpringF(1.0f, 0.8f, 0.9f, 0, 6.0f);
         RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
         RecoilRot = new SpringF(0.25f, 0.6f, 0.8f, 0, 6.0f);
         PelvisSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
+        MachetePosSpring = new SpringVec3(0.25f, 0.5f, 0.8f, Vector3.zero, 14.0f);
+        MacheteRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 12.0f);
 
         controls = new PlayerControls();
     }
@@ -229,49 +258,56 @@ public class CharacterController : MonoBehaviour
 
     private void Attack(InputAction.CallbackContext context)
     {
-        if (Time.time - lastShot > shotCooldown) {
-            print("BANG");
-            lastShot = Time.time;
-            MuzzleFlash1.enabled = true;
-            MuzzleFlash2.enabled = true;
-            MuzzleFlash3.enabled = true;
-            AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-            soundSource.clip = HandgunFire;
-            soundSource.Play();
-            soundSources.Add(soundSource);
-            MuzzleFX.Emit(10);
-            GasFX.Emit(10);
-
-            GameObject tracer = Instantiate(TracerPrefab);
-            tracer.transform.SetParent(BulletContainer.transform, true);
-            Vector3 fireDir = Muzzle.transform.right;
-            tracer.transform.localScale = new Vector3(0, 0, 0);
-            tracer.transform.localPosition = Muzzle.transform.position;
-            bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f));
-
-            if (facingLeft)
+        if (!melee) {
+            if (Time.time - lastShot > shotCooldown)
             {
-                RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
-                RecoilRot.push(-15);
-                RecoilRot.setPosition(RecoilRot.getPosition() - 15);
-                AbdomenSpring.push(new Vector3(0, 0, -15));
-                ChestSpring.push(new Vector3(0, 0, -15));
-                CamPosSpring.push(new Vector3(0.2f, 0, 0));
-                CamRotSpring.push(-5);
+                print("BANG");
+                lastShot = Time.time;
+                MuzzleFlash1.enabled = true;
+                MuzzleFlash2.enabled = true;
+                MuzzleFlash3.enabled = true;
+                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource.clip = HandgunFire;
+                soundSource.Play();
+                soundSources.Add(soundSource);
+                MuzzleFX.Emit(10);
+                GasFX.Emit(10);
+
+                GameObject tracer = Instantiate(TracerPrefab);
+                tracer.transform.SetParent(BulletContainer.transform, true);
+                Vector3 fireDir = Muzzle.transform.right;
+                tracer.transform.localScale = new Vector3(0, 0, 0);
+                tracer.transform.localPosition = Muzzle.transform.position;
+                bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f));
+
+                if (facingLeft)
+                {
+                    RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
+                    RecoilRot.push(-15);
+                    RecoilRot.setPosition(RecoilRot.getPosition() - 15);
+                    AbdomenSpring.push(new Vector3(0, 0, -15));
+                    ChestSpring.push(new Vector3(0, 0, -15));
+                    CamPosSpring.push(new Vector3(0.2f, 0, 0));
+                    CamRotSpring.push(-5);
+                }
+                else
+                {
+                    RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
+                    RecoilRot.push(15);
+                    RecoilRot.setPosition(RecoilRot.getPosition() + 15);
+                    AbdomenSpring.push(new Vector3(0, 0, 15));
+                    ChestSpring.push(new Vector3(0, 0, 15));
+                    CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+                    CamRotSpring.push(5);
+                }
+
+                CasingFX.Emit(1);
+                camShakeTime = 0;
             }
             else
             {
-                RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
-                RecoilRot.push(15);
-                RecoilRot.setPosition(RecoilRot.getPosition() + 15);
-                AbdomenSpring.push(new Vector3(0, 0, 15));
-                ChestSpring.push(new Vector3(0, 0, 15));
-                CamPosSpring.push(new Vector3(-0.2f, 0, 0));
-                CamRotSpring.push(5);
-            }
 
-            CasingFX.Emit(1);
-            camShakeTime = 0;
+            }
         }
     }
     private void ToggleFlashlight(InputAction.CallbackContext context)
@@ -287,6 +323,12 @@ public class CharacterController : MonoBehaviour
     private void ReadyMelee(InputAction.CallbackContext context)
     {
         melee = true;
+        MachetePosSpring.setPosition(OuterWrist.transform.localPosition);
+        MacheteRotSpring.setPosition(OuterWrist.transform.rotation.eulerAngles.z);
+        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+        soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/equip");
+        soundSource.Play();
+        soundSources.Add(soundSource);
     }
 
     private void ReadyGun(InputAction.CallbackContext context)
@@ -301,7 +343,7 @@ public class CharacterController : MonoBehaviour
         if (hurtSounds.Length > 0)
         {
             Debug.Log("hurt");
-            int randomIndex = Random.Range(0, hurtSounds.Length);
+            int randomIndex = UnityEngine.Random.Range(0, hurtSounds.Length);
 
             AudioClip randomSound = hurtSounds[randomIndex];
 
@@ -359,10 +401,36 @@ public class CharacterController : MonoBehaviour
         if (aimDir.x != 0)
         {
             float aimAngle = Mathf.Atan2(aimDir.y, aimDir.x);
-            OuterWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
-            OuterWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
-            InnerWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
-            InnerWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
+            if (!melee)
+            {
+                OuterWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
+                OuterWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
+                InnerWrist.transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, 0) + (Vector2)RecoilPos.getPosition();
+                InnerWrist.transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg + RecoilRot.getPosition());
+            } else
+            {
+                float macheteRot = Mathf.PI / 2.5f + Mathf.Atan2(aimDir.y, Mathf.Abs(aimDir.x)) * 0.25f;
+                Vector2 machetePos = new Vector2(Mathf.Cos(macheteRot) * (facingLeft ? -1 : 1), Mathf.Sin(macheteRot));
+                MacheteRotSpring.setTarget(Mathf.Atan2(machetePos.y, machetePos.x) * Mathf.Rad2Deg);
+                machetePos = new Vector2(machetePos.x, machetePos.y * 0.5f);
+                MachetePosSpring.setTarget(machetePos);
+                Dictionary<string, GameObject> wrists = new Dictionary<string, GameObject>();
+                if (facingLeft)
+                {
+                    wrists.Add("left", OuterWrist);
+                    wrists.Add("right", InnerWrist);
+                    Machete.transform.SetParent(SpriteIH.transform, false);
+                } else
+                {
+                    wrists.Add("left", InnerWrist);
+                    wrists.Add("right", OuterWrist);
+                    Machete.transform.SetParent(SpriteOH.transform, false);
+                }
+                wrists["right"].transform.localPosition = MachetePosSpring.getPosition();
+                wrists["right"].transform.rotation = Quaternion.Euler(0, 0, MacheteRotSpring.getPosition());
+                wrists["left"].transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, -0.25f);
+                wrists["left"].transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg);
+            }
         }
 
         if (facingLeft) {
@@ -520,7 +588,8 @@ public class CharacterController : MonoBehaviour
 
         CamPosSpring.setTarget(LookAnchor.transform.position + new Vector3(aimVec.x * 10, 0, 0));
         CamRotSpring.setTarget(wishX);
-        Camera.main.orthographicSize = 2 + Mathf.Abs(aimVec.x) * 6;
+        CamZoomSpring.setTarget(2 + Mathf.Abs(aimVec.x) * 6);
+        Camera.main.orthographicSize = CamZoomSpring.getPosition();
 
         Camera.main.transform.position = CamPosSpring.getPosition() + new Vector3(CamShakeX.Evaluate(camShakeTime), CamShakeY.Evaluate(camShakeTime), 0) * 0.1f;
         Camera.main.transform.rotation = Quaternion.Euler(0, 0, CamRotSpring.getPosition() + CamShakeRot.Evaluate(camShakeTime));

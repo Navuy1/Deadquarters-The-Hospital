@@ -19,7 +19,7 @@ public class GroundItem : MonoBehaviour
         var mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         var plrPos = Player.transform.position;
 
-        if ((itemPos - mousePos).magnitude < 1 && (itemPos - plrPos).magnitude < 5)
+        if ((itemPos - mousePos).magnitude < 1 && (itemPos - plrPos).magnitude < 3)
         {
             InteractIcon.color = Color.Lerp(InteractIcon.color, new Color(1, 1, 1), Time.deltaTime * 10);
         } else

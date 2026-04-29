@@ -6387,7 +6387,7 @@ MonoBehaviour:
   m_Intensity: 25
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 00000000
+  m_ApplyToSortingLayers: 7ba5cfe1
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -11935,6 +11935,79 @@ MonoBehaviour:
     m_RotationOrder: 4
   BloodFX: {fileID: 6058559293045501830}
   CustomCursor: {fileID: 2819174994399859074}
+  GlobalVolume: {fileID: 0}
+  SwingX:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -1.6571434
+      outSlope: -1.6571434
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.08333331
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  SwingY:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2.4018173
+      outSlope: 2.4018173
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.09466849
+    - serializedVersion: 3
+      time: 1
+      value: -0.9981467
+      inSlope: -5.2644615
+      outSlope: -5.2644615
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.07014334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  SwingRot:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3.449251
+      outSlope: 3.449251
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.059141546
+    - serializedVersion: 3
+      time: 1
+      value: -1.0020206
+      inSlope: -2.4392037
+      outSlope: -2.4392037
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.09469432
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &4346079457119018745
 GameObject:
   m_ObjectHideFlags: 0
@@ -13074,7 +13147,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -13490,7 +13563,7 @@ MonoBehaviour:
   m_Intensity: 10
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -13574,7 +13647,7 @@ MonoBehaviour:
   m_Intensity: 25
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc37204
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -18883,7 +18956,7 @@ MonoBehaviour:
   m_Intensity: 2
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -24357,7 +24430,7 @@ MonoBehaviour:
   m_Intensity: 10
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088bbbc3720400000000
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1a7bff022
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
