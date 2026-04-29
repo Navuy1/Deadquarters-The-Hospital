@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AdaptivePerformance;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.VFX;
@@ -31,13 +32,16 @@ public class CharacterController : MonoBehaviour
 
     [Header("Feet")]
 
-    [SerializeField] private GameObject FootAnchor;
+    [SerializeField] private GameObject InnerFootAnchor;
+    [SerializeField] private GameObject OuterFootAnchor;
     [SerializeField] private GameObject InnerFoot;
     [SerializeField] private GameObject OuterFoot;
 
     [Header("IK Arms")]
 
-    [SerializeField] private GameObject Shoulder;
+    [SerializeField] private GameObject LShoulder;
+    [SerializeField] private GameObject RShoulder;
+    [SerializeField] private GameObject OShoulder;
     [SerializeField] private GameObject InnerUpperArm;
     [SerializeField] private GameObject InnerLowerArm;
     [SerializeField] private GameObject InnerWrist;
@@ -208,6 +212,17 @@ public class CharacterController : MonoBehaviour
         {
             velocity.y = 12.0f;
             PelvisSpring.push(new Vector3(0, -0.5f, 0));
+
+            if (facingLeft)
+            {
+                AbdomenSpring.push(new Vector3(0, 0, 15));
+                ChestSpring.push(new Vector3(0, 0, 15));
+            }
+            else
+            {
+                AbdomenSpring.push(new Vector3(0, 0, -15));
+                ChestSpring.push(new Vector3(0, 0, -15));
+            }
         }
     }
 
@@ -391,8 +406,14 @@ public class CharacterController : MonoBehaviour
                 ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * -15f);
             }
 
+            InnerArm.Solve(LShoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
+            OuterArm.Solve(OShoulder.transform.position, OuterWrist.transform.position, OuterUpperArm.transform, OuterLowerArm.transform, 90.0f);
+
             //AbdomenSpring.setTarget(Quaternion.FromToRotation(-Vector2.right, aimDir).eulerAngles * 1f);
             //ChestSpring.setTarget(Quaternion.FromToRotation(-Vector2.right, aimDir).eulerAngles * 0.5f);
+
+            InnerFootAnchor.transform.localPosition = Vector3.Lerp(InnerFootAnchor.transform.localPosition, new Vector3(-0.1f, -2, 0), Time.deltaTime * 30);
+            OuterFootAnchor.transform.localPosition = Vector3.Lerp(OuterFootAnchor.transform.localPosition, new Vector3(0.1f, -2, 0), Time.deltaTime * 30);
         } else {
             HeadPivot.transform.position = NeckR.transform.position;
             InnerLeg.Solve(Hip.transform.position, InnerAnkleR.transform.position, InnerUpperLeg.transform, InnerLowerLeg.transform, 90.0f);
@@ -436,8 +457,14 @@ public class CharacterController : MonoBehaviour
                 ChestSpring.setTarget(new Vector3(0, 0, aimDir.y) * 15f);
             }
 
+            InnerArm.Solve(RShoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
+            OuterArm.Solve(OShoulder.transform.position, OuterWrist.transform.position, OuterUpperArm.transform, OuterLowerArm.transform, 90.0f);
+
             //AbdomenSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 1f);
             //ChestSpring.setTarget(Quaternion.FromToRotation(Vector2.right, aimDir).eulerAngles * 0.5f);
+
+            InnerFootAnchor.transform.localPosition = Vector3.Lerp(InnerFootAnchor.transform.localPosition, new Vector3(0.1f, -2, 0), Time.deltaTime * 30);
+            OuterFootAnchor.transform.localPosition = Vector3.Lerp(OuterFootAnchor.transform.localPosition, new Vector3(-0.1f, -2, 0), Time.deltaTime * 30);
         }
 
         CustomCursor.transform.position = mousePos;
@@ -460,9 +487,6 @@ public class CharacterController : MonoBehaviour
         }
 
         //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
-
-        InnerArm.Solve(Shoulder.transform.position, InnerWrist.transform.position, InnerUpperArm.transform, InnerLowerArm.transform, 90.0f);
-        OuterArm.Solve(Shoulder.transform.position, OuterWrist.transform.position, OuterUpperArm.transform, OuterLowerArm.transform, 90.0f);
 
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
         velocity.x = wishX * walkSpeed;
@@ -525,13 +549,25 @@ public class CharacterController : MonoBehaviour
         if (isGrounded && !wasGrounded)
         {
             PelvisSpring.push(new Vector3(0, -0.25f, 0));
+
+            if (facingLeft)
+            {
+                AbdomenSpring.push(new Vector3(0, 0, 30));
+                ChestSpring.push(new Vector3(0, 0, 15));
+            }
+            else
+            {
+                AbdomenSpring.push(new Vector3(0, 0, -30));
+                ChestSpring.push(new Vector3(0, 0, -15));
+            }
         }
         wasGrounded = isGrounded;
 
         if (camShakeTime < 1)
             camShakeTime += Time.deltaTime;
 
-        FootAnchor.transform.localRotation = Quaternion.Lerp(FootAnchor.transform.localRotation, Quaternion.Euler(0, 0, isGrounded ? 0 : (facingLeft ? 45 : -45)), Time.deltaTime * 30);
+        InnerFootAnchor.transform.localRotation = Quaternion.Lerp(InnerFootAnchor.transform.localRotation, Quaternion.Euler(0, 0, isGrounded ? 0 : (facingLeft ? 45 : -45)), Time.deltaTime * 30);
+        OuterFootAnchor.transform.localRotation = Quaternion.Lerp(OuterFootAnchor.transform.localRotation, Quaternion.Euler(0, 0, isGrounded ? 0 : (facingLeft ? 45 : -45)), Time.deltaTime * 30);
 
         for (int i = 0; i < bullets.Count; i++)
         {
