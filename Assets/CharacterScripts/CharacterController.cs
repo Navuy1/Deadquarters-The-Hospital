@@ -176,6 +176,7 @@ public class CharacterController : MonoBehaviour
     private void Start()
     {
         Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Confined;
 
         innerFootClass = new Foot(InnerFoot, 0.5f, Footsteps);
         outerFootClass = new Foot(OuterFoot, 0.0f, Footsteps);
