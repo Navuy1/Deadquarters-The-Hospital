@@ -82,18 +82,27 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private GameObject LookAnchor;
     [SerializeField] private GameObject Gun;
     [SerializeField] private GameObject Machete;
+    [SerializeField] private SpriteRenderer SpriteMachete;
+    [SerializeField] private GameObject HeldFlashlight;
 
     [SerializeField] private Light2D MuzzleFlash1;
     [SerializeField] private Light2D MuzzleFlash2;
     [SerializeField] private Light2D MuzzleFlash3;
 
-    [SerializeField] private Light2D FlashlightMain;
-    [SerializeField] private Light2D FlashlightGlow;
-    [SerializeField] private Light2D FlashlightRim;
+    [SerializeField] private Light2D FlashlightMain1;
+    [SerializeField] private Light2D FlashlightGlow1;
+    [SerializeField] private Light2D FlashlightRim1;
+
+    [SerializeField] private Light2D FlashlightMain2;
+    [SerializeField] private Light2D FlashlightGlow2;
+    [SerializeField] private Light2D FlashlightRim2;
 
     [SerializeField] private ParticleSystem MuzzleFX;
     [SerializeField] private ParticleSystem GasFX;
     [SerializeField] private ParticleSystem SmokeFX;
+
+    [SerializeField] private ParticleSystem ParryFX;
+    [SerializeField] private VisualEffect ParryBlood;
 
     [SerializeField] private GameObject Muzzle;
 
@@ -118,6 +127,11 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private AnimationCurve SwingX;
     [SerializeField] private AnimationCurve SwingY;
     [SerializeField] private AnimationCurve SwingRot;
+
+    [Header("Debug")]
+    [SerializeField] bool AlwaysParry;
+    [SerializeField] bool DebugDamageLeft;
+    [SerializeField] bool DisableBlood;
 
     private PlayerControls controls;
 
@@ -150,6 +164,7 @@ public class CharacterController : MonoBehaviour
     private bool isGrounded;
     private float wishX = 0;
     private Vector2 velocity = Vector2.zero;
+    private float pushX = 0;
     private float walkDir;
     private float walkInfluence;
     private float camShakeTime;
@@ -168,12 +183,15 @@ public class CharacterController : MonoBehaviour
 
     private List<AudioSource> soundSources = new List<AudioSource>();
 
+    private bool wishMelee = false;
     private bool melee = false;
     private bool swingingMelee = false;
     private float meleeSwingTime = 0;
-    private float meleeSwingLength = 1;
+    private float meleeSwingLength = 0.1f;
     private float meleeSwingInfluence = 0;
     private float lastMeleeSwing = 0;
+    private float lastMeleeReady = 0;
+    private float lastGunReady = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -181,14 +199,14 @@ public class CharacterController : MonoBehaviour
     {
         AbdomenSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
         ChestSpring = new SpringVec3(0.75f, 0.5f, 0.6f, Vector3.zero, 6.0f);
-        CamPosSpring = new SpringVec3(1.0f, 0.5f, 0.8f, Vector3.zero, 2.0f);
+        CamPosSpring = new SpringVec3(1.0f, 0.5f, 1.0f, Vector3.zero, 2.0f);
         CamRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 8.0f);
-        CamZoomSpring = new SpringF(1.0f, 0.8f, 0.9f, 0, 6.0f);
+        CamZoomSpring = new SpringF(1.0f, 0.8f, 1.4f, 0, 6.0f);
         RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
         RecoilRot = new SpringF(0.25f, 0.6f, 0.8f, 0, 6.0f);
         PelvisSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
-        MachetePosSpring = new SpringVec3(0.25f, 0.5f, 0.8f, Vector3.zero, 14.0f);
-        MacheteRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 12.0f);
+        MachetePosSpring = new SpringVec3(1.0f, 0.5f, 1.2f, Vector3.zero, 12.0f);
+        MacheteRotSpring = new SpringF(0.5f, 0.6f, 1f, 0, 12.0f);
 
         controls = new PlayerControls();
     }
@@ -304,9 +322,42 @@ public class CharacterController : MonoBehaviour
                 CasingFX.Emit(1);
                 camShakeTime = 0;
             }
-            else
+        }
+        else
+        {
+            if (!swingingMelee)
             {
+                lastMeleeSwing = Time.time;
+                swingingMelee = true;
+                camShakeTime = 0;
 
+                AudioClip[] atkSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Weapons/Machete/Attack");
+
+                if (atkSounds.Length > 0)
+                {
+                    Debug.Log("swing");
+                    int randomIndex = UnityEngine.Random.Range(0, atkSounds.Length);
+
+                    AudioClip randomSound = atkSounds[randomIndex];
+
+                    AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                    soundSource.clip = randomSound;
+                    soundSource.Play();
+                    soundSources.Add(soundSource);
+                }
+
+                if (facingLeft)
+                {
+                    AbdomenSpring.push(new Vector3(0, 0, 15));
+                    ChestSpring.push(new Vector3(0, 0, 15));
+                    pushX = (walkDir == 0 ? -8 : 0);
+                }
+                else
+                {
+                    AbdomenSpring.push(new Vector3(0, 0, -15));
+                    ChestSpring.push(new Vector3(0, 0, -15));
+                    pushX = (walkDir == 0 ? 8 : 0);
+                }
             }
         }
     }
@@ -322,18 +373,12 @@ public class CharacterController : MonoBehaviour
 
     private void ReadyMelee(InputAction.CallbackContext context)
     {
-        melee = true;
-        MachetePosSpring.setPosition(OuterWrist.transform.localPosition);
-        MacheteRotSpring.setPosition(OuterWrist.transform.rotation.eulerAngles.z);
-        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-        soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/equip");
-        soundSource.Play();
-        soundSources.Add(soundSource);
+        wishMelee = true;
     }
 
     private void ReadyGun(InputAction.CallbackContext context)
     {
-        melee = false;
+        wishMelee = false;
     }
 
     private void TestHurt(InputAction.CallbackContext context)
@@ -362,7 +407,7 @@ public class CharacterController : MonoBehaviour
 
         BloodFX.SetFloat("Amount", Mathf.Lerp(8, 128, bloodFactor));
 
-        if (bloodFactor < 1.0f)
+        if (bloodFactor < 1.0f && !DisableBlood)
         {
             bloodFactor += 0.1f;
             BloodFX.SendEvent("OnPlay");
@@ -372,19 +417,21 @@ public class CharacterController : MonoBehaviour
             bloodFactor = 0.0f;
         }
 
-        if (facingLeft)
+        if (DebugDamageLeft)
         {
             AbdomenSpring.push(new Vector3(0, 0, -30));
-            ChestSpring.push(new Vector3(0, 0, 30));
+            ChestSpring.push(new Vector3(0, 0, -15));
             CamPosSpring.push(new Vector3(0.2f, 0, 0));
             CamRotSpring.push(-15);
+            pushX = 6;
         }
         else
         {
             AbdomenSpring.push(new Vector3(0, 0, 30));
-            ChestSpring.push(new Vector3(0, 0, -30));
+            ChestSpring.push(new Vector3(0, 0, 15));
             CamPosSpring.push(new Vector3(-0.2f, 0, 0));
             CamRotSpring.push(15);
+            pushX = -6;
         }
     }
 
@@ -414,20 +461,37 @@ public class CharacterController : MonoBehaviour
                 MacheteRotSpring.setTarget(Mathf.Atan2(machetePos.y, machetePos.x) * Mathf.Rad2Deg);
                 machetePos = new Vector2(machetePos.x, machetePos.y * 0.5f);
                 MachetePosSpring.setTarget(machetePos);
+
+                if (Time.time - lastMeleeSwing < meleeSwingLength)
+                {
+                    meleeSwingTime = (Time.time - lastMeleeSwing) / meleeSwingLength;
+                    MachetePosSpring.setPosition(new Vector2
+                        (
+                            (0.5f + SwingX.Evaluate(meleeSwingTime)) * (facingLeft ? -1.0f : 0.8f),
+                            SwingY.Evaluate(meleeSwingTime)
+                        )
+                    );
+                    MacheteRotSpring.setPosition(SwingRot.Evaluate(meleeSwingTime) * (facingLeft ? -1 : 1) * 120 + (facingLeft ? 180 : 0));
+                }
+
                 Dictionary<string, GameObject> wrists = new Dictionary<string, GameObject>();
                 if (facingLeft)
                 {
                     wrists.Add("left", OuterWrist);
                     wrists.Add("right", InnerWrist);
                     Machete.transform.SetParent(SpriteIH.transform, false);
+                    SpriteMachete.sortingOrder = -2;
+                    HeldFlashlight.transform.SetParent(SpriteOH.transform, false);
                 } else
                 {
                     wrists.Add("left", InnerWrist);
                     wrists.Add("right", OuterWrist);
                     Machete.transform.SetParent(SpriteOH.transform, false);
+                    SpriteMachete.sortingOrder = 3;
+                    HeldFlashlight.transform.SetParent(SpriteIH.transform, false);
                 }
                 wrists["right"].transform.localPosition = MachetePosSpring.getPosition();
-                wrists["right"].transform.rotation = Quaternion.Euler(0, 0, MacheteRotSpring.getPosition());
+                wrists["right"].transform.rotation = Quaternion.Euler(0, 0, MacheteRotSpring.getPosition() + (facingLeft ? -20 : 15));
                 wrists["left"].transform.localPosition = aimDir * 0.4f + new Vector2((aimDir.y + 0.6f) * aimDir.x / Mathf.Abs(aimDir.x) * 0.25f, -0.25f);
                 wrists["left"].transform.rotation = Quaternion.Euler(0, 0, aimAngle * Mathf.Rad2Deg);
             }
@@ -544,21 +608,30 @@ public class CharacterController : MonoBehaviour
             Machete.transform.localScale = Vector3.zero;
 
             Gun.transform.localScale = Vector3.one;
-            FlashlightMain.enabled = true;
-            FlashlightGlow.enabled = true;
-            FlashlightRim.enabled = true;
+            FlashlightMain1.enabled = true;
+            FlashlightGlow1.enabled = true;
+            FlashlightRim1.enabled = true;
+
+            FlashlightMain2.enabled = false;
+            FlashlightGlow2.enabled = false;
+            FlashlightRim2.enabled = false;
         } else
         {
             Gun.transform.localScale = Vector3.zero;
-            FlashlightMain.enabled = false;
-            FlashlightGlow.enabled = false;
-            FlashlightRim.enabled = false;
+            FlashlightMain1.enabled = false;
+            FlashlightGlow1.enabled = false;
+            FlashlightRim1.enabled = false;
+
+            FlashlightMain2.enabled = true;
+            FlashlightGlow2.enabled = true;
+            FlashlightRim2.enabled = true;
         }
 
         //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
 
+        pushX = Mathf.Lerp(pushX, 0, Time.deltaTime * 10);
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
-        velocity.x = wishX * walkSpeed;
+        velocity.x = wishX * walkSpeed + pushX;
         //print("grounded: "+isGrounded);
         if (isGrounded && velocity.y < 0)
         {
@@ -576,6 +649,8 @@ public class CharacterController : MonoBehaviour
         {
             walkInfluence = Mathf.Lerp(walkInfluence, 0, Time.deltaTime * 15);
         }
+
+        walkInfluence += pushX / walkSpeed * 0.05f;
 
         innerFootClass.Move(walkInfluence);
         outerFootClass.Move(walkInfluence);
@@ -606,14 +681,22 @@ public class CharacterController : MonoBehaviour
         FlashlightRim.enabled = flashlightOn;*/
         if (flashlightOn)
         {
-            FlashlightMain.intensity = Mathf.Lerp(FlashlightMain.intensity, 2, Time.deltaTime * 60);
-            FlashlightRim.intensity = Mathf.Lerp(FlashlightMain.intensity, 1, Time.deltaTime * 60);
-            FlashlightGlow.intensity = Mathf.Lerp(FlashlightMain.intensity, 10, Time.deltaTime * 60);
+            FlashlightMain1.intensity = Mathf.Lerp(FlashlightMain1.intensity, 2, Time.deltaTime * 60);
+            FlashlightRim1.intensity = Mathf.Lerp(FlashlightMain1.intensity, 1, Time.deltaTime * 60);
+            FlashlightGlow1.intensity = Mathf.Lerp(FlashlightMain1.intensity, 10, Time.deltaTime * 60);
+
+            FlashlightMain2.intensity = Mathf.Lerp(FlashlightMain2.intensity, 2, Time.deltaTime * 60);
+            FlashlightRim2.intensity = Mathf.Lerp(FlashlightMain2.intensity, 1, Time.deltaTime * 60);
+            FlashlightGlow2.intensity = Mathf.Lerp(FlashlightMain2.intensity, 10, Time.deltaTime * 60);
         } else
         {
-            FlashlightMain.intensity = Mathf.Lerp(FlashlightMain.intensity, 0, Time.deltaTime * 45);
-            FlashlightRim.intensity = Mathf.Lerp(FlashlightMain.intensity, 0, Time.deltaTime * 45);
-            FlashlightGlow.intensity = Mathf.Lerp(FlashlightMain.intensity, 0, Time.deltaTime * 45);
+            FlashlightMain1.intensity = Mathf.Lerp(FlashlightMain1.intensity, 0, Time.deltaTime * 45);
+            FlashlightRim1.intensity = Mathf.Lerp(FlashlightMain1.intensity, 0, Time.deltaTime * 45);
+            FlashlightGlow1.intensity = Mathf.Lerp(FlashlightMain1.intensity, 0, Time.deltaTime * 45);
+
+            FlashlightMain2.intensity = Mathf.Lerp(FlashlightMain2.intensity, 0, Time.deltaTime * 45);
+            FlashlightRim2.intensity = Mathf.Lerp(FlashlightMain2.intensity, 0, Time.deltaTime * 45);
+            FlashlightGlow2.intensity = Mathf.Lerp(FlashlightMain2.intensity, 0, Time.deltaTime * 45);
         }
 
         if (isGrounded && !wasGrounded)
@@ -701,6 +784,74 @@ public class CharacterController : MonoBehaviour
                 Destroy(source);
                 i--;
             }
+        }
+
+        if (Time.time - lastMeleeSwing < 0.5f) swingingMelee = true;
+        else swingingMelee = false;
+
+        if (!wishMelee && !swingingMelee && Time.time - lastMeleeReady > 0.5f && melee) {
+            melee = false;
+            lastGunReady = Time.time;
+            AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Handgun/equip");
+            soundSource.Play();
+            soundSources.Add(soundSource);
+        }
+        if (wishMelee && Time.time - lastGunReady > 0.5f && !melee) {
+            melee = true;
+            lastMeleeReady = Time.time;
+            AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/equip");
+            soundSource1.Play();
+            soundSources.Add(soundSource1);
+
+            bool parry = AlwaysParry;
+            if (parry)
+            {
+                bool parryLeft = DebugDamageLeft;
+                Vector2 mousePos = Mouse.current.position.ReadValue();
+
+                if ((parryLeft && mousePos.x > Screen.width / 2) || (!parryLeft && mousePos.x < Screen.width / 2))
+                {
+                    Mouse.current.WarpCursorPosition(new Vector2(Screen.width - mousePos.x, mousePos.y));
+                    facingLeft = !facingLeft;
+                }
+
+                MachetePosSpring.push(new Vector3(0, -1, 0));
+                MacheteRotSpring.push((facingLeft ? 45 : -45));
+
+                ParryFX.Emit(16);
+
+                ParryBlood.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
+                if (!DisableBlood)
+                ParryBlood.SendEvent("OnPlay");
+
+                if (facingLeft)
+                {
+                    AbdomenSpring.push(new Vector3(0, 0, -15));
+                    ChestSpring.push(new Vector3(0, 0, -15));
+                    CamPosSpring.push(new Vector3(0.2f, 0, 0));
+                    CamRotSpring.push(-5);
+                    pushX = 6;
+                }
+                else
+                {
+                    AbdomenSpring.push(new Vector3(0, 0, 15));
+                    ChestSpring.push(new Vector3(0, 0, 15));
+                    CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+                    CamRotSpring.push(5);
+                    pushX = -6;
+                }
+
+                camShakeTime = 0;
+                AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/parry");
+                soundSource2.Play();
+                soundSources.Add(soundSource2);
+            }
+
+            MachetePosSpring.setPosition(OuterWrist.transform.localPosition);
+            MacheteRotSpring.setPosition(OuterWrist.transform.rotation.eulerAngles.z);
         }
     }
 }
