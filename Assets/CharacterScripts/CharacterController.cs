@@ -23,6 +23,7 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private GameObject OuterAnkleR;
 
     [Header("Torso")]
+
     [SerializeField] private GameObject Pelvis;
     [SerializeField] private GameObject PivotAbdomen;
     [SerializeField] private GameObject Abdomen;
@@ -129,6 +130,7 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private AnimationCurve SwingRot;
 
     [Header("Debug")]
+
     [SerializeField] bool AlwaysParry;
     [SerializeField] bool DebugDamageLeft;
     [SerializeField] bool DisableBlood;
@@ -159,11 +161,11 @@ public class CharacterController : MonoBehaviour
     private bool facingLeft = false;
 
     private bool isWalking = false;
-    private bool isJumping = false;
     private bool wasGrounded;
     private bool isGrounded;
     private float wishX = 0;
     private Vector2 velocity = Vector2.zero;
+    private float speedFactor = 1;
     private float pushX = 0;
     private float walkDir;
     private float walkInfluence;
@@ -178,6 +180,8 @@ public class CharacterController : MonoBehaviour
     private bool flashlightOn = true;
 
     private float bloodFactor = 0;
+    private float lastHitTaken = 0;
+    private float playerStunLength = 1.0f;
 
     private List<Bullet> bullets = new List<Bullet>();
 
@@ -188,7 +192,6 @@ public class CharacterController : MonoBehaviour
     private bool swingingMelee = false;
     private float meleeSwingTime = 0;
     private float meleeSwingLength = 0.1f;
-    private float meleeSwingInfluence = 0;
     private float lastMeleeSwing = 0;
     private float lastMeleeReady = 0;
     private float lastGunReady = 0;
@@ -276,87 +279,92 @@ public class CharacterController : MonoBehaviour
 
     private void Attack(InputAction.CallbackContext context)
     {
-        if (!melee) {
-            if (Time.time - lastShot > shotCooldown)
-            {
-                print("BANG");
-                lastShot = Time.time;
-                MuzzleFlash1.enabled = true;
-                MuzzleFlash2.enabled = true;
-                MuzzleFlash3.enabled = true;
-                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource.clip = HandgunFire;
-                soundSource.Play();
-                soundSources.Add(soundSource);
-                MuzzleFX.Emit(10);
-                GasFX.Emit(10);
-
-                GameObject tracer = Instantiate(TracerPrefab);
-                tracer.transform.SetParent(BulletContainer.transform, true);
-                Vector3 fireDir = Muzzle.transform.right;
-                tracer.transform.localScale = new Vector3(0, 0, 0);
-                tracer.transform.localPosition = Muzzle.transform.position;
-                bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f));
-
-                if (facingLeft)
-                {
-                    RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
-                    RecoilRot.push(-15);
-                    RecoilRot.setPosition(RecoilRot.getPosition() - 15);
-                    AbdomenSpring.push(new Vector3(0, 0, -15));
-                    ChestSpring.push(new Vector3(0, 0, -15));
-                    CamPosSpring.push(new Vector3(0.2f, 0, 0));
-                    CamRotSpring.push(-5);
-                }
-                else
-                {
-                    RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
-                    RecoilRot.push(15);
-                    RecoilRot.setPosition(RecoilRot.getPosition() + 15);
-                    AbdomenSpring.push(new Vector3(0, 0, 15));
-                    ChestSpring.push(new Vector3(0, 0, 15));
-                    CamPosSpring.push(new Vector3(-0.2f, 0, 0));
-                    CamRotSpring.push(5);
-                }
-
-                CasingFX.Emit(1);
-                camShakeTime = 0;
-            }
-        }
-        else
+        if (Time.time - lastHitTaken > playerStunLength)
         {
-            if (!swingingMelee)
+            if (!melee)
             {
-                lastMeleeSwing = Time.time;
-                swingingMelee = true;
-                camShakeTime = 0;
-
-                AudioClip[] atkSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Weapons/Machete/Attack");
-
-                if (atkSounds.Length > 0)
+                if (Time.time - lastShot > shotCooldown)
                 {
-                    Debug.Log("swing");
-                    int randomIndex = UnityEngine.Random.Range(0, atkSounds.Length);
-
-                    AudioClip randomSound = atkSounds[randomIndex];
-
+                    print("BANG");
+                    lastShot = Time.time;
+                    MuzzleFlash1.enabled = true;
+                    MuzzleFlash2.enabled = true;
+                    MuzzleFlash3.enabled = true;
                     AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                    soundSource.clip = randomSound;
+                    soundSource.clip = HandgunFire;
                     soundSource.Play();
                     soundSources.Add(soundSource);
-                }
+                    MuzzleFX.Emit(10);
+                    GasFX.Emit(10);
 
-                if (facingLeft)
-                {
-                    AbdomenSpring.push(new Vector3(0, 0, 15));
-                    ChestSpring.push(new Vector3(0, 0, 15));
-                    pushX = (walkDir == 0 ? -8 : 0);
+                    GameObject tracer = Instantiate(TracerPrefab);
+                    tracer.transform.SetParent(BulletContainer.transform, true);
+                    Vector3 fireDir = Muzzle.transform.right;
+                    tracer.transform.localScale = new Vector3(0, 0, 0);
+                    tracer.transform.localPosition = Muzzle.transform.position;
+                    bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f));
+
+                    if (facingLeft)
+                    {
+                        RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
+                        RecoilRot.push(-15);
+                        RecoilRot.setPosition(RecoilRot.getPosition() - 15);
+                        AbdomenSpring.push(new Vector3(0, 0, -15));
+                        ChestSpring.push(new Vector3(0, 0, -15));
+                        CamPosSpring.push(new Vector3(0.2f, 0, 0));
+                        CamRotSpring.push(-5);
+                    }
+                    else
+                    {
+                        RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
+                        RecoilRot.push(15);
+                        RecoilRot.setPosition(RecoilRot.getPosition() + 15);
+                        AbdomenSpring.push(new Vector3(0, 0, 15));
+                        ChestSpring.push(new Vector3(0, 0, 15));
+                        CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+                        CamRotSpring.push(5);
+                    }
+
+                    CasingFX.Emit(1);
+                    camShakeTime = 0;
                 }
-                else
+            }
+            else
+            {
+                if (!swingingMelee)
                 {
-                    AbdomenSpring.push(new Vector3(0, 0, -15));
-                    ChestSpring.push(new Vector3(0, 0, -15));
-                    pushX = (walkDir == 0 ? 8 : 0);
+                    lastMeleeSwing = Time.time;
+                    swingingMelee = true;
+                    camShakeTime = 0;
+                    speedFactor = 0.5f;
+
+                    AudioClip[] atkSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Weapons/Machete/Attack");
+
+                    if (atkSounds.Length > 0)
+                    {
+                        Debug.Log("swing");
+                        int randomIndex = UnityEngine.Random.Range(0, atkSounds.Length);
+
+                        AudioClip randomSound = atkSounds[randomIndex];
+
+                        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                        soundSource.clip = randomSound;
+                        soundSource.Play();
+                        soundSources.Add(soundSource);
+                    }
+
+                    if (facingLeft)
+                    {
+                        AbdomenSpring.push(new Vector3(0, 0, 15));
+                        ChestSpring.push(new Vector3(0, 0, 15));
+                        pushX = (walkDir == 0 ? -8 : 0);
+                    }
+                    else
+                    {
+                        AbdomenSpring.push(new Vector3(0, 0, -15));
+                        ChestSpring.push(new Vector3(0, 0, -15));
+                        pushX = (walkDir == 0 ? 8 : 0);
+                    }
                 }
             }
         }
@@ -383,6 +391,7 @@ public class CharacterController : MonoBehaviour
 
     private void TestHurt(InputAction.CallbackContext context)
     {
+        lastHitTaken = Time.time;
         AudioClip[] hurtSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Takumi/Hurt");
 
         if (hurtSounds.Length > 0)
@@ -404,6 +413,7 @@ public class CharacterController : MonoBehaviour
         soundSources.Add(soundSource2);*/
 
         camShakeTime = 0;
+        speedFactor = 0;
 
         BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
 
@@ -631,7 +641,8 @@ public class CharacterController : MonoBehaviour
 
         pushX = Mathf.Lerp(pushX, 0, Time.deltaTime * 10);
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
-        velocity.x = wishX * walkSpeed + pushX;
+        speedFactor = Mathf.Lerp(speedFactor, 1, Time.deltaTime * 1);
+        velocity.x = wishX * walkSpeed * speedFactor + pushX;
         //print("grounded: "+isGrounded);
         if (isGrounded && velocity.y < 0)
         {
@@ -644,7 +655,7 @@ public class CharacterController : MonoBehaviour
 
         if (isGrounded)
         {
-            walkInfluence = Mathf.Lerp(walkInfluence, wishX, Time.deltaTime * 15);
+            walkInfluence = Mathf.Lerp(walkInfluence, wishX*speedFactor, Time.deltaTime * 15);
         } else
         {
             walkInfluence = Mathf.Lerp(walkInfluence, 0, Time.deltaTime * 15);
