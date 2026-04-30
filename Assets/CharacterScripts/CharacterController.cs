@@ -405,7 +405,7 @@ public class CharacterController : MonoBehaviour
 
         camShakeTime = 0;
 
-        BloodFX.SetFloat("Amount", Mathf.Lerp(8, 128, bloodFactor));
+        BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
 
         if (bloodFactor < 1.0f && !DisableBlood)
         {
