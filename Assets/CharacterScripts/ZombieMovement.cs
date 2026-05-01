@@ -394,8 +394,8 @@ public class ZombieMovement : MonoBehaviour
             BloodFX.SendEvent("OnPlay");
         }
 
-        if (!attacking)
-            lastAttack = Time.time - 0.5f;
+        if (!attacking && !machete)
+            //lastAttack = Time.time - 0.5f;
 
         if (health <= 0)
         {

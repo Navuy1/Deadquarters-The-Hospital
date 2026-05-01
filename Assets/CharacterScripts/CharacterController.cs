@@ -1015,7 +1015,7 @@ public class CharacterController : MonoBehaviour
             for (float i = 0; i < 1; i += 0.1f) {
                 Vector3 rayOrigin = Vector3.Lerp(bladeBase, bladeTip, i);
 
-                RaycastHit2D hit = Physics2D.Raycast(rayOrigin, SpriteMachete.transform.right, 0.1f, ZombieLayer);
+                RaycastHit2D hit = Physics2D.Raycast(rayOrigin, SpriteMachete.transform.right, 0.0f, ZombieLayer);
 
                 if (hit)
                 {
