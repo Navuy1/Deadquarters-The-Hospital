@@ -4,6 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AdaptivePerformance;
 using UnityEngine.InputSystem;
+using UnityEngine.Profiling;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.VFX;
@@ -74,6 +75,7 @@ public class CharacterController : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private GameObject CharacterAudioSource;
+    [SerializeField] private AudioSource Footsteps;
 
     [SerializeField] public AudioClip HandgunFire;
     [SerializeField] public AudioClip FlashlightSound;
@@ -112,8 +114,6 @@ public class CharacterController : MonoBehaviour
 
     [SerializeField] private GameObject EjectionPort;
     [SerializeField] private ParticleSystem CasingFX;
-
-    [SerializeField] private AudioSource Footsteps;
 
     [SerializeField] private AnimationCurve CamShakeX;
     [SerializeField] private AnimationCurve CamShakeY;
@@ -187,14 +187,25 @@ public class CharacterController : MonoBehaviour
 
     private List<AudioSource> soundSources = new List<AudioSource>();
 
+    private VolumeProfile volProfile;
+    private ColorAdjustments colorAdjustments;
+
     private bool wishMelee = false;
     private bool melee = false;
     private bool swingingMelee = false;
     private float meleeSwingTime = 0;
-    private float meleeSwingLength = 0.1f;
+    private float meleeSwingLength = 0.2f;
     private float lastMeleeSwing = 0;
     private float lastMeleeReady = 0;
     private float lastGunReady = 0;
+
+    private float incomingAttackInvoked = 0;
+    private float parryWindow = 0.5f;
+    private float perfectParryWindow = 0.9f;
+    private float incomingAttackDelay = 1.0f;
+    public bool beingAttacked = false;
+    private bool parrying = false;
+    private ZombieMovement zombieAttacking;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
@@ -225,6 +236,13 @@ public class CharacterController : MonoBehaviour
     }
     private void Start()
     {
+        volProfile = GlobalVolume.profile;
+
+        if (volProfile.TryGet<ColorAdjustments>(out colorAdjustments))
+        {
+            colorAdjustments.colorFilter.value = Color.white;
+        }
+
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Confined;
 
@@ -242,7 +260,7 @@ public class CharacterController : MonoBehaviour
         controls.Player.ReadyMelee.started += ctx => ReadyMelee(ctx);
         controls.Player.ReadyMelee.canceled += ctx => ReadyGun(ctx);
 
-        controls.Player.TestHurt.started += ctx => TestHurt(ctx);
+        //controls.Player.TestHurt.started += ctx => TestHurt(ctx);
     }
     private void StartWalk(InputAction.CallbackContext context)
     {
@@ -445,6 +463,80 @@ public class CharacterController : MonoBehaviour
         }
     }
 
+    public void QueueReceiveAttack(ZombieMovement dealtFrom)
+    {
+        beingAttacked = true;
+        incomingAttackInvoked = Time.time;
+        zombieAttacking = dealtFrom;
+    }
+
+    public void ReceiveAttack(ZombieMovement dealtFrom)
+    {
+        beingAttacked = false;
+
+        float zombieDistance = Math.Abs(zombieAttacking.transform.position.x - transform.position.x);
+
+        if (zombieDistance < 2.5f)
+        {
+            colorAdjustments.colorFilter.value = Color.Lerp(colorAdjustments.colorFilter.value, Color.red, 0.5f);
+
+            bool comingFromLeft = (dealtFrom.transform.position.x - transform.position.x) < 0;
+
+            lastHitTaken = Time.time;
+            AudioClip[] hurtSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Takumi/Hurt");
+
+            if (hurtSounds.Length > 0)
+            {
+                Debug.Log("hurt");
+                int randomIndex = UnityEngine.Random.Range(0, hurtSounds.Length);
+
+                AudioClip randomSound = hurtSounds[randomIndex];
+
+                AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource1.clip = randomSound;
+                soundSource1.Play();
+                soundSources.Add(soundSource1);
+            }
+
+            /*AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/impact1");
+            soundSource2.Play();
+            soundSources.Add(soundSource2);*/
+
+            camShakeTime = 0;
+            speedFactor = 0;
+
+            BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
+
+            if (bloodFactor < 1.0f && !DisableBlood)
+            {
+                bloodFactor += 0.1f;
+                BloodFX.SendEvent("OnPlay");
+            }
+            else
+            {
+                bloodFactor = 0.0f;
+            }
+
+            if (comingFromLeft)
+            {
+                AbdomenSpring.push(new Vector3(0, 0, -30));
+                ChestSpring.push(new Vector3(0, 0, -15));
+                CamPosSpring.push(new Vector3(0.2f, 0, 0));
+                CamRotSpring.push(-15);
+                pushX = 6;
+            }
+            else
+            {
+                AbdomenSpring.push(new Vector3(0, 0, 30));
+                ChestSpring.push(new Vector3(0, 0, 15));
+                CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+                CamRotSpring.push(15);
+                pushX = -6;
+            }
+        }
+    }
+
     // Update is called once per frame
     private void Update()
     {
@@ -526,6 +618,7 @@ public class CharacterController : MonoBehaviour
             SpriteOUA.GetComponent<SpriteRenderer>().flipY = true;
             SpriteOLA.GetComponent<SpriteRenderer>().flipY = true;
             SpriteHead.GetComponent<SpriteRenderer>().flipX = true;
+            SpriteIH.GetComponent<SpriteRenderer>().flipY = true;
             SpriteOH.GetComponent<SpriteRenderer>().flipY = true;
             Gun.GetComponent<SpriteRenderer>().flipY = true;
             Pelvis.GetComponent<SpriteRenderer>().flipX = true;
@@ -576,6 +669,7 @@ public class CharacterController : MonoBehaviour
             SpriteOUA.GetComponent<SpriteRenderer>().flipY = false;
             SpriteOLA.GetComponent<SpriteRenderer>().flipY = false;
             SpriteHead.GetComponent<SpriteRenderer>().flipX = false;
+            SpriteIH.GetComponent<SpriteRenderer>().flipY = false;
             SpriteOH.GetComponent<SpriteRenderer>().flipY = false;
             Gun.GetComponent<SpriteRenderer>().flipY = false;
             Pelvis.GetComponent<SpriteRenderer>().flipX = false;
@@ -663,14 +757,14 @@ public class CharacterController : MonoBehaviour
 
         walkInfluence += pushX / walkSpeed * 0.05f;
 
-        innerFootClass.Move(walkInfluence);
-        outerFootClass.Move(walkInfluence);
+        innerFootClass.Move(walkInfluence, Time.time * walkSpeed / 4);
+        outerFootClass.Move(walkInfluence, Time.time * walkSpeed / 4);
 
         float k = (float)(Time.time % 1);
         Pelvis.transform.localPosition = new Vector2(0, 0.25f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 0.12f) * Mathf.Abs(wishX) + (Vector2)PelvisSpring.getPosition();
 
-        PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
-        PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f));
+        PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f) + new Vector3(0, 0, 5f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 2.5f) * wishX);
+        PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f) + new Vector3(0, 0, 5f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 2.5f) * wishX);
 
         CamPosSpring.setTarget(LookAnchor.transform.position + new Vector3(aimVec.x * 10, 0, 0));
         CamRotSpring.setTarget(wishX);
@@ -778,29 +872,97 @@ public class CharacterController : MonoBehaviour
         {
             //SmokeFX.Stop();
         }
+
+        colorAdjustments.colorFilter.value = Color.Lerp(colorAdjustments.colorFilter.value, Color.white, Time.deltaTime * 15);
+        colorAdjustments.postExposure.value = Mathf.Lerp(colorAdjustments.postExposure.value, 0, Time.deltaTime * 5);
     }
 
+    private void MacheteParry(bool perfect)
+    {
+        beingAttacked = false;
+        parrying = false;
+
+        bool parryLeft = (zombieAttacking.transform.position.x - transform.position.x) < 0;
+        Vector2 mousePos = Mouse.current.position.ReadValue();
+
+        if ((parryLeft && mousePos.x > Screen.width / 2) || (!parryLeft && mousePos.x < Screen.width / 2))
+        {
+            Mouse.current.WarpCursorPosition(new Vector2(Screen.width - mousePos.x, mousePos.y));
+            facingLeft = !facingLeft;
+        }
+
+        MachetePosSpring.push(new Vector3(0, -1, 0));
+        MacheteRotSpring.push((facingLeft ? 45 : -45));
+
+        ParryFX.Emit(16);
+
+        ParryBlood.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
+        if (!DisableBlood)
+            ParryBlood.SendEvent("OnPlay");
+
+        if (facingLeft)
+        {
+            AbdomenSpring.push(new Vector3(0, 0, -15));
+            ChestSpring.push(new Vector3(0, 0, -15));
+            CamPosSpring.push(new Vector3(0.2f, 0, 0));
+            CamRotSpring.push(-5);
+            pushX = 6;
+        }
+        else
+        {
+            AbdomenSpring.push(new Vector3(0, 0, 15));
+            ChestSpring.push(new Vector3(0, 0, 15));
+            CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+            CamRotSpring.push(5);
+            pushX = -6;
+        }
+
+        camShakeTime = 0;
+        AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
+        String soundPath = "Sounds/Character/Weapons/Machete/parry";
+        if (perfect) soundPath = "Sounds/Character/Weapons/Machete/perfectparry";
+        if (perfect) colorAdjustments.postExposure.value = 3;
+        soundSource2.clip = Resources.Load<AudioClip>(soundPath);
+        soundSource2.Play();
+        soundSources.Add(soundSource2);
+
+        zombieAttacking.AttackResponse(perfect ? 5.0f : 0.1f);
+    }
     private void FixedUpdate()
     {
         isGrounded = Physics2D.OverlapCircle(GroundCheck.transform.position, 0.2f, GroundLayer);
         isWalking = velocity.x > 0;
         facingLeft = aimDir.x < 0;
 
-        for (int i = 0; i < soundSources.Count; i++)
+        CustomCursor.GetComponent<SpriteRenderer>().color = Color.white;
+
+        if (beingAttacked)
         {
-            var source = soundSources[i];
-            if (!source.isPlaying)
+            if (Time.time - incomingAttackInvoked > perfectParryWindow)
             {
-                soundSources.Remove(source);
-                Destroy(source);
-                i--;
+                CustomCursor.GetComponent<SpriteRenderer>().color = Color.red;
+            }
+            else if (Time.time - incomingAttackInvoked > parryWindow)
+            {
+                CustomCursor.GetComponent<SpriteRenderer>().color = Color.green;
             }
         }
+
+        for (int i = 0; i < soundSources.Count; i++)
+            {
+                var source = soundSources[i];
+                if (!source.isPlaying)
+                {
+                    soundSources.Remove(source);
+                    Destroy(source);
+                    i--;
+                }
+            }
 
         if (Time.time - lastMeleeSwing < 0.5f) swingingMelee = true;
         else swingingMelee = false;
 
-        if (!wishMelee && !swingingMelee && Time.time - lastMeleeReady > 0.5f && melee) {
+        if (!wishMelee && !swingingMelee && Time.time - lastMeleeReady > 1.0f && melee) {
             melee = false;
             lastGunReady = Time.time;
             AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
@@ -816,53 +978,28 @@ public class CharacterController : MonoBehaviour
             soundSource1.Play();
             soundSources.Add(soundSource1);
 
-            bool parry = AlwaysParry;
+            float zombieDistance = Math.Abs(zombieAttacking.transform.position.x - transform.position.x);
+            bool parry = (beingAttacked && Time.time - incomingAttackInvoked > parryWindow && zombieDistance < 2.5f);
             if (parry)
             {
-                bool parryLeft = DebugDamageLeft;
-                Vector2 mousePos = Mouse.current.position.ReadValue();
-
-                if ((parryLeft && mousePos.x > Screen.width / 2) || (!parryLeft && mousePos.x < Screen.width / 2))
-                {
-                    Mouse.current.WarpCursorPosition(new Vector2(Screen.width - mousePos.x, mousePos.y));
-                    facingLeft = !facingLeft;
-                }
-
-                MachetePosSpring.push(new Vector3(0, -1, 0));
-                MacheteRotSpring.push((facingLeft ? 45 : -45));
-
-                ParryFX.Emit(16);
-
-                ParryBlood.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
-                if (!DisableBlood)
-                ParryBlood.SendEvent("OnPlay");
-
-                if (facingLeft)
-                {
-                    AbdomenSpring.push(new Vector3(0, 0, -15));
-                    ChestSpring.push(new Vector3(0, 0, -15));
-                    CamPosSpring.push(new Vector3(0.2f, 0, 0));
-                    CamRotSpring.push(-5);
-                    pushX = 6;
-                }
-                else
-                {
-                    AbdomenSpring.push(new Vector3(0, 0, 15));
-                    ChestSpring.push(new Vector3(0, 0, 15));
-                    CamPosSpring.push(new Vector3(-0.2f, 0, 0));
-                    CamRotSpring.push(5);
-                    pushX = -6;
-                }
-
-                camShakeTime = 0;
-                AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/parry");
-                soundSource2.Play();
-                soundSources.Add(soundSource2);
+                parrying = true;
+                MacheteParry(Time.time - incomingAttackInvoked > perfectParryWindow);
             }
 
             MachetePosSpring.setPosition(OuterWrist.transform.localPosition);
             MacheteRotSpring.setPosition(OuterWrist.transform.rotation.eulerAngles.z);
+        }
+
+        if (beingAttacked && Time.time - incomingAttackInvoked > incomingAttackDelay)
+        {
+            if (parrying)
+            {
+                //MacheteParry();
+            }
+            else
+            {
+                ReceiveAttack(zombieAttacking);
+            }
         }
     }
 }

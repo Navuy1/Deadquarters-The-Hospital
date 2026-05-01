@@ -60,17 +60,17 @@ public class Foot
     {
         return -3.0f * Mathf.Sin(2 * Mathf.PI * k + Mathf.PI) * 0.25f - 0.15f;
     }
-    public void Move(float strength)
+    public void Move(float strength, float T)
     {
-        float k = (float)((Time.time + timeOffset) % 1);
+        float k = (float)((T + timeOffset) % 1);
         foot.transform.localPosition = new Vector2(getX(k) * strength, getY(k) * 0.4f * Mathf.Abs(strength));
         foot.transform.localRotation = Quaternion.Euler(0, 0, getRot(k) * Mathf.Rad2Deg * strength);
 
         AudioClip[] stepSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Footsteps");
 
-        if (Mathf.Abs(strength) > 0.1 && k - 0.3f < 0.01 && Time.time - lastStep > soundCooldown && stepSounds.Length > 0)
+        if (Mathf.Abs(strength) > 0.1 && k - 0.3f < 0.01 && T - lastStep > soundCooldown && stepSounds.Length > 0)
         {
-            lastStep = Time.time;
+            lastStep = T;
             Debug.Log("step");
             int randomIndex = Random.Range(0, stepSounds.Length);
 

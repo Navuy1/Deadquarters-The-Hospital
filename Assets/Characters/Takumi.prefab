@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1142607991607833939}
   - component: {fileID: 910404857436758666}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: MacheteSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -100,7 +100,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 572209359916164821}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7937741109050059225}
   - component: {fileID: 5023002640711179292}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FlashGlow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -174,7 +174,7 @@ MonoBehaviour:
   m_Intensity: 10
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -215,7 +215,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3407783597975151568}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: NeckRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -248,7 +248,7 @@ GameObject:
   - component: {fileID: 278634286857450968}
   - component: {fileID: 8161963043613868745}
   - component: {fileID: 3001144193340266}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OLA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -349,7 +349,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b7ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.296875, y: -0.171875, z: 0}
   - {x: -0.296875, y: 0.171875, z: 0}
@@ -391,7 +391,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5962228037060943923}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterLowerArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -423,7 +423,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 976410871359552224}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ChestAttach
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -458,7 +458,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4644193555626516687}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerAnkleR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -489,7 +489,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8153958262789942170}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerLowerArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -521,7 +521,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7419997517099458997}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -556,7 +556,7 @@ GameObject:
   - component: {fileID: 2936122655845773987}
   - component: {fileID: 1375981393257573944}
   - component: {fileID: 2583882397064239467}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Abdomen
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -657,7 +657,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.25, y: -0.34375, z: 0}
   - {x: -0.25, y: 0.34375, z: 0}
@@ -699,7 +699,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7576721028411174904}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerLowerLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -731,7 +731,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4064841981260293931}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Center
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -765,7 +765,7 @@ GameObject:
   - component: {fileID: 6649675697627869588}
   - component: {fileID: 4960629090842392275}
   - component: {fileID: 4130003321932024332}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5658,7 +5658,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8031638988450063938}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerFootAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5691,7 +5691,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1558909656460611383}
   - component: {fileID: 3940459761326036322}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HeldFlashlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5786,7 +5786,7 @@ GameObject:
   - component: {fileID: 5380641238819696533}
   - component: {fileID: 4891991098841178096}
   - component: {fileID: 6914934641565942471}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OLL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5887,7 +5887,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.18750003, y: -0.34375, z: 0}
   - {x: -0.18750003, y: 0.34375, z: 0}
@@ -5931,7 +5931,7 @@ GameObject:
   - component: {fileID: 3782937809849970096}
   - component: {fileID: 8317465492794124678}
   - component: {fileID: 624110049889638784}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Chest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6034,7 +6034,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.34375, y: -0.34375, z: 0}
   - {x: -0.34375, y: 0.34375, z: 0}
@@ -6076,7 +6076,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8057390013057170500}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AudioSource
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6109,7 +6109,7 @@ GameObject:
   - component: {fileID: 3148944791175067121}
   - component: {fileID: 4383902533521577930}
   - component: {fileID: 2962048882437412588}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6212,7 +6212,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b7ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.203125, y: -0.15625, z: 0}
   - {x: -0.203125, y: 0.15625, z: 0}
@@ -6254,7 +6254,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2567586678025377329}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ParticleEmitter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6288,7 +6288,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1063993954689970008}
   - component: {fileID: 789756758860207435}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: CursorSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6356,11 +6356,11 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1060351023
-  m_SortingLayer: 3
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6554736390298987251, guid: 5a4182939047d5f499e6958b9a904a76, type: 3}
-  m_Color: {r: 1, g: 0.95688105, b: 0.7607843, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -6380,7 +6380,7 @@ GameObject:
   - component: {fileID: 8766219272498572457}
   - component: {fileID: 5387323378813610931}
   - component: {fileID: 1970603870602615457}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Casing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11274,7 +11274,7 @@ GameObject:
   - component: {fileID: 7730586127485345411}
   - component: {fileID: 8559111258300040619}
   - component: {fileID: 5735913309065131573}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: IUA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11375,7 +11375,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b7ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.328125, y: -0.203125, z: 0}
   - {x: -0.328125, y: 0.203125, z: 0}
@@ -11418,7 +11418,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4015007793090260418}
   - component: {fileID: 6428024956502127627}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: MuzzleFlash2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11460,7 +11460,7 @@ MonoBehaviour:
   m_Intensity: 25
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 7ba5cfe1
+  m_ApplyToSortingLayers: 7ba5cfe1f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -11501,7 +11501,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9101521134873760909}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerWrist
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11533,7 +11533,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2545857644971257969}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11565,7 +11565,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8802422511132932808}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterLowerLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11598,7 +11598,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8467457588585725529}
   - component: {fileID: 5775028288456851267}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Body
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11650,7 +11650,7 @@ GameObject:
   - component: {fileID: 6257896957297016497}
   - component: {fileID: 612817004037511296}
   - component: {fileID: 8003717441081936894}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16485,7 +16485,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7056076529895179072}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: LookAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16517,7 +16517,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6376726160492136127}
   - component: {fileID: 8130342160240214870}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Footsteps
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16645,7 +16645,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9068324027521978158}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16680,7 +16680,7 @@ GameObject:
   - component: {fileID: 1890161045049264752}
   - component: {fileID: 5777903839667646412}
   - component: {fileID: 3900753428635237613}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Takumi
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -16773,7 +16773,7 @@ Rigidbody2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
@@ -16851,6 +16851,7 @@ MonoBehaviour:
     m_Bits: 64
   RBD: {fileID: 1890161045049264752}
   CharacterAudioSource: {fileID: 2603066578474839743}
+  Footsteps: {fileID: 8130342160240214870}
   HandgunFire: {fileID: 8300000, guid: 2e9c91c6a2e9e7e4b9cc1dbe706bf3ea, type: 3}
   FlashlightSound: {fileID: 8300000, guid: ce6838b43a885b64295966a372b3bef5, type: 3}
   LookAnchor: {fileID: 3473106571282785165}
@@ -16877,7 +16878,6 @@ MonoBehaviour:
   BulletContainer: {fileID: 0}
   EjectionPort: {fileID: 6743049913048622058}
   CasingFX: {fileID: 5387323378813610931}
-  Footsteps: {fileID: 8130342160240214870}
   CamShakeX:
     serializedVersion: 2
     m_Curve:
@@ -17088,9 +17088,10 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  AlwaysParry: 1
+  AlwaysParry: 0
   DebugDamageLeft: 0
   DisableBlood: 0
+  beingAttacked: 0
 --- !u!1 &4346079457119018745
 GameObject:
   m_ObjectHideFlags: 0
@@ -17100,7 +17101,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8135232908349018970}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerUpperLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17134,7 +17135,7 @@ GameObject:
   - component: {fileID: 437344782199942166}
   - component: {fileID: 5938985342348741403}
   - component: {fileID: 6988754415611301449}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ILL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17235,7 +17236,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.18750003, y: -0.34375, z: 0}
   - {x: -0.18750003, y: 0.34375, z: 0}
@@ -17277,7 +17278,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4447725674112454785}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: NeckLeft
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17308,7 +17309,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9197242698440897670}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Machete
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17342,7 +17343,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2894406394481326897}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Hip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17374,7 +17375,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3634448002934578653}
   - component: {fileID: 5918038081936348453}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Flashlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17416,7 +17417,7 @@ MonoBehaviour:
   m_Intensity: 2
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -17457,7 +17458,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 238778280260883160}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: RShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17490,7 +17491,7 @@ GameObject:
   - component: {fileID: 1148791913086359095}
   - component: {fileID: 7259027781975667914}
   - component: {fileID: 4759363751327528261}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ILA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17591,7 +17592,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b7ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.296875, y: -0.171875, z: 0}
   - {x: -0.296875, y: 0.171875, z: 0}
@@ -17636,7 +17637,7 @@ GameObject:
   - component: {fileID: 8435174769550151609}
   - component: {fileID: 2332772473881770445}
   - component: {fileID: 2061206261469009409}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17739,7 +17740,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.21875, y: -0.171875, z: 0}
   - {x: -0.21875, y: 0.171875, z: 0}
@@ -17796,7 +17797,7 @@ GameObject:
   - component: {fileID: 3082859786041939276}
   - component: {fileID: 9139214910226534793}
   - component: {fileID: 7206561812355778480}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerHand
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17898,7 +17899,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b7ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.203125, y: -0.15625, z: 0}
   - {x: -0.203125, y: 0.15625, z: 0}
@@ -17940,7 +17941,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5894506391664764280}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterWrist
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17972,7 +17973,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5560664230354149310}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18003,7 +18004,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2364971742728133060}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterFootAnchor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18037,7 +18038,7 @@ GameObject:
   - component: {fileID: 788237074370495118}
   - component: {fileID: 6422585118443921859}
   - component: {fileID: 395598555420569881}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Blood
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18141,7 +18142,7 @@ VFXRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 586203047
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
 --- !u!1 &5877354836713372250
@@ -18153,7 +18154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7278603409976450287}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: LShoulder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18184,7 +18185,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5695051516034039568}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerAnkleL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18217,7 +18218,7 @@ GameObject:
   - component: {fileID: 2360595773245281224}
   - component: {fileID: 6435433405446777284}
   - component: {fileID: 5695597477061346560}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18318,7 +18319,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.265625, y: -0.28125, z: 0}
   - {x: -0.265625, y: 0.28125, z: 0}
@@ -18360,7 +18361,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4315863166783099988}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterUpperLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18393,7 +18394,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4106091917625248695}
   - component: {fileID: 5275651761416667300}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FlashRim
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18435,7 +18436,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -18478,7 +18479,7 @@ GameObject:
   - component: {fileID: 705515091663762789}
   - component: {fileID: 9147656037626783842}
   - component: {fileID: 8129569650243103588}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OUL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18579,7 +18580,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.23437501, y: -0.421875, z: 0}
   - {x: -0.23437501, y: 0.42187476, z: 0}
@@ -18621,7 +18622,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7481914087817981267}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: EjectionPort
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18655,7 +18656,7 @@ GameObject:
   - component: {fileID: 6701043587941429222}
   - component: {fileID: 4515778936311646239}
   - component: {fileID: 8954311259460439447}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18766,7 +18767,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b7ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.21875, y: -0.15625, z: 0}
   - {x: -0.21875, y: 0.15625, z: 0}
@@ -18809,7 +18810,7 @@ GameObject:
   m_Component:
   - component: {fileID: 809076693555042610}
   - component: {fileID: 5814630451904767350}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FlashGlow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18851,7 +18852,7 @@ MonoBehaviour:
   m_Intensity: 10
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -18893,7 +18894,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5026911350756845734}
   - component: {fileID: 3477813044647872747}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: MuzzleFlash1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18935,7 +18936,7 @@ MonoBehaviour:
   m_Intensity: 25
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -18976,7 +18977,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1510331343563478155}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterLeg
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19009,7 +19010,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6820296079892759766}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterUpperArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19043,7 +19044,7 @@ GameObject:
   - component: {fileID: 1931340422389135276}
   - component: {fileID: 7584447413890154186}
   - component: {fileID: 6002804681088914655}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Pelvis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19146,7 +19147,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.265625, y: -0.234375, z: 0}
   - {x: -0.265625, y: 0.234375, z: 0}
@@ -19188,7 +19189,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9106584722820985600}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterAnkleL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19221,7 +19222,7 @@ GameObject:
   - component: {fileID: 629888250236179710}
   - component: {fileID: 1262307888550820252}
   - component: {fileID: 5216683211443449515}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24058,7 +24059,7 @@ GameObject:
   - component: {fileID: 7944739569164746970}
   - component: {fileID: 2880128353913754783}
   - component: {fileID: 1711145206931976066}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: IUL
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24159,7 +24160,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.23437501, y: -0.421875, z: 0}
   - {x: -0.23437501, y: 0.42187476, z: 0}
@@ -24202,7 +24203,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5656102975460485380}
   - component: {fileID: 2425593343359164697}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Flashlight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24244,7 +24245,7 @@ MonoBehaviour:
   m_Intensity: 2
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -24287,7 +24288,7 @@ GameObject:
   - component: {fileID: 6212078234040463782}
   - component: {fileID: 8737330410287361034}
   - component: {fileID: 5029091073890338161}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Gas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29123,7 +29124,7 @@ GameObject:
   - component: {fileID: 2789188076046468756}
   - component: {fileID: 6058559293045501830}
   - component: {fileID: 6907019093709287884}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Blood
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29227,7 +29228,7 @@ VFXRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 586203047
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
 --- !u!1 &8039413281748098292
@@ -29241,7 +29242,7 @@ GameObject:
   - component: {fileID: 1662500931100560393}
   - component: {fileID: 4588292375153580071}
   - component: {fileID: 9088722066191403609}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OUA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29342,7 +29343,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b7ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.328125, y: -0.203125, z: 0}
   - {x: -0.328125, y: 0.203125, z: 0}
@@ -29387,7 +29388,7 @@ GameObject:
   - component: {fileID: 5913461070443492959}
   - component: {fileID: 7761565191154984651}
   - component: {fileID: 7150609546425729801}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterFoot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29490,7 +29491,7 @@ MonoBehaviour:
   m_CastsShadows: 1
   m_SelfShadows: 0
   m_AlphaCutoff: 0.1
-  m_ApplyToSortingLayers: 910a3eb9000000005175088b6955adf47ba5cfe1
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1f92cc85fa7bff022
   m_ShapePath:
   - {x: -0.21875, y: -0.171875, z: 0}
   - {x: -0.21875, y: 0.171875, z: 0}
@@ -29545,7 +29546,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3816667841447675627}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: InnerUpperArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29577,7 +29578,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3176206667375955594}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: ArmPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29610,7 +29611,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8540797775066717057}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AbdomenAttach
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29644,7 +29645,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6108987212048774251}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: OuterAnkleR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29676,7 +29677,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6334044198475833571}
   - component: {fileID: 5219170463961778527}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FlashRim
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29718,7 +29719,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088b00000000bbc372047ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -29760,7 +29761,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3600989156207535447}
   - component: {fileID: 2665121586343050578}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: MuzzleFlash3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29802,7 +29803,7 @@ MonoBehaviour:
   m_Intensity: 10
   m_LightVolumeIntensity: 0.1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1a7bff022
+  m_ApplyToSortingLayers: 6955adf45175088bbbc37204000000007ba5cfe1a7bff022f92cc85f
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
