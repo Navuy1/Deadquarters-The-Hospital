@@ -83,6 +83,7 @@ public class ZombieMovement : MonoBehaviour
     [Header("Other")]
 
     [SerializeField] private VisualEffect BloodFX;
+    [SerializeField] private VisualEffect AltBloodFX;
 
     private IKSolver InnerLeg = new IKSolver(0.5f, 0.5f, false);
     private IKSolver OuterLeg = new IKSolver(0.5f, 0.5f, false);
@@ -122,6 +123,7 @@ public class ZombieMovement : MonoBehaviour
 
     private float health = 100;
     private float maxHealth = 100;
+    private bool alive = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -140,6 +142,7 @@ public class ZombieMovement : MonoBehaviour
     void Update()
     {
         Vector3 playerPos = PlayerController.transform.position;
+        if (alive)
         facingLeft = (playerPos.x - transform.position.x) < 0;
 
         bool stunned = Time.time < stunTime;
@@ -221,6 +224,10 @@ public class ZombieMovement : MonoBehaviour
 
         pushX = Mathf.Lerp(pushX, 0, Time.deltaTime * 10);
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
+        if (!alive)
+        {
+            wishX = 0;
+        }
         speedFactor = Mathf.Lerp(speedFactor, 1, Time.deltaTime * 1);
         velocity.x = wishX * walkSpeed * speedFactor + pushX;
         //print("grounded: "+isGrounded);
@@ -282,7 +289,7 @@ public class ZombieMovement : MonoBehaviour
         InnerFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         OuterFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
 
-        if (Time.time - lastAttack > 2 && !stunned && playerDist < 2f && !PlayerController.beingAttacked)
+        if (Time.time - lastAttack > 2 && !stunned && playerDist < 2f && !PlayerController.beingAttacked && alive)
         {
             Attack();
         }
@@ -351,7 +358,7 @@ public class ZombieMovement : MonoBehaviour
         isWalking = velocity.x > 0;
     }
 
-    public void ReceiveAttack(Vector3 dealtFrom, Vector3 hitPos)
+    public void ReceiveAttack(Vector3 dealtFrom, Vector3 hitPos, bool machete)
     {
         
         bool comingFromLeft = (dealtFrom.x - transform.position.x) < 0;
@@ -372,19 +379,27 @@ public class ZombieMovement : MonoBehaviour
         speedFactor = 0.5f;
 
         BloodFX.transform.position = hitPos;
-        BloodFX.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
-        BloodFX.SendEvent("OnPlay");
 
-        health -= 45;
+        health -= 10;
 
         bloodFactor = Math.Max(0, (maxHealth - health)/maxHealth);
 
-        BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
-        BloodFX.SendEvent("OnPlay");
-        
+        if (machete)
+        {
+            AltBloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
+            AltBloodFX.SendEvent("OnPlay");
+        } else
+        {
+            BloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
+            BloodFX.SendEvent("OnPlay");
+        }
+
+        if (!attacking)
+            lastAttack = Time.time - 0.5f;
+
         if (health <= 0)
         {
-            Destroy(gameObject);
+            alive = false;
         }
     }
 }

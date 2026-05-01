@@ -41,7 +41,7 @@ public class Bullet
             ContactFilter2D filter = new ContactFilter2D();
             filter.SetLayerMask(layerMask);
 
-            RaycastHit2D hit = Physics2D.Raycast(lastPos, (position - lastPos), (position - lastPos).magnitude);
+            RaycastHit2D hit = Physics2D.Raycast(lastPos, (position - lastPos), (position - lastPos).magnitude, layerMask);
 
             if (hit)
             {
@@ -51,7 +51,7 @@ public class Bullet
                 Debug.Log(hit.collider.gameObject.TryGetComponent<ZombieMovement>(out zombie));
                 if (zombie != null)
                 {
-                    zombie.ReceiveAttack(lastPos, hit.point);
+                    zombie.ReceiveAttack(lastPos, hit.point, false);
                 }
                 position = hit.point;
                 lifetime = 100;

@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Profiling;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 using UnityEngine.VFX;
 
 public class CharacterController : MonoBehaviour
@@ -177,7 +178,7 @@ public class CharacterController : MonoBehaviour
 
     private float muzzleFlashLength = 0.03f;
     private float lastShot = 0f;
-    private float shotCooldown = 60f / 400f;
+    private float shotCooldown = 60f / 180f;
     private bool flashlightOn = true;
 
     private float bloodFactor = 0;
@@ -199,6 +200,8 @@ public class CharacterController : MonoBehaviour
     private float lastMeleeSwing = 0;
     private float lastMeleeReady = 0;
     private float lastGunReady = 0;
+    private bool meleeHit = false;
+    private Vector3 machetePos;
 
     private float incomingAttackInvoked = 0;
     private float parryWindow = 0.5f;
@@ -244,8 +247,8 @@ public class CharacterController : MonoBehaviour
             colorAdjustments.colorFilter.value = Color.white;
         }
 
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Confined;
+        UnityEngine.Cursor.visible = false;
+        UnityEngine.Cursor.lockState = CursorLockMode.Confined;
 
         innerFootClass = new Foot(InnerFoot, 0.5f, Footsteps);
         outerFootClass = new Foot(OuterFoot, 0.0f, Footsteps);
@@ -353,6 +356,7 @@ public class CharacterController : MonoBehaviour
                 if (!swingingMelee)
                 {
                     lastMeleeSwing = Time.time;
+                    meleeHit = false;
                     swingingMelee = true;
                     camShakeTime = 0;
                     speedFactor = 0.5f;
@@ -376,13 +380,13 @@ public class CharacterController : MonoBehaviour
                     {
                         AbdomenSpring.push(new Vector3(0, 0, 15));
                         ChestSpring.push(new Vector3(0, 0, 15));
-                        pushX = (walkDir == 0 ? -8 : 0);
+                        //pushX = 8;
                     }
                     else
                     {
                         AbdomenSpring.push(new Vector3(0, 0, -15));
                         ChestSpring.push(new Vector3(0, 0, -15));
-                        pushX = (walkDir == 0 ? 8 : 0);
+                        //pushX = -8;
                     }
                 }
             }
@@ -927,7 +931,7 @@ public class CharacterController : MonoBehaviour
         soundSource2.Play();
         soundSources.Add(soundSource2);
 
-        zombieAttacking.AttackResponse(perfect ? 5.0f : 0.1f);
+        zombieAttacking.AttackResponse(perfect ? 5.0f : 0.01f);
     }
     private void FixedUpdate()
     {
@@ -1000,6 +1004,34 @@ public class CharacterController : MonoBehaviour
             else
             {
                 ReceiveAttack(zombieAttacking);
+            }
+        }
+
+        if (swingingMelee && !meleeHit)
+        {
+            Vector3 bladeTip = SpriteMachete.transform.position + SpriteMachete.transform.up * (facingLeft ? -1.2f : 1.2f);
+            Vector3 bladeBase = Machete.transform.position;
+
+            for (float i = 0; i < 1; i += 0.1f) {
+                Vector3 rayOrigin = Vector3.Lerp(bladeBase, bladeTip, i);
+
+                RaycastHit2D hit = Physics2D.Raycast(rayOrigin, SpriteMachete.transform.right, 0.1f, ZombieLayer);
+
+                if (hit)
+                {
+                    meleeHit = true;
+                    ZombieMovement zombie;
+                    hit.collider.gameObject.TryGetComponent<ZombieMovement>(out zombie);
+                    if (zombie != null)
+                    {
+                        zombie.ReceiveAttack(machetePos, hit.point, true);
+                        AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
+                        soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/impact1");
+                        soundSource1.Play();
+                        soundSources.Add(soundSource1);
+                    }
+                    break;
+                }
             }
         }
     }
