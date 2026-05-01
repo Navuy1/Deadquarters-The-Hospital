@@ -377,7 +377,7 @@ public class ZombieMovement : MonoBehaviour
 
         health -= 34;
 
-        bloodFactor = (maxHealth - health)/maxHealth;
+        bloodFactor = Math.Max(0, (maxHealth - health)/maxHealth);
 
         BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
         BloodFX.SendEvent("OnPlay");
