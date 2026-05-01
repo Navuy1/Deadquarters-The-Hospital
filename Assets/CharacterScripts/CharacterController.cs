@@ -111,6 +111,7 @@ public class CharacterController : MonoBehaviour
 
     [SerializeField] private GameObject TracerPrefab;
     [SerializeField] private GameObject BulletContainer;
+    [SerializeField] private LayerMask ZombieLayer;
 
     [SerializeField] private GameObject EjectionPort;
     [SerializeField] private ParticleSystem CasingFX;
@@ -320,7 +321,7 @@ public class CharacterController : MonoBehaviour
                     Vector3 fireDir = Muzzle.transform.right;
                     tracer.transform.localScale = new Vector3(0, 0, 0);
                     tracer.transform.localPosition = Muzzle.transform.position;
-                    bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f));
+                    bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f, ZombieLayer));
 
                     if (facingLeft)
                     {

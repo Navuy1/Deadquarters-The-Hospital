@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AdaptivePerformance;
@@ -78,6 +79,10 @@ public class ZombieMovement : MonoBehaviour
 
     [Header("Player")]
     [SerializeField] private CharacterController PlayerController;
+
+    [Header("Other")]
+
+    [SerializeField] private VisualEffect BloodFX;
 
     private IKSolver InnerLeg = new IKSolver(0.5f, 0.5f, false);
     private IKSolver OuterLeg = new IKSolver(0.5f, 0.5f, false);
@@ -341,5 +346,27 @@ public class ZombieMovement : MonoBehaviour
     {
         isGrounded = Physics2D.OverlapCircle(GroundCheck.transform.position, 0.2f, GroundLayer);
         isWalking = velocity.x > 0;
+    }
+
+    public void ReceiveAttack(Vector3 dealtFrom, Vector3 hitPos)
+    {
+        bool comingFromLeft = (dealtFrom.x - transform.position.x) < 0;
+
+        if (comingFromLeft)
+        {
+            AbdomenSpring.push(new Vector3(0, 0, -30));
+            ChestSpring.push(new Vector3(0, 0, -15));
+            pushX = 6;
+        }
+        else
+        {
+            AbdomenSpring.push(new Vector3(0, 0, 30));
+            ChestSpring.push(new Vector3(0, 0, 15));
+            pushX = -6;
+        }
+
+        BloodFX.transform.position = hitPos;
+        BloodFX.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
+        BloodFX.SendEvent("OnPlay");
     }
 }
