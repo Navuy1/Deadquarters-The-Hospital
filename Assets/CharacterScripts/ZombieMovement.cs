@@ -120,6 +120,9 @@ public class ZombieMovement : MonoBehaviour
 
     private float bloodFactor = 0;
 
+    private float health = 100;
+    private float maxHealth = 100;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -350,23 +353,38 @@ public class ZombieMovement : MonoBehaviour
 
     public void ReceiveAttack(Vector3 dealtFrom, Vector3 hitPos)
     {
+        
         bool comingFromLeft = (dealtFrom.x - transform.position.x) < 0;
 
         if (comingFromLeft)
         {
-            AbdomenSpring.push(new Vector3(0, 0, -30));
-            ChestSpring.push(new Vector3(0, 0, -15));
-            pushX = 6;
+            AbdomenSpring.push(new Vector3(0, 0, -15));
+            ChestSpring.push(new Vector3(0, 0, -8));
+            pushX = 2;
         }
         else
         {
-            AbdomenSpring.push(new Vector3(0, 0, 30));
-            ChestSpring.push(new Vector3(0, 0, 15));
-            pushX = -6;
+            AbdomenSpring.push(new Vector3(0, 0, 15));
+            ChestSpring.push(new Vector3(0, 0, 8));
+            pushX = -2;
         }
+
+        speedFactor = 0.5f;
 
         BloodFX.transform.position = hitPos;
         BloodFX.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
         BloodFX.SendEvent("OnPlay");
+
+        health -= 34;
+
+        bloodFactor = (maxHealth - health)/maxHealth;
+
+        BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
+        BloodFX.SendEvent("OnPlay");
+        
+        if (health <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 }
