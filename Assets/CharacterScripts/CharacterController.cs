@@ -178,7 +178,7 @@ public class CharacterController : MonoBehaviour
 
     private float muzzleFlashLength = 0.03f;
     private float lastShot = 0f;
-    private float shotCooldown = 60f / 180f;
+    private float shotCooldown = 60f / 240f;
     private bool flashlightOn = true;
 
     private float bloodFactor = 0;
@@ -301,93 +301,90 @@ public class CharacterController : MonoBehaviour
 
     private void Attack(InputAction.CallbackContext context)
     {
-        if (Time.time - lastHitTaken > playerStunLength)
+        if (!melee)
         {
-            if (!melee)
+            if (Time.time - lastShot > shotCooldown)
             {
-                if (Time.time - lastShot > shotCooldown)
+                print("BANG");
+                lastShot = Time.time;
+                MuzzleFlash1.enabled = true;
+                MuzzleFlash2.enabled = true;
+                MuzzleFlash3.enabled = true;
+                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource.clip = HandgunFire;
+                soundSource.Play();
+                soundSources.Add(soundSource);
+                MuzzleFX.Emit(10);
+                GasFX.Emit(10);
+
+                GameObject tracer = Instantiate(TracerPrefab);
+                tracer.transform.SetParent(BulletContainer.transform, true);
+                Vector3 fireDir = Muzzle.transform.right;
+                tracer.transform.localScale = new Vector3(0, 0, 0);
+                tracer.transform.localPosition = Muzzle.transform.position;
+                bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f, ZombieLayer));
+
+                if (facingLeft)
                 {
-                    print("BANG");
-                    lastShot = Time.time;
-                    MuzzleFlash1.enabled = true;
-                    MuzzleFlash2.enabled = true;
-                    MuzzleFlash3.enabled = true;
+                    RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
+                    RecoilRot.push(-15);
+                    RecoilRot.setPosition(RecoilRot.getPosition() - 15);
+                    AbdomenSpring.push(new Vector3(0, 0, -15));
+                    ChestSpring.push(new Vector3(0, 0, -15));
+                    CamPosSpring.push(new Vector3(0.2f, 0, 0));
+                    CamRotSpring.push(-5);
+                }
+                else
+                {
+                    RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
+                    RecoilRot.push(15);
+                    RecoilRot.setPosition(RecoilRot.getPosition() + 15);
+                    AbdomenSpring.push(new Vector3(0, 0, 15));
+                    ChestSpring.push(new Vector3(0, 0, 15));
+                    CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+                    CamRotSpring.push(5);
+                }
+
+                CasingFX.Emit(1);
+                camShakeTime = 0;
+            }
+        }
+        else
+        {
+            if (!swingingMelee && Time.time - lastHitTaken > playerStunLength)
+            {
+                lastMeleeSwing = Time.time;
+                meleeHit = false;
+                swingingMelee = true;
+                camShakeTime = 0;
+                speedFactor = 0.5f;
+
+                AudioClip[] atkSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Weapons/Machete/Attack");
+
+                if (atkSounds.Length > 0)
+                {
+                    Debug.Log("swing");
+                    int randomIndex = UnityEngine.Random.Range(0, atkSounds.Length);
+
+                    AudioClip randomSound = atkSounds[randomIndex];
+
                     AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                    soundSource.clip = HandgunFire;
+                    soundSource.clip = randomSound;
                     soundSource.Play();
                     soundSources.Add(soundSource);
-                    MuzzleFX.Emit(10);
-                    GasFX.Emit(10);
-
-                    GameObject tracer = Instantiate(TracerPrefab);
-                    tracer.transform.SetParent(BulletContainer.transform, true);
-                    Vector3 fireDir = Muzzle.transform.right;
-                    tracer.transform.localScale = new Vector3(0, 0, 0);
-                    tracer.transform.localPosition = Muzzle.transform.position;
-                    bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f, ZombieLayer));
-
-                    if (facingLeft)
-                    {
-                        RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
-                        RecoilRot.push(-15);
-                        RecoilRot.setPosition(RecoilRot.getPosition() - 15);
-                        AbdomenSpring.push(new Vector3(0, 0, -15));
-                        ChestSpring.push(new Vector3(0, 0, -15));
-                        CamPosSpring.push(new Vector3(0.2f, 0, 0));
-                        CamRotSpring.push(-5);
-                    }
-                    else
-                    {
-                        RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
-                        RecoilRot.push(15);
-                        RecoilRot.setPosition(RecoilRot.getPosition() + 15);
-                        AbdomenSpring.push(new Vector3(0, 0, 15));
-                        ChestSpring.push(new Vector3(0, 0, 15));
-                        CamPosSpring.push(new Vector3(-0.2f, 0, 0));
-                        CamRotSpring.push(5);
-                    }
-
-                    CasingFX.Emit(1);
-                    camShakeTime = 0;
                 }
-            }
-            else
-            {
-                if (!swingingMelee)
+
+                if (facingLeft)
                 {
-                    lastMeleeSwing = Time.time;
-                    meleeHit = false;
-                    swingingMelee = true;
-                    camShakeTime = 0;
-                    speedFactor = 0.5f;
-
-                    AudioClip[] atkSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Weapons/Machete/Attack");
-
-                    if (atkSounds.Length > 0)
-                    {
-                        Debug.Log("swing");
-                        int randomIndex = UnityEngine.Random.Range(0, atkSounds.Length);
-
-                        AudioClip randomSound = atkSounds[randomIndex];
-
-                        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                        soundSource.clip = randomSound;
-                        soundSource.Play();
-                        soundSources.Add(soundSource);
-                    }
-
-                    if (facingLeft)
-                    {
-                        AbdomenSpring.push(new Vector3(0, 0, 15));
-                        ChestSpring.push(new Vector3(0, 0, 15));
-                        //pushX = 8;
-                    }
-                    else
-                    {
-                        AbdomenSpring.push(new Vector3(0, 0, -15));
-                        ChestSpring.push(new Vector3(0, 0, -15));
-                        //pushX = -8;
-                    }
+                    AbdomenSpring.push(new Vector3(0, 0, 15));
+                    ChestSpring.push(new Vector3(0, 0, 15));
+                    //pushX = 8;
+                }
+                else
+                {
+                    AbdomenSpring.push(new Vector3(0, 0, -15));
+                    ChestSpring.push(new Vector3(0, 0, -15));
+                    //pushX = -8;
                 }
             }
         }
@@ -481,7 +478,7 @@ public class CharacterController : MonoBehaviour
 
         float zombieDistance = Math.Abs(zombieAttacking.transform.position.x - transform.position.x);
 
-        if (zombieDistance < 2.5f)
+        if (zombieDistance < 2.5f && zombieAttacking.IsAlive())
         {
             colorAdjustments.colorFilter.value = Color.Lerp(colorAdjustments.colorFilter.value, Color.red, 0.5f);
 

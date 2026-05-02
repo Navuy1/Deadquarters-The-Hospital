@@ -168,6 +168,7 @@ public class ZombieMovement : MonoBehaviour
         shadowCaster2Ds.Add(SpriteILL.GetComponent<ShadowCaster2D>());
         shadowCaster2Ds.Add(SpriteOUL.GetComponent<ShadowCaster2D>());
         shadowCaster2Ds.Add(SpriteOLL.GetComponent<ShadowCaster2D>());
+        ZombieUpdate();
     }
 
     void PlayGrowl(String growlType)
@@ -192,11 +193,38 @@ public class ZombieMovement : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
+
         Vector3 playerPos = PlayerController.transform.position;
-        if (alive)
+        if (alive && aggro)
         facingLeft = (playerPos.x - transform.position.x) < 0;
+
+        float playerDist = Mathf.Abs(PlayerController.transform.position.x - transform.position.x);
+        if (playerDist < aggroDist)
+        {
+            aggro = true;
+        }
+
+        if (!alive || playerDist > 20) {
+            for (int i = 0; i < shadowCaster2Ds.Count; i++)
+            {
+                shadowCaster2Ds[i].enabled = false;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < shadowCaster2Ds.Count; i++)
+            {
+                shadowCaster2Ds[i].enabled = true;
+            }
+        }
+
+        if (aggro) ZombieUpdate();
+    }
+
+    void ZombieUpdate()
+    {
 
         bool stunned = Time.time < stunTime;
 
@@ -327,11 +355,6 @@ public class ZombieMovement : MonoBehaviour
             walkDir = 0;
         }
 
-        if (playerDist < aggroDist)
-        {
-            aggro = true;
-        }
-
         Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         Abdomen.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         Chest.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
@@ -416,11 +439,6 @@ public class ZombieMovement : MonoBehaviour
             InnerWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
             OuterWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
 
-            for (int i = 0; i < shadowCaster2Ds.Count; i++)
-            {
-                shadowCaster2Ds[i].enabled = false;
-            }
-
             if (Time.time - died < deathLength)
             {
                 dissolve = Mathf.Lerp(0, 1, (Time.time - died) / deathLength);
@@ -471,7 +489,7 @@ public class ZombieMovement : MonoBehaviour
 
     public void ReceiveAttack(Vector3 dealtFrom, Vector3 hitPos, bool machete)
     {
-        
+        aggro = true;
         bool comingFromLeft = (dealtFrom.x - transform.position.x) < 0;
 
         if (comingFromLeft)
@@ -495,18 +513,38 @@ public class ZombieMovement : MonoBehaviour
 
         BloodFX.transform.position = hitPos;
 
-        health -= 10;
-
-        bloodFactor = Math.Max(0, (maxHealth - health)/maxHealth);
+        bloodFactor = Math.Max(0, (maxHealth - health) / maxHealth);
 
         if (machete)
         {
             AltBloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
             AltBloodFX.SendEvent("OnPlay");
-        } else
+        }
+        else
         {
             BloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
             BloodFX.SendEvent("OnPlay");
+        }
+
+        if (health <= 0)
+        {
+            return;
+        }
+
+        health -= machete ? 20 : 10;
+        if (Time.time < stunTime)
+        {
+            stunTime = Time.time;
+            if (machete)
+            {
+                health -= 30;
+                AltBloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
+                AltBloodFX.SendEvent("OnPlay");
+                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/crit");
+                soundSource.Play();
+                soundSources.Add(soundSource);
+            }
         }
 
         //if (!attacking && !machete)
@@ -517,6 +555,15 @@ public class ZombieMovement : MonoBehaviour
             alive = false;
             attacking = false;
             died = Time.time;
+            AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/burn");
+            soundSource.Play();
+            soundSources.Add(soundSource);
         }
+    }
+
+    public bool IsAlive()
+    {
+        return alive;
     }
 }
