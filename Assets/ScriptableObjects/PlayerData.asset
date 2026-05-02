@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DataManager
   playerHealth: 100
   playerMaxHealth: 100
-  ammo: 64
+  ammo: 0

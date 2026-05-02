@@ -1,4 +1,3 @@
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -44,8 +43,8 @@ public class GroundItem : MonoBehaviour
                 playerData.ammo += amount;
                 PlayerController.PlaySound(Resources.Load<AudioClip>("Sounds/Items/ammobox"));
             }
+            Destroy(gameObject);
         }
-        Destroy(gameObject);
     }
 
     // Update is called once per frame

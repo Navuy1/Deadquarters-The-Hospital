@@ -55473,6 +55473,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2046526058}
     - target: {fileID: 4454961508823674453, guid: 4afe3a031e25c264e892186f105be6fc, type: 3}
+      propertyPath: amount
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4454961508823674453, guid: 4afe3a031e25c264e892186f105be6fc, type: 3}
       propertyPath: playerData
       value: 
       objectReference: {fileID: 11400000, guid: 00509370f9219854faf294f8f0075c5a, type: 2}
