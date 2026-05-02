@@ -1,15 +1,51 @@
+using UnityEditor.Timeline.Actions;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class GroundItem : MonoBehaviour
 {
     [SerializeField] SpriteRenderer InteractIcon;
-    [SerializeField] GameObject Player;
+    [SerializeField] CharacterController PlayerController;
+    [SerializeField] AudioClip pickupSound;
+    [SerializeField] string item;
+    [SerializeField] int amount = 10;
+
+    private PlayerControls controls;
+    public DataManager playerData;
+
+    private bool canInteract = false;
+
+    private void Awake()
+    {
+        controls = new PlayerControls();
+    }
+    private void OnEnable()
+    {
+        controls.Enable();
+    }
+
+    private void OnDisable()
+    {
+        controls.Disable();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        controls.Player.Interact.started += ctx => Interact(ctx);
+    }
+
+    void Interact(InputAction.CallbackContext ctx) {
+        print("interacted");
+        if (canInteract)
+        {
+            if (item.Equals("ammo"))
+            {
+                playerData.ammo += amount;
+                PlayerController.PlaySound(Resources.Load<AudioClip>("Sounds/Items/ammobox"));
+            }
+        }
+        Destroy(gameObject);
     }
 
     // Update is called once per frame
@@ -17,9 +53,11 @@ public class GroundItem : MonoBehaviour
     {
         var itemPos = transform.position;
         var mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        var plrPos = Player.transform.position;
+        var plrPos = PlayerController.transform.position;
 
-        if ((itemPos - mousePos).magnitude < 1 && (itemPos - plrPos).magnitude < 3)
+        canInteract = (itemPos - mousePos).magnitude < 1 && (itemPos - plrPos).magnitude < 3;
+
+        if (canInteract)
         {
             InteractIcon.color = Color.Lerp(InteractIcon.color, new Color(1, 1, 1), Time.deltaTime * 10);
         } else

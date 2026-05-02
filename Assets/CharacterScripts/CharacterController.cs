@@ -78,9 +78,6 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private GameObject CharacterAudioSource;
     [SerializeField] private AudioSource Footsteps;
 
-    [SerializeField] public AudioClip HandgunFire;
-    [SerializeField] public AudioClip FlashlightSound;
-
     [Header("Other")]
 
     [SerializeField] private GameObject LookAnchor;
@@ -131,13 +128,10 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private AnimationCurve SwingY;
     [SerializeField] private AnimationCurve SwingRot;
 
-    [Header("Debug")]
-
-    [SerializeField] bool AlwaysParry;
-    [SerializeField] bool DebugDamageLeft;
-    [SerializeField] bool DisableBlood;
-
     private PlayerControls controls;
+
+    public GameSettings gameSettings;
+    public DataManager playerData;
 
     private IKSolver InnerLeg = new IKSolver(0.5f, 0.5f, false);
     private IKSolver OuterLeg = new IKSolver(0.5f, 0.5f, false);
@@ -213,6 +207,14 @@ public class CharacterController : MonoBehaviour
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+    public void PlaySound(AudioClip clip)
+    {
+        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+        soundSource.clip = clip;
+        soundSource.Play();
+        soundSources.Add(soundSource);
+    }
+
     private void Awake()
     {
         AbdomenSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
@@ -222,7 +224,7 @@ public class CharacterController : MonoBehaviour
         CamZoomSpring = new SpringF(1.0f, 0.8f, 1.4f, 0, 6.0f);
         RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
         RecoilRot = new SpringF(0.25f, 0.6f, 0.8f, 0, 6.0f);
-        PelvisSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
+        PelvisSpring = new SpringVec3(0.75f, 0.7f, 1.4f, Vector3.zero, 12.0f);
         MachetePosSpring = new SpringVec3(1.0f, 0.5f, 1.2f, Vector3.zero, 12.0f);
         MacheteRotSpring = new SpringF(0.5f, 0.6f, 1f, 0, 12.0f);
 
@@ -303,7 +305,7 @@ public class CharacterController : MonoBehaviour
     {
         if (!melee)
         {
-            if (Time.time - lastShot > shotCooldown)
+            if (Time.time - lastShot > shotCooldown && playerData.ammo > 0)
             {
                 print("BANG");
                 lastShot = Time.time;
@@ -311,7 +313,7 @@ public class CharacterController : MonoBehaviour
                 MuzzleFlash2.enabled = true;
                 MuzzleFlash3.enabled = true;
                 AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource.clip = HandgunFire;
+                soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Handgun/fire");
                 soundSource.Play();
                 soundSources.Add(soundSource);
                 MuzzleFX.Emit(10);
@@ -347,6 +349,13 @@ public class CharacterController : MonoBehaviour
 
                 CasingFX.Emit(1);
                 camShakeTime = 0;
+                playerData.ammo--;
+            } else if (playerData.ammo <= 0)
+            {
+                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Handgun/empty");
+                soundSource.Play();
+                soundSources.Add(soundSource);
             }
         }
         else
@@ -393,7 +402,7 @@ public class CharacterController : MonoBehaviour
     {
         print("toggle flashlight");
         AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-        soundSource.clip = FlashlightSound;
+        soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/flashlight");
         soundSource.Play();
         soundSources.Add(soundSource);
         flashlightOn = !flashlightOn;
@@ -407,62 +416,6 @@ public class CharacterController : MonoBehaviour
     private void ReadyGun(InputAction.CallbackContext context)
     {
         wishMelee = false;
-    }
-
-    private void TestHurt(InputAction.CallbackContext context)
-    {
-        lastHitTaken = Time.time;
-        AudioClip[] hurtSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Takumi/Hurt");
-
-        if (hurtSounds.Length > 0)
-        {
-            Debug.Log("hurt");
-            int randomIndex = UnityEngine.Random.Range(0, hurtSounds.Length);
-
-            AudioClip randomSound = hurtSounds[randomIndex];
-
-            AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
-            soundSource1.clip = randomSound;
-            soundSource1.Play();
-            soundSources.Add(soundSource1);
-        }
-
-        /*AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
-        soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/impact1");
-        soundSource2.Play();
-        soundSources.Add(soundSource2);*/
-
-        camShakeTime = 0;
-        speedFactor = 0;
-
-        BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
-
-        if (bloodFactor < 1.0f && !DisableBlood)
-        {
-            bloodFactor += 0.1f;
-            BloodFX.SendEvent("OnPlay");
-        }
-        else
-        {
-            bloodFactor = 0.0f;
-        }
-
-        if (DebugDamageLeft)
-        {
-            AbdomenSpring.push(new Vector3(0, 0, -30));
-            ChestSpring.push(new Vector3(0, 0, -15));
-            CamPosSpring.push(new Vector3(0.2f, 0, 0));
-            CamRotSpring.push(-15);
-            pushX = 6;
-        }
-        else
-        {
-            AbdomenSpring.push(new Vector3(0, 0, 30));
-            ChestSpring.push(new Vector3(0, 0, 15));
-            CamPosSpring.push(new Vector3(-0.2f, 0, 0));
-            CamRotSpring.push(15);
-            pushX = -6;
-        }
     }
 
     public void QueueReceiveAttack(ZombieMovement dealtFrom)
@@ -510,7 +463,7 @@ public class CharacterController : MonoBehaviour
 
             BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
 
-            if (bloodFactor < 1.0f && !DisableBlood)
+            if (bloodFactor < 1.0f && gameSettings.bloodEnabled)
             {
                 bloodFactor += 0.1f;
                 BloodFX.SendEvent("OnPlay");
@@ -899,7 +852,7 @@ public class CharacterController : MonoBehaviour
         ParryFX.Emit(16);
 
         ParryBlood.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
-        if (!DisableBlood)
+        if (gameSettings.bloodEnabled)
             ParryBlood.SendEvent("OnPlay");
 
         if (facingLeft)

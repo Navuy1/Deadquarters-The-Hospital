@@ -85,6 +85,8 @@ public class ZombieMovement : MonoBehaviour
     [SerializeField] private VisualEffect BloodFX;
     [SerializeField] private VisualEffect AltBloodFX;
 
+    public GameSettings gameSettings;
+
     private IKSolver InnerLeg = new IKSolver(0.5f, 0.5f, false);
     private IKSolver OuterLeg = new IKSolver(0.5f, 0.5f, false);
 
@@ -515,15 +517,18 @@ public class ZombieMovement : MonoBehaviour
 
         bloodFactor = Math.Max(0, (maxHealth - health) / maxHealth);
 
-        if (machete)
+        if (gameSettings.bloodEnabled)
         {
-            AltBloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
-            AltBloodFX.SendEvent("OnPlay");
-        }
-        else
-        {
-            BloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
-            BloodFX.SendEvent("OnPlay");
+            if (machete)
+            {
+                AltBloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
+                AltBloodFX.SendEvent("OnPlay");
+            }
+            else
+            {
+                BloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
+                BloodFX.SendEvent("OnPlay");
+            }
         }
 
         if (health <= 0)
@@ -539,6 +544,7 @@ public class ZombieMovement : MonoBehaviour
             {
                 health -= 30;
                 AltBloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
+                if (gameSettings.bloodEnabled)
                 AltBloodFX.SendEvent("OnPlay");
                 AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
                 soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/crit");
