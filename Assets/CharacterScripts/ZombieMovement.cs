@@ -97,11 +97,12 @@ public class ZombieMovement : MonoBehaviour
     private SpringVec3 AbdomenSpring;
     private SpringVec3 ChestSpring;
     private SpringVec3 HeadSpring;
+    private SpringVec3 PelvisSpring;
     private SpringVec3 IHSpring;
     private SpringVec3 OHSpring;
 
     private float gravity = 32.0f;
-    private float walkSpeed = 2.5f;
+    private float walkSpeed = 4f;
 
     private bool isWalking = false;
     private bool wasGrounded;
@@ -120,22 +121,74 @@ public class ZombieMovement : MonoBehaviour
     private float stunTime = 0;
 
     private float bloodFactor = 0;
+    private float dissolve = 0;
 
     private float health = 100;
     private float maxHealth = 100;
     private bool alive = true;
+    private float died = 0;
+    private float deathLength = 2;
+
+    private bool aggro = false;
+    private float aggroDist = 12;
+
+    private List<AudioSource> soundSources = new List<AudioSource>();
+
+    private float lastGrowl = 0;
+    private float growlDelay = 3;
+
+    private List<ShadowCaster2D> shadowCaster2Ds = new List<ShadowCaster2D>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         AbdomenSpring = new SpringVec3(0.75f, 0.4f, 0.4f, Vector3.zero, 6.0f);
         ChestSpring = new SpringVec3(0.75f, 0.4f, 0.4f, Vector3.zero, 5.0f);
+        PelvisSpring = new SpringVec3(0.75f, 0.7f, 1.4f, Vector3.zero, 12.0f);
         HeadSpring = new SpringVec3(0.75f, 0.5f, 0.5f, Vector3.zero, 5.0f);
         IHSpring = new SpringVec3(0.5f, 0.5f, 1.1f, Vector3.zero, 7.0f);
         OHSpring = new SpringVec3(0.75f, 0.5f, 1.2f, Vector3.zero, 8.0f);
 
         innerFootClass = new Foot(InnerFoot, 0.5f, Footsteps);
         outerFootClass = new Foot(OuterFoot, 0.0f, Footsteps);
+
+        shadowCaster2Ds.Add(InnerFoot.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(OuterFoot.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteIUA.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteILA.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteOUA.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteOLA.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteIH.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteOH.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteHead.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(Abdomen.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(Chest.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(Pelvis.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteIUL.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteILL.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteOUL.GetComponent<ShadowCaster2D>());
+        shadowCaster2Ds.Add(SpriteOLL.GetComponent<ShadowCaster2D>());
+    }
+
+    void PlayGrowl(String growlType)
+    {
+        lastGrowl = Time.time;
+        growlDelay = UnityEngine.Random.Range(2.0f, 6.0f);
+
+        AudioClip[] growls = Resources.LoadAll<AudioClip>("Sounds/Character/Zombie/"+growlType);
+
+        if (growls.Length > 0)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, growls.Length);
+
+            AudioClip randomSound = growls[randomIndex];
+
+            AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource.clip = randomSound;
+            soundSource.spatialBlend = 0.5f;
+            soundSource.Play();
+            soundSources.Add(soundSource);
+        }
     }
 
     // Update is called once per frame
@@ -187,6 +240,7 @@ public class ZombieMovement : MonoBehaviour
         else
         {
             HeadPivot.transform.position = NeckR.transform.position;
+            HeadPivot.transform.localRotation = Quaternion.Euler(HeadSpring.getPosition());
             InnerLeg.Solve(Hip.transform.position, InnerAnkleR.transform.position, InnerUpperLeg.transform, InnerLowerLeg.transform, 90.0f);
             OuterLeg.Solve(Hip.transform.position, OuterAnkleR.transform.position, OuterUpperLeg.transform, OuterLowerLeg.transform, 90.0f);
 
@@ -224,7 +278,7 @@ public class ZombieMovement : MonoBehaviour
 
         pushX = Mathf.Lerp(pushX, 0, Time.deltaTime * 10);
         wishX = Mathf.Lerp(wishX, walkDir, Time.deltaTime * 10);
-        if (!alive)
+        if (!alive || !aggro)
         {
             wishX = 0;
         }
@@ -256,20 +310,26 @@ public class ZombieMovement : MonoBehaviour
         outerFootClass.Move(walkInfluence, Time.time * walkSpeed / 4);
 
         float k = (float)((Time.time * walkSpeed / 4) % 1);
-        Pelvis.transform.localPosition = new Vector2(0, 0.25f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 0.12f) * Mathf.Abs(wishX) * walkSpeed / 4;
+        Pelvis.transform.localPosition = new Vector2(0, 0.25f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 0.12f) * Mathf.Abs(wishX) * walkSpeed / 4 + (Vector2)PelvisSpring.getPosition();
 
-        PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f) + new Vector3(0, 0, 5f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 2.5f) * wishX);
-        PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, -wishX * 5.0f) + new Vector3(0, 0, 5f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 2.5f) * wishX);
+        PivotAbdomen.transform.localRotation = Quaternion.Euler(AbdomenSpring.getPosition() + new Vector3(0, 0, 5f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 2.5f) * wishX);
+        PivotChest.transform.localRotation = Quaternion.Euler(ChestSpring.getPosition() + new Vector3(0, 0, 5f * Mathf.Abs(Mathf.Cos(2.0f * Mathf.PI * k)) - 2.5f) * wishX);
         InnerWrist.transform.localPosition = new Vector3(IHSpring.getPosition().x * (facingLeft ? -1 : 1), IHSpring.getPosition().y, 0);
         OuterWrist.transform.localPosition = new Vector3(OHSpring.getPosition().x * (facingLeft ? -1 : 1), OHSpring.getPosition().y, 0);
 
         float playerDist = Mathf.Abs(PlayerController.transform.position.x - transform.position.x);
+
         if (playerDist > 1.5f && !stunned)
         {
             walkDir = (facingLeft) ? -1 : 1;
         } else
         {
             walkDir = 0;
+        }
+
+        if (playerDist < aggroDist)
+        {
+            aggro = true;
         }
 
         Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
@@ -289,6 +349,23 @@ public class ZombieMovement : MonoBehaviour
         InnerFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         OuterFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
 
+        Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        Abdomen.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        Chest.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteHead.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteIH.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteOH.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteILA.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteIUA.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteOLA.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteOUA.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteILL.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteIUL.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteOLL.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        SpriteOUL.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        InnerFoot.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        OuterFoot.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+
         if (Time.time - lastAttack > 2 && !stunned && playerDist < 2f && !PlayerController.beingAttacked && alive)
         {
             Attack();
@@ -302,6 +379,7 @@ public class ZombieMovement : MonoBehaviour
             IHSpring.push(new Vector3(0.5f, -1f, 0));
             OHSpring.push(new Vector3(0.5f, -1f, 0));
             pushX = (facingLeft ? -6 : 6);
+            PlayGrowl("Attack");
         }
 
         if (attacking)
@@ -324,6 +402,39 @@ public class ZombieMovement : MonoBehaviour
             IHSpring.setTarget(new Vector3(0.5f, -0.6f, 0));
             OHSpring.setTarget(new Vector3(0.5f, -0.5f, 0));
         }
+
+        if (Time.time - lastGrowl > growlDelay)
+        {
+            PlayGrowl("Growl");
+        }
+
+        if (!alive)
+        {
+            PelvisSpring.setTarget(new Vector3((facingLeft ? -0.5f : 0.5f), -0.5f, 0));
+            IHSpring.setTarget(new Vector3(0.0f, -1f, 0));
+            OHSpring.setTarget(new Vector3(0.0f, -1f, 0));
+            InnerWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
+            OuterWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
+
+            for (int i = 0; i < shadowCaster2Ds.Count; i++)
+            {
+                shadowCaster2Ds[i].enabled = false;
+            }
+
+            if (Time.time - died < deathLength)
+            {
+                dissolve = Mathf.Lerp(0, 1, (Time.time - died) / deathLength);
+            } else
+            {
+                Destroy(gameObject);
+            }
+        } else
+        {
+            PelvisSpring.setTarget(new Vector3(0, 0, 0));
+        }
+
+        AbdomenSpring.push(new Vector3(0, 0, -wishX * 45.0f * k * Time.deltaTime));
+        ChestSpring.push(new Vector3(0, 0, -wishX * 45.0f * k * Time.deltaTime));
     }
 
     void Attack()
@@ -365,16 +476,20 @@ public class ZombieMovement : MonoBehaviour
 
         if (comingFromLeft)
         {
-            AbdomenSpring.push(new Vector3(0, 0, -15));
-            ChestSpring.push(new Vector3(0, 0, -8));
+            AbdomenSpring.push(new Vector3(0, 0, -30));
+            ChestSpring.push(new Vector3(0, 0, -15));
+            HeadSpring.push(new Vector3(0, 0, -30));
             pushX = 2;
         }
         else
         {
-            AbdomenSpring.push(new Vector3(0, 0, 15));
-            ChestSpring.push(new Vector3(0, 0, 8));
+            AbdomenSpring.push(new Vector3(0, 0, 30));
+            ChestSpring.push(new Vector3(0, 0, 15));
+            HeadSpring.push(new Vector3(0, 0, 30));
             pushX = -2;
         }
+
+        PlayGrowl("Hurt");
 
         speedFactor = 0.5f;
 
@@ -394,12 +509,14 @@ public class ZombieMovement : MonoBehaviour
             BloodFX.SendEvent("OnPlay");
         }
 
-        if (!attacking && !machete)
+        //if (!attacking && !machete)
             //lastAttack = Time.time - 0.5f;
 
         if (health <= 0)
         {
             alive = false;
+            attacking = false;
+            died = Time.time;
         }
     }
 }
