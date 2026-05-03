@@ -84,6 +84,7 @@ public class ZombieMovement : MonoBehaviour
 
     [SerializeField] private VisualEffect BloodFX;
     [SerializeField] private VisualEffect AltBloodFX;
+    [SerializeField] private SpriteRenderer NeckMeat;
 
     public GameSettings gameSettings;
 
@@ -130,6 +131,7 @@ public class ZombieMovement : MonoBehaviour
     private bool alive = true;
     private float died = 0;
     private float deathLength = 2;
+    private bool headExploded = false;
 
     private bool aggro = false;
     private float aggroDist = 8;
@@ -373,6 +375,7 @@ public class ZombieMovement : MonoBehaviour
         SpriteOUL.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         InnerFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         OuterFoot.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
+        NeckMeat.material.SetFloat("_BloodFactor", bloodFactor);
 
         Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
         Abdomen.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
@@ -390,6 +393,7 @@ public class ZombieMovement : MonoBehaviour
         SpriteOUL.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
         InnerFoot.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
         OuterFoot.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
+        NeckMeat.material.SetFloat("_Dissolve", dissolve);
 
         if (Time.time - lastAttack > 2 && !stunned && playerDist < 2.5f && !PlayerController.beingAttacked && alive)
         {
@@ -454,7 +458,18 @@ public class ZombieMovement : MonoBehaviour
             PelvisSpring.setTarget(new Vector3(0, 0, 0));
         }
 
-        AbdomenSpring.push(new Vector3(0, 0, -wishX * 45.0f * k * Time.deltaTime));
+        if (headExploded)
+        {
+            SpriteHead.transform.localScale = Vector3.zero;
+            NeckMeat.transform.localScale = Vector3.one;
+        }
+        else
+        {
+            SpriteHead.transform.localScale = Vector3.one;
+            NeckMeat.transform.localScale = Vector3.zero;
+        }
+
+            AbdomenSpring.push(new Vector3(0, 0, -wishX * 45.0f * k * Time.deltaTime));
         ChestSpring.push(new Vector3(0, 0, -wishX * 45.0f * k * Time.deltaTime));
     }
 
@@ -567,9 +582,21 @@ public class ZombieMovement : MonoBehaviour
             soundSource1.Play();
             soundSources.Add(soundSource1);
             AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
-            soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Generic/Death");
+            soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Generic/death");
             soundSource2.Play();
             soundSources.Add(soundSource2);
+
+            if (gameSettings.bloodEnabled && UnityEngine.Random.Range(0f, 1f) > 0.5f)
+            {
+                headExploded = true;
+                BloodFX.transform.position = NeckMeat.transform.position;
+                BloodFX.SetFloat("Amount", Mathf.Lerp(32, 128, bloodFactor));
+                BloodFX.SendEvent("OnPlay");
+                AudioSource soundSource3 = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource3.clip = Resources.Load<AudioClip>("Sounds/Character/Zombie/headpop");
+                soundSource3.Play();
+                soundSources.Add(soundSource3);
+            }
         }
     }
 

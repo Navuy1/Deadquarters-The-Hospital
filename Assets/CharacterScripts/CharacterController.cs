@@ -507,11 +507,11 @@ public class CharacterController : MonoBehaviour
                 alive = false;
                 died = Time.time;
                 AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/Takumi/Death");
+                soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/Takumi/death");
                 soundSource1.Play();
                 soundSources.Add(soundSource1);
                 AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Generic/Death");
+                soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Generic/death");
                 soundSource2.Play();
                 soundSources.Add(soundSource2);
             }
@@ -989,7 +989,7 @@ public class CharacterController : MonoBehaviour
         if (Time.time - lastMeleeSwing < 0.5f) swingingMelee = true;
         else swingingMelee = false;
 
-        if (!wishMelee && !swingingMelee && Time.time - lastMeleeReady > 1.0f && melee) {
+        if (!wishMelee && !swingingMelee && Time.time - lastMeleeReady > 0.5f && melee) {
             melee = false;
             lastGunReady = Time.time;
             AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
@@ -997,7 +997,7 @@ public class CharacterController : MonoBehaviour
             soundSource.Play();
             soundSources.Add(soundSource);
         }
-        if (wishMelee && Time.time - lastGunReady > 0.5f && !melee) {
+        if (wishMelee && Time.time - lastGunReady > 0.25f && !melee) {
             melee = true;
             lastMeleeReady = Time.time;
             AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
