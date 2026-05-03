@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AdaptivePerformance;
@@ -128,10 +129,16 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private AnimationCurve SwingY;
     [SerializeField] private AnimationCurve SwingRot;
 
+    [SerializeField] private SpriteRenderer BlackScreen;
+
     private PlayerControls controls;
 
     public GameSettings gameSettings;
     public DataManager playerData;
+    public SceneHandler sceneHandler;
+    private bool alive = true;
+    private float died = 0;
+    private float deathLength = 4;
 
     private IKSolver InnerLeg = new IKSolver(0.5f, 0.5f, false);
     private IKSolver OuterLeg = new IKSolver(0.5f, 0.5f, false);
@@ -219,7 +226,7 @@ public class CharacterController : MonoBehaviour
     {
         AbdomenSpring = new SpringVec3(0.5f, 0.5f, 0.7f, Vector3.zero, 8.0f);
         ChestSpring = new SpringVec3(0.75f, 0.5f, 0.6f, Vector3.zero, 6.0f);
-        CamPosSpring = new SpringVec3(1.0f, 0.5f, 1.0f, Vector3.zero, 2.0f);
+        CamPosSpring = new SpringVec3(1.0f, 0.5f, 1.0f, LookAnchor.transform.position, 2.0f);
         CamRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 8.0f);
         CamZoomSpring = new SpringF(1.0f, 0.8f, 1.4f, 0, 6.0f);
         RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
@@ -242,6 +249,9 @@ public class CharacterController : MonoBehaviour
     }
     private void Start()
     {
+        if (playerData.playerHealth <= 0)
+            playerData.playerHealth = playerData.playerMaxHealth;
+
         volProfile = GlobalVolume.profile;
 
         if (volProfile.TryGet<ColorAdjustments>(out colorAdjustments))
@@ -283,7 +293,7 @@ public class CharacterController : MonoBehaviour
 
     private void Jump(InputAction.CallbackContext context)
     {
-        if (isGrounded)
+        if (isGrounded && alive)
         {
             velocity.y = 12.0f;
             PelvisSpring.push(new Vector3(0, -0.5f, 0));
@@ -303,97 +313,101 @@ public class CharacterController : MonoBehaviour
 
     private void Attack(InputAction.CallbackContext context)
     {
-        if (!melee)
+        if (alive)
         {
-            if (Time.time - lastShot > shotCooldown && playerData.ammo > 0)
+            if (!melee)
             {
-                print("BANG");
-                lastShot = Time.time;
-                MuzzleFlash1.enabled = true;
-                MuzzleFlash2.enabled = true;
-                MuzzleFlash3.enabled = true;
-                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Handgun/fire");
-                soundSource.Play();
-                soundSources.Add(soundSource);
-                MuzzleFX.Emit(10);
-                GasFX.Emit(10);
-
-                GameObject tracer = Instantiate(TracerPrefab);
-                tracer.transform.SetParent(BulletContainer.transform, true);
-                Vector3 fireDir = Muzzle.transform.right;
-                tracer.transform.localScale = new Vector3(0, 0, 0);
-                tracer.transform.localPosition = Muzzle.transform.position;
-                bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f, ZombieLayer));
-
-                if (facingLeft)
+                if (Time.time - lastShot > shotCooldown && playerData.ammo > 0)
                 {
-                    RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
-                    RecoilRot.push(-15);
-                    RecoilRot.setPosition(RecoilRot.getPosition() - 15);
-                    AbdomenSpring.push(new Vector3(0, 0, -15));
-                    ChestSpring.push(new Vector3(0, 0, -15));
-                    CamPosSpring.push(new Vector3(0.2f, 0, 0));
-                    CamRotSpring.push(-5);
-                }
-                else
-                {
-                    RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
-                    RecoilRot.push(15);
-                    RecoilRot.setPosition(RecoilRot.getPosition() + 15);
-                    AbdomenSpring.push(new Vector3(0, 0, 15));
-                    ChestSpring.push(new Vector3(0, 0, 15));
-                    CamPosSpring.push(new Vector3(-0.2f, 0, 0));
-                    CamRotSpring.push(5);
-                }
-
-                CasingFX.Emit(1);
-                camShakeTime = 0;
-                playerData.ammo--;
-            } else if (playerData.ammo <= 0)
-            {
-                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Handgun/empty");
-                soundSource.Play();
-                soundSources.Add(soundSource);
-            }
-        }
-        else
-        {
-            if (!swingingMelee && Time.time - lastHitTaken > playerStunLength)
-            {
-                lastMeleeSwing = Time.time;
-                meleeHit = false;
-                swingingMelee = true;
-                camShakeTime = 0;
-                speedFactor = 0.5f;
-
-                AudioClip[] atkSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Weapons/Machete/Attack");
-
-                if (atkSounds.Length > 0)
-                {
-                    Debug.Log("swing");
-                    int randomIndex = UnityEngine.Random.Range(0, atkSounds.Length);
-
-                    AudioClip randomSound = atkSounds[randomIndex];
-
+                    print("BANG");
+                    lastShot = Time.time;
+                    MuzzleFlash1.enabled = true;
+                    MuzzleFlash2.enabled = true;
+                    MuzzleFlash3.enabled = true;
                     AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-                    soundSource.clip = randomSound;
+                    soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Handgun/fire");
+                    soundSource.Play();
+                    soundSources.Add(soundSource);
+                    MuzzleFX.Emit(10);
+                    GasFX.Emit(10);
+
+                    GameObject tracer = Instantiate(TracerPrefab);
+                    tracer.transform.SetParent(BulletContainer.transform, true);
+                    Vector3 fireDir = Muzzle.transform.right;
+                    tracer.transform.localScale = new Vector3(0, 0, 0);
+                    tracer.transform.localPosition = Muzzle.transform.position;
+                    bullets.Add(new Bullet(tracer, Muzzle.transform.position, fireDir, 50.0f, ZombieLayer));
+
+                    if (facingLeft)
+                    {
+                        RecoilPos.push(new Vector3(0.3f, 0.1f, 0));
+                        RecoilRot.push(-15);
+                        RecoilRot.setPosition(RecoilRot.getPosition() - 15);
+                        AbdomenSpring.push(new Vector3(0, 0, -15));
+                        ChestSpring.push(new Vector3(0, 0, -15));
+                        CamPosSpring.push(new Vector3(0.2f, 0, 0));
+                        CamRotSpring.push(-5);
+                    }
+                    else
+                    {
+                        RecoilPos.push(new Vector3(-0.3f, 0.1f, 0));
+                        RecoilRot.push(15);
+                        RecoilRot.setPosition(RecoilRot.getPosition() + 15);
+                        AbdomenSpring.push(new Vector3(0, 0, 15));
+                        ChestSpring.push(new Vector3(0, 0, 15));
+                        CamPosSpring.push(new Vector3(-0.2f, 0, 0));
+                        CamRotSpring.push(5);
+                    }
+
+                    CasingFX.Emit(1);
+                    camShakeTime = 0;
+                    playerData.ammo--;
+                }
+                else if (playerData.ammo <= 0)
+                {
+                    AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                    soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Handgun/empty");
                     soundSource.Play();
                     soundSources.Add(soundSource);
                 }
+            }
+            else
+            {
+                if (!swingingMelee && Time.time - lastHitTaken > playerStunLength)
+                {
+                    lastMeleeSwing = Time.time;
+                    meleeHit = false;
+                    swingingMelee = true;
+                    camShakeTime = 0;
+                    speedFactor = 0.5f;
 
-                if (facingLeft)
-                {
-                    AbdomenSpring.push(new Vector3(0, 0, 15));
-                    ChestSpring.push(new Vector3(0, 0, 15));
-                    //pushX = 8;
-                }
-                else
-                {
-                    AbdomenSpring.push(new Vector3(0, 0, -15));
-                    ChestSpring.push(new Vector3(0, 0, -15));
-                    //pushX = -8;
+                    AudioClip[] atkSounds = Resources.LoadAll<AudioClip>("Sounds/Character/Weapons/Machete/Attack");
+
+                    if (atkSounds.Length > 0)
+                    {
+                        Debug.Log("swing");
+                        int randomIndex = UnityEngine.Random.Range(0, atkSounds.Length);
+
+                        AudioClip randomSound = atkSounds[randomIndex];
+
+                        AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                        soundSource.clip = randomSound;
+                        soundSource.Play();
+                        soundSources.Add(soundSource);
+                    }
+
+                    if (facingLeft)
+                    {
+                        AbdomenSpring.push(new Vector3(0, 0, 15));
+                        ChestSpring.push(new Vector3(0, 0, 15));
+                        //pushX = 8;
+                    }
+                    else
+                    {
+                        AbdomenSpring.push(new Vector3(0, 0, -15));
+                        ChestSpring.push(new Vector3(0, 0, -15));
+                        //pushX = -8;
+                    }
                 }
             }
         }
@@ -410,11 +424,13 @@ public class CharacterController : MonoBehaviour
 
     private void ReadyMelee(InputAction.CallbackContext context)
     {
+        if (alive)
         wishMelee = true;
     }
 
     private void ReadyGun(InputAction.CallbackContext context)
     {
+        if (alive)
         wishMelee = false;
     }
 
@@ -431,7 +447,7 @@ public class CharacterController : MonoBehaviour
 
         float zombieDistance = Math.Abs(zombieAttacking.transform.position.x - transform.position.x);
 
-        if (zombieDistance < 2.5f && zombieAttacking.IsAlive())
+        if (zombieDistance < 2.2f && zombieAttacking.IsAlive())
         {
             colorAdjustments.colorFilter.value = Color.Lerp(colorAdjustments.colorFilter.value, Color.red, 0.5f);
 
@@ -461,18 +477,6 @@ public class CharacterController : MonoBehaviour
             camShakeTime = 0;
             speedFactor = 0;
 
-            BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
-
-            if (bloodFactor < 1.0f && gameSettings.bloodEnabled)
-            {
-                bloodFactor += 0.1f;
-                BloodFX.SendEvent("OnPlay");
-            }
-            else
-            {
-                bloodFactor = 0.0f;
-            }
-
             if (comingFromLeft)
             {
                 AbdomenSpring.push(new Vector3(0, 0, -30));
@@ -489,6 +493,29 @@ public class CharacterController : MonoBehaviour
                 CamRotSpring.push(15);
                 pushX = -6;
             }
+
+            bool dead = (playerData.playerHealth <= 0);
+
+            playerData.playerHealth -= UnityEngine.Random.Range(10f, 20f);
+
+            BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
+            BloodFX.SendEvent("OnPlay");
+
+            if (!dead && playerData.playerHealth <= 0)
+            {
+                alive = false;
+                died = Time.time;
+            }
+
+            /*if (bloodFactor < 1.0f && gameSettings.bloodEnabled)
+            {
+                bloodFactor += 0.1f;
+                BloodFX.SendEvent("OnPlay");
+            }
+            else
+            {
+                bloodFactor = 0.0f;
+            }*/
         }
     }
 
@@ -496,11 +523,14 @@ public class CharacterController : MonoBehaviour
     private void Update()
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-
+        if (alive)
         aimDir = (mousePos - (Vector2)LookAnchor.transform.position).normalized;
+        else
+        {
+            aimDir = new Vector2(facingLeft ? -0.5f : 0.5f, -1).normalized;
+        }
         var aimVec = new Vector2(Mouse.current.position.ReadValue().x/Screen.width - 0.5f, Mouse.current.position.ReadValue().y / Screen.height - 0.5f);
         //aimDir = aimVec.normalized;
-        aimDir = (mousePos - (Vector2)LookAnchor.transform.position).normalized;
 
         if (aimDir.x != 0)
         {
@@ -554,7 +584,8 @@ public class CharacterController : MonoBehaviour
             }
         }
 
-        if (facingLeft) {
+        if (facingLeft)
+        {
             HeadPivot.transform.position = NeckL.transform.position;
             InnerLeg.Solve(Hip.transform.position, InnerAnkleL.transform.position, InnerUpperLeg.transform, InnerLowerLeg.transform, 90.0f);
             OuterLeg.Solve(Hip.transform.position, OuterAnkleL.transform.position, OuterUpperLeg.transform, OuterLowerLeg.transform, 90.0f);
@@ -605,7 +636,9 @@ public class CharacterController : MonoBehaviour
 
             InnerFootAnchor.transform.localPosition = Vector3.Lerp(InnerFootAnchor.transform.localPosition, new Vector3(-0.1f, -2, 0), Time.deltaTime * 30);
             OuterFootAnchor.transform.localPosition = Vector3.Lerp(OuterFootAnchor.transform.localPosition, new Vector3(0.1f, -2, 0), Time.deltaTime * 30);
-        } else {
+        }
+        else
+        {
             HeadPivot.transform.position = NeckR.transform.position;
             InnerLeg.Solve(Hip.transform.position, InnerAnkleR.transform.position, InnerUpperLeg.transform, InnerLowerLeg.transform, 90.0f);
             OuterLeg.Solve(Hip.transform.position, OuterAnkleR.transform.position, OuterUpperLeg.transform, OuterLowerLeg.transform, 90.0f);
@@ -667,9 +700,9 @@ public class CharacterController : MonoBehaviour
             Machete.transform.localScale = Vector3.zero;
 
             Gun.transform.localScale = Vector3.one;
-            FlashlightMain1.enabled = true;
-            FlashlightGlow1.enabled = true;
-            FlashlightRim1.enabled = true;
+            FlashlightMain1.enabled = alive;
+            FlashlightGlow1.enabled = alive;
+            FlashlightRim1.enabled = alive;
 
             FlashlightMain2.enabled = false;
             FlashlightGlow2.enabled = false;
@@ -681,9 +714,9 @@ public class CharacterController : MonoBehaviour
             FlashlightGlow1.enabled = false;
             FlashlightRim1.enabled = false;
 
-            FlashlightMain2.enabled = true;
-            FlashlightGlow2.enabled = true;
-            FlashlightRim2.enabled = true;
+            FlashlightMain2.enabled = alive;
+            FlashlightGlow2.enabled = alive;
+            FlashlightRim2.enabled = alive;
         }
 
         //HeadPivot.transform.rotation = Quaternion.Euler(0, 0, headAngle * Mathf.Rad2Deg);
@@ -795,6 +828,8 @@ public class CharacterController : MonoBehaviour
             }
         }
 
+        bloodFactor = (playerData.playerMaxHealth - playerData.playerHealth) / playerData.playerMaxHealth;
+
         Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         Abdomen.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         Chest.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
@@ -828,6 +863,25 @@ public class CharacterController : MonoBehaviour
             //SmokeFX.Stop();
         }
 
+        if (!alive)
+        {
+            walkDir = 0;
+            PelvisSpring.setTarget(new Vector3((facingLeft ? -0.5f : 0.5f), -0.5f, 0));
+            InnerWrist.transform.localPosition = new Vector3(0, -0.8f, 0);
+            OuterWrist.transform.localPosition = new Vector3(0, -0.8f, 0);
+            InnerWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
+            OuterWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
+            //Machete.transform.localScale = Vector3.zero;
+            //Gun.transform.localScale = Vector3.zero;
+            if (Time.time - died > deathLength)
+            {
+                sceneHandler.ChangeScene("Death");
+            } else
+            {
+                BlackScreen.color = Color.Lerp(BlackScreen.color, new Color(0, 0, 0, 1), (Time.time - died - deathLength / 2) / deathLength * 2);
+            }
+        }
+
         colorAdjustments.colorFilter.value = Color.Lerp(colorAdjustments.colorFilter.value, Color.white, Time.deltaTime * 15);
         colorAdjustments.postExposure.value = Mathf.Lerp(colorAdjustments.postExposure.value, 0, Time.deltaTime * 5);
     }
@@ -836,7 +890,7 @@ public class CharacterController : MonoBehaviour
     {
         beingAttacked = false;
         parrying = false;
-
+         
         bool parryLeft = (zombieAttacking.transform.position.x - transform.position.x) < 0;
         Vector2 mousePos = Mouse.current.position.ReadValue();
 
@@ -887,6 +941,7 @@ public class CharacterController : MonoBehaviour
     {
         isGrounded = Physics2D.OverlapCircle(GroundCheck.transform.position, 0.2f, GroundLayer);
         isWalking = velocity.x > 0;
+        if (alive)
         facingLeft = aimDir.x < 0;
 
         CustomCursor.GetComponent<SpriteRenderer>().color = Color.white;
@@ -933,7 +988,11 @@ public class CharacterController : MonoBehaviour
             soundSource1.Play();
             soundSources.Add(soundSource1);
 
-            float zombieDistance = Math.Abs(zombieAttacking.transform.position.x - transform.position.x);
+            float zombieDistance = 10;
+            if (zombieAttacking != null)
+            {
+                zombieDistance = Math.Abs(zombieAttacking.transform.position.x - transform.position.x);
+            }
             bool parry = (beingAttacked && Time.time - incomingAttackInvoked > parryWindow && zombieDistance < 2.5f);
             if (parry)
             {

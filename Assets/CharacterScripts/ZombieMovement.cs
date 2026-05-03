@@ -104,7 +104,7 @@ public class ZombieMovement : MonoBehaviour
     private SpringVec3 OHSpring;
 
     private float gravity = 32.0f;
-    private float walkSpeed = 4f;
+    private float walkSpeed = 2.5f;
 
     private bool isWalking = false;
     private bool wasGrounded;
@@ -132,7 +132,7 @@ public class ZombieMovement : MonoBehaviour
     private float deathLength = 2;
 
     private bool aggro = false;
-    private float aggroDist = 12;
+    private float aggroDist = 8;
 
     private List<AudioSource> soundSources = new List<AudioSource>();
 
@@ -391,7 +391,7 @@ public class ZombieMovement : MonoBehaviour
         InnerFoot.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
         OuterFoot.GetComponent<SpriteRenderer>().material.SetFloat("_Dissolve", dissolve);
 
-        if (Time.time - lastAttack > 2 && !stunned && playerDist < 2f && !PlayerController.beingAttacked && alive)
+        if (Time.time - lastAttack > 2 && !stunned && playerDist < 2.5f && !PlayerController.beingAttacked && alive)
         {
             Attack();
         }
@@ -440,6 +440,7 @@ public class ZombieMovement : MonoBehaviour
             OHSpring.setTarget(new Vector3(0.0f, -1f, 0));
             InnerWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
             OuterWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
+            RBD.excludeLayers = ~GroundLayer;
 
             if (Time.time - died < deathLength)
             {
