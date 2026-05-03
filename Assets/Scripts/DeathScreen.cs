@@ -14,6 +14,7 @@ public class DeathScreen : MonoBehaviour
     {
         awakeTime = Time.time;
         playerData.playerHealth = playerData.playerMaxHealth;
+        playerData.ammo = 0;
     }
 
     // Update is called once per frame

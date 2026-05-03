@@ -78,6 +78,7 @@ public class CharacterController : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private GameObject CharacterAudioSource;
     [SerializeField] private AudioSource Footsteps;
+    [SerializeField] private AudioSource Music;
 
     [Header("Other")]
 
@@ -463,10 +464,10 @@ public class CharacterController : MonoBehaviour
 
                 AudioClip randomSound = hurtSounds[randomIndex];
 
-                AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
-                soundSource1.clip = randomSound;
-                soundSource1.Play();
-                soundSources.Add(soundSource1);
+                AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource.clip = randomSound;
+                soundSource.Play();
+                soundSources.Add(soundSource);
             }
 
             /*AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
@@ -505,6 +506,14 @@ public class CharacterController : MonoBehaviour
             {
                 alive = false;
                 died = Time.time;
+                AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/Takumi/Death");
+                soundSource1.Play();
+                soundSources.Add(soundSource1);
+                AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
+                soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Generic/Death");
+                soundSource2.Play();
+                soundSources.Add(soundSource2);
             }
 
             /*if (bloodFactor < 1.0f && gameSettings.bloodEnabled)
@@ -828,7 +837,8 @@ public class CharacterController : MonoBehaviour
             }
         }
 
-        bloodFactor = (playerData.playerMaxHealth - playerData.playerHealth) / playerData.playerMaxHealth;
+        float damagePercent = (playerData.playerMaxHealth - playerData.playerHealth) / playerData.playerMaxHealth;
+        bloodFactor = Mathf.Lerp(bloodFactor, damagePercent, Time.deltaTime);
 
         Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         Abdomen.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
@@ -863,6 +873,10 @@ public class CharacterController : MonoBehaviour
             //SmokeFX.Stop();
         }
 
+        Camera.main.GetComponent<AudioReverbFilter>().reverbPreset = AudioReverbPreset.Hallway;
+        AudioLowPassFilter lpf = Camera.main.GetComponent<AudioLowPassFilter>();
+        lpf.cutoffFrequency = 22000;
+
         if (!alive)
         {
             walkDir = 0;
@@ -871,6 +885,7 @@ public class CharacterController : MonoBehaviour
             OuterWrist.transform.localPosition = new Vector3(0, -0.8f, 0);
             InnerWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
             OuterWrist.transform.localRotation = Quaternion.Euler(0, 0, (facingLeft ? -90 : 90));
+            Camera.main.GetComponent<AudioReverbFilter>().reverbPreset = AudioReverbPreset.Drugged;
             //Machete.transform.localScale = Vector3.zero;
             //Gun.transform.localScale = Vector3.zero;
             if (Time.time - died > deathLength)
@@ -879,6 +894,8 @@ public class CharacterController : MonoBehaviour
             } else
             {
                 BlackScreen.color = Color.Lerp(BlackScreen.color, new Color(0, 0, 0, 1), (Time.time - died - deathLength / 2) / deathLength * 2);
+                Music.volume = Mathf.Lerp(Music.volume, 0, (Time.time - died) / deathLength);
+                lpf.cutoffFrequency = Mathf.Lerp(lpf.cutoffFrequency, 0, (Time.time - died) / deathLength);
             }
         }
 

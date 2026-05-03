@@ -562,10 +562,14 @@ public class ZombieMovement : MonoBehaviour
             alive = false;
             attacking = false;
             died = Time.time;
-            AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
-            soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/burn");
-            soundSource.Play();
-            soundSources.Add(soundSource);
+            AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/burn");
+            soundSource1.Play();
+            soundSources.Add(soundSource1);
+            AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
+            soundSource2.clip = Resources.Load<AudioClip>("Sounds/Character/Generic/Death");
+            soundSource2.Play();
+            soundSources.Add(soundSource2);
         }
     }
 
