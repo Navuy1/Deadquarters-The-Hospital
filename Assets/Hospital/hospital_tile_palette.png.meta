@@ -102,6 +102,32 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -119,7 +145,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: d3d8ed1e9e2b55b10800000000000000
       internalID: 1969677129631042877
@@ -141,7 +167,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 9b382bc7ae5a37a30800000000000000
       internalID: 4211892503054549945
@@ -163,7 +189,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 8fb3d0573aab5fd20800000000000000
       internalID: 3311758312207105016
@@ -888,7 +914,15 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: 0, y: -10}
+        - {x: 10, y: -10}
+        - {x: 10, y: -8}
+        - {x: 0, y: -8}
+      - - {x: 5, y: -6}
+        - {x: 10, y: -6}
+        - {x: 10, y: 6}
+        - {x: 5, y: 6}
       tessellationDetail: 0
       bones: []
       spriteID: 4b40362fbde95f8459bc9cf33cb1f637
@@ -910,8 +944,18 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: 0
+      physicsShape:
+      - - {x: 10, y: -4}
+        - {x: 7, y: -4}
+        - {x: 7, y: -6}
+        - {x: 4, y: -5}
+        - {x: 4, y: -4}
+        - {x: -1, y: -4}
+        - {x: -1, y: 6}
+        - {x: -10, y: 6}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
+      tessellationDetail: 1
       bones: []
       spriteID: bada26d65031c254786997df7eb07ec5
       internalID: -1944929274
@@ -932,7 +976,16 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -10, y: -10}
+        - {x: -7, y: -10}
+        - {x: 10, y: -10}
+        - {x: 10, y: 7}
+        - {x: -6, y: 7}
+        - {x: -6, y: 6}
+        - {x: -7, y: 6}
+        - {x: -7, y: 10}
+        - {x: -10, y: 10}
       tessellationDetail: 0
       bones: []
       spriteID: cd0f6f3a8658a184fadd46b443e09604
@@ -954,7 +1007,11 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -10, y: -10}
+        - {x: 10, y: -10}
+        - {x: 10, y: 8}
+        - {x: -10, y: 8}
       tessellationDetail: 0
       bones: []
       spriteID: 9d45ef90af584ee439198531a1710b5e
@@ -976,7 +1033,16 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -10, y: -10}
+        - {x: 10, y: -10}
+        - {x: 10, y: 7}
+        - {x: 10, y: 10}
+        - {x: 0, y: 10}
+        - {x: 0, y: 9}
+        - {x: -1, y: 9}
+        - {x: -1, y: 7}
+        - {x: -10, y: 7}
       tessellationDetail: 0
       bones: []
       spriteID: 0c4f366cb5008ea49a9c5414a3a3bd87
