@@ -590,7 +590,7 @@ public class ZombieMovement : MonoBehaviour
             {
                 headExploded = true;
                 BloodFX.transform.position = NeckMeat.transform.position;
-                BloodFX.SetFloat("Amount", Mathf.Lerp(32, 128, bloodFactor));
+                BloodFX.SetFloat("Amount", Mathf.Lerp(128));
                 BloodFX.SendEvent("OnPlay");
                 AudioSource soundSource3 = CharacterAudioSource.AddComponent<AudioSource>();
                 soundSource3.clip = Resources.Load<AudioClip>("Sounds/Character/Zombie/headpop");
