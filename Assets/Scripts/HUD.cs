@@ -33,7 +33,7 @@ public class HUD : MonoBehaviour
     void Update()
     {
         AmmoDisplay.text = $"<size=128>{playerData.ammo}</size> ROUNDS";
-        HealthBar.sizeDelta = new Vector2(playerData.playerHealth / playerData.playerMaxHealth * 500, 10);
+        HealthBar.sizeDelta = new Vector2(playerData.playerHealth / playerData.playerMaxHealth * 750, 10);
         DamageBar.sizeDelta = Vector2.Lerp(DamageBar.sizeDelta, HealthBar.sizeDelta, Time.deltaTime * 10);
         if (Time.time - lastNotification > notificationLength)
         {
