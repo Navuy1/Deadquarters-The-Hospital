@@ -85,6 +85,7 @@ public class ZombieMovement : MonoBehaviour
     [SerializeField] private VisualEffect BloodFX;
     [SerializeField] private VisualEffect AltBloodFX;
     [SerializeField] private SpriteRenderer NeckMeat;
+    [SerializeField] private HUD HUDObject;
 
     public GameSettings gameSettings;
 
@@ -590,12 +591,13 @@ public class ZombieMovement : MonoBehaviour
             {
                 headExploded = true;
                 BloodFX.transform.position = NeckMeat.transform.position;
-                BloodFX.SetFloat("Amount", Mathf.Lerp(128));
+                BloodFX.SetFloat("Amount", 128);
                 BloodFX.SendEvent("OnPlay");
                 AudioSource soundSource3 = CharacterAudioSource.AddComponent<AudioSource>();
                 soundSource3.clip = Resources.Load<AudioClip>("Sounds/Character/Zombie/headpop");
                 soundSource3.Play();
                 soundSources.Add(soundSource3);
+                HUDObject.SetNotifierText("<color=#f00>head popped!", 1);
             }
         }
     }

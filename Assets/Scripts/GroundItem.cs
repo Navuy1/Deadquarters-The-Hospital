@@ -7,6 +7,7 @@ public class GroundItem : MonoBehaviour
     [SerializeField] CharacterController PlayerController;
     [SerializeField] string item;
     [SerializeField] int amount = 10;
+    [SerializeField] private HUD HUDObject;
 
     private PlayerControls controls;
     public DataManager playerData;
@@ -41,10 +42,12 @@ public class GroundItem : MonoBehaviour
             {
                 playerData.ammo += amount;
                 PlayerController.PlaySound(Resources.Load<AudioClip>("Sounds/Items/ammobox"));
+                HUDObject.SetNotifierText($"+ {amount} handgun rounds", 1);
             } else if (item.Equals("medkit"))
             {
                 playerData.playerHealth = Mathf.Min(playerData.playerHealth + amount, playerData.playerMaxHealth);
                 PlayerController.PlaySound(Resources.Load<AudioClip>("Sounds/Items/generic"));
+                HUDObject.SetNotifierText($"<color=#0f0>+ {amount} health", 1);
             }
                 Destroy(gameObject);
         }

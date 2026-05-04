@@ -131,6 +131,7 @@ public class CharacterController : MonoBehaviour
     [SerializeField] private AnimationCurve SwingRot;
 
     [SerializeField] private SpriteRenderer BlackScreen;
+    [SerializeField] private HUD HUDObject;
 
     private PlayerControls controls;
 
@@ -946,8 +947,12 @@ public class CharacterController : MonoBehaviour
         camShakeTime = 0;
         AudioSource soundSource2 = CharacterAudioSource.AddComponent<AudioSource>();
         String soundPath = "Sounds/Character/Weapons/Machete/parry";
-        if (perfect) soundPath = "Sounds/Character/Weapons/Machete/perfectparry";
-        if (perfect) colorAdjustments.postExposure.value = 3;
+        if (perfect)
+        {
+            soundPath = "Sounds/Character/Weapons/Machete/perfectparry";
+            colorAdjustments.postExposure.value = 3;
+            HUDObject.SetNotifierText("<color=#ff0>perfect parry!", 0);
+        }
         soundSource2.clip = Resources.Load<AudioClip>(soundPath);
         soundSource2.Play();
         soundSources.Add(soundSource2);

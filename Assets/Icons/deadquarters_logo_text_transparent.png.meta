@@ -1,0 +1,478 @@
+fileFormatVersion: 2
+guid: 1f22a44227b1dc748bf742817b6d534f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2461629052191856352
+    second: deadquarters_logo_text_transparent_0
+  - first:
+      213: -8548494745578943406
+    second: deadquarters_logo_text_transparent_1
+  - first:
+      213: 5477048791452327603
+    second: deadquarters_logo_text_transparent_2
+  - first:
+      213: 8954792776525030802
+    second: deadquarters_logo_text_transparent_3
+  - first:
+      213: -5150601485628746936
+    second: deadquarters_logo_text_transparent_4
+  - first:
+      213: -2691052495309803408
+    second: deadquarters_logo_text_transparent_5
+  - first:
+      213: 795105786358560506
+    second: deadquarters_logo_text_transparent_6
+  - first:
+      213: -8259670092701783774
+    second: deadquarters_logo_text_transparent_7
+  - first:
+      213: 2714179535757528251
+    second: deadquarters_logo_text_transparent_8
+  - first:
+      213: 7563671530437650315
+    second: deadquarters_logo_text_transparent_9
+  - first:
+      213: 4559123088413943671
+    second: deadquarters_logo_text_transparent_10
+  - first:
+      213: -7333747313916088411
+    second: deadquarters_logo_text_transparent_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_0
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 257
+        width: 457
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e65da8a496792220800000000000000
+      internalID: 2461629052191856352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_1
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 257
+        width: 290
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c497d1255ad5980800000000000000
+      internalID: -8548494745578943406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_2
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 257
+        width: 485
+        height: 499
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be9fff6bd2620c40800000000000000
+      internalID: 5477048791452327603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_3
+      rect:
+        serializedVersion: 2
+        x: 1774
+        y: 257
+        width: 457
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2952202f590d54c70800000000000000
+      internalID: 8954792776525030802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_4
+      rect:
+        serializedVersion: 2
+        x: 2331
+        y: 84
+        width: 724
+        height: 723
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843df75ec336588b0800000000000000
+      internalID: -5150601485628746936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_5
+      rect:
+        serializedVersion: 2
+        x: 3114
+        y: 250
+        width: 427
+        height: 503
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0707129630677aad0800000000000000
+      internalID: -2691052495309803408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_6
+      rect:
+        serializedVersion: 2
+        x: 3580
+        y: 257
+        width: 485
+        height: 499
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af672c20088c80b00800000000000000
+      internalID: 795105786358560506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_7
+      rect:
+        serializedVersion: 2
+        x: 4116
+        y: 257
+        width: 384
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 229a792ffc1cf5d80800000000000000
+      internalID: -8259670092701783774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_8
+      rect:
+        serializedVersion: 2
+        x: 4508
+        y: 257
+        width: 416
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc467d48e3baa520800000000000000
+      internalID: 2714179535757528251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_9
+      rect:
+        serializedVersion: 2
+        x: 4986
+        y: 257
+        width: 289
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b87a871de2f87f860800000000000000
+      internalID: 7563671530437650315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_10
+      rect:
+        serializedVersion: 2
+        x: 5347
+        y: 257
+        width: 384
+        height: 496
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777e13c2b42454f30800000000000000
+      internalID: 4559123088413943671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_11
+      rect:
+        serializedVersion: 2
+        x: 5756
+        y: 250
+        width: 283
+        height: 509
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af6e818cab493a90800000000000000
+      internalID: -7333747313916088411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: deadquarters_logo_text_transparent_12
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 57
+        width: 5693
+        height: 773
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 494a5e16bc2d012419ccf026fd4f69a3
+      internalID: -572094411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c805d06c3c20d644fb7c7628686885a2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      deadquarters_logo_text_transparent_0: 2461629052191856352
+      deadquarters_logo_text_transparent_1: -8548494745578943406
+      deadquarters_logo_text_transparent_10: 4559123088413943671
+      deadquarters_logo_text_transparent_11: -7333747313916088411
+      deadquarters_logo_text_transparent_12: -572094411
+      deadquarters_logo_text_transparent_2: 5477048791452327603
+      deadquarters_logo_text_transparent_3: 8954792776525030802
+      deadquarters_logo_text_transparent_4: -5150601485628746936
+      deadquarters_logo_text_transparent_5: -2691052495309803408
+      deadquarters_logo_text_transparent_6: 795105786358560506
+      deadquarters_logo_text_transparent_7: -8259670092701783774
+      deadquarters_logo_text_transparent_8: 2714179535757528251
+      deadquarters_logo_text_transparent_9: 7563671530437650315
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
