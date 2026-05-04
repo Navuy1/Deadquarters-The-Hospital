@@ -1086,11 +1086,404 @@ TextureImporter:
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
+      physicsShape:
+      - - {x: -4, y: 9}
+        - {x: -3, y: 9}
+        - {x: -3, y: 7}
+        - {x: -2, y: 7}
+        - {x: -2, y: 5}
+        - {x: -1, y: 5}
+        - {x: -1, y: 2}
+        - {x: 0, y: 2}
+        - {x: 0, y: 1}
+        - {x: 1, y: 1}
+        - {x: 1, y: 0}
+        - {x: 5, y: 0}
+        - {x: 5, y: -2}
+        - {x: 6, y: -2}
+        - {x: 6, y: -3}
+        - {x: 7, y: -3}
+        - {x: 7, y: -5}
+        - {x: 8, y: -5}
+        - {x: 8, y: -7}
+        - {x: 9, y: -7}
+        - {x: 9, y: -8}
+        - {x: 10, y: -8}
+        - {x: 10, y: 10}
+        - {x: -4, y: 10}
       tessellationDetail: 0
       bones: []
       spriteID: 1b97362a18721ab4186b2bcb447c979f
       internalID: -1490776019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_42
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 136
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -6, y: -8}
+        - {x: -5, y: -8}
+        - {x: -5, y: -9}
+        - {x: -4, y: -9}
+        - {x: -4, y: -10}
+        - {x: 10, y: -10}
+        - {x: 10, y: 0}
+        - {x: 6, y: 0}
+        - {x: 6, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -3, y: -1}
+        - {x: -3, y: -4}
+        - {x: -5, y: -4}
+        - {x: -5, y: -5}
+        - {x: -6, y: -5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f3c87d92413f814db55b399867af1ba
+      internalID: -1448938269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_43
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 136
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -10, y: -10}
+        - {x: 10, y: -10}
+        - {x: 10, y: -1}
+        - {x: 0, y: -1}
+        - {x: 0, y: 1}
+        - {x: 10, y: 1}
+        - {x: 10, y: 5}
+        - {x: -2, y: 5}
+        - {x: -2, y: 4}
+        - {x: -3, y: 4}
+        - {x: -3, y: 3}
+        - {x: -4, y: 3}
+        - {x: -4, y: -1}
+        - {x: -7, y: -1}
+        - {x: -7, y: 0}
+        - {x: -10, y: 0}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f6784b6803cbe41a28cbfad72fa93c
+      internalID: -1607710206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_44
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 116
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -10, y: -8}
+        - {x: -6, y: -8}
+        - {x: -6, y: -7}
+        - {x: -5, y: -7}
+        - {x: -5, y: -3}
+        - {x: -6, y: -3}
+        - {x: -6, y: -2}
+        - {x: -7, y: -2}
+        - {x: -7, y: -1}
+        - {x: 10, y: -1}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 349abb64d9eb89c44add6dfeb144cc7a
+      internalID: 1341124229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_45
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 136
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -10, y: 1}
+        - {x: -2, y: 1}
+        - {x: -2, y: -1}
+        - {x: -10, y: -1}
+        - {x: -10, y: -10}
+        - {x: 10, y: -10}
+        - {x: 10, y: -1}
+        - {x: 2, y: -1}
+        - {x: 2, y: 1}
+        - {x: 2, y: 3}
+        - {x: 1, y: 3}
+        - {x: 1, y: 4}
+        - {x: 0, y: 4}
+        - {x: 0, y: 5}
+        - {x: -10, y: 5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 506c6a25bbf97e54c9bc0f5568fb46e2
+      internalID: -1084469680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_46
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 116
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -10, y: -1}
+        - {x: 10, y: -1}
+        - {x: 10, y: 10}
+        - {x: -10, y: 10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7beac88ae04ce594ea2a9c00e4444d14
+      internalID: 1405373613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_47
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 136
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -10, y: -10}
+        - {x: 3, y: -10}
+        - {x: 3, y: -9}
+        - {x: 2, y: -9}
+        - {x: 2, y: -7}
+        - {x: 1, y: -7}
+        - {x: 1, y: -5}
+        - {x: -1, y: -5}
+        - {x: -1, y: -4}
+        - {x: -2, y: -4}
+        - {x: -2, y: -2}
+        - {x: -3, y: -2}
+        - {x: -3.110199, y: -1}
+        - {x: -10, y: -1}
+      tessellationDetail: 0
+      bones: []
+      spriteID: a048af40151a0a54f851cb5bfc644352
+      internalID: -348248169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_48
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 116
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -10, y: -1}
+        - {x: -7, y: -1}
+        - {x: -7, y: -2}
+        - {x: -6, y: -2}
+        - {x: -6, y: -4}
+        - {x: -5, y: -4}
+        - {x: -5, y: -6}
+        - {x: -4, y: -6}
+        - {x: -4, y: -7}
+        - {x: -3, y: -7}
+        - {x: -3, y: -8}
+        - {x: 1, y: -8}
+        - {x: 1, y: -7}
+        - {x: 2, y: -7}
+        - {x: 2, y: -3}
+        - {x: 1, y: -3}
+        - {x: 1, y: -2}
+        - {x: 0, y: -2}
+        - {x: 0, y: 1}
+        - {x: -1, y: 1}
+        - {x: -1, y: 2}
+        - {x: -2, y: 2}
+        - {x: -2, y: 5}
+        - {x: 4, y: 5}
+        - {x: 4, y: 9}
+        - {x: 3, y: 9}
+        - {x: 3, y: 10}
+        - {x: -10, y: 10}
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5e87712a8d78894cb1db77ec221253d
+      internalID: -191747255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_49
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 136
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faa31baad47801b44b5909395412f867
+      internalID: -494862529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_50
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 116
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb0cc94fb0db8304ba7a6ecbfba8f54c
+      internalID: -933335409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_51
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 136
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49d5eda2cf2bd2546a272abc58c4f218
+      internalID: 2100631075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_52
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 116
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14d12d08729c50340aa490f1732850b6
+      internalID: -1773782931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hospital_tile_palette_53
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 156
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32b30989347d77d49a85147a048ee143
+      internalID: -1160477895
       vertices: []
       indices: 
       edges: []
@@ -1150,7 +1543,19 @@ TextureImporter:
       hospital_tile_palette_4: 1065129438
       hospital_tile_palette_40: 140616636
       hospital_tile_palette_41: -1490776019
+      hospital_tile_palette_42: -1448938269
+      hospital_tile_palette_43: -1607710206
+      hospital_tile_palette_44: 1341124229
+      hospital_tile_palette_45: -1084469680
+      hospital_tile_palette_46: 1405373613
+      hospital_tile_palette_47: -348248169
+      hospital_tile_palette_48: -191747255
+      hospital_tile_palette_49: -494862529
       hospital_tile_palette_5: -1823869941
+      hospital_tile_palette_50: -933335409
+      hospital_tile_palette_51: 2100631075
+      hospital_tile_palette_52: -1773782931
+      hospital_tile_palette_53: -1160477895
       hospital_tile_palette_6: 896840960
       hospital_tile_palette_7: 1210319883
       hospital_tile_palette_8: 1367179718
