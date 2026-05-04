@@ -376,7 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae46cdc529d39d429387589ee2b0cb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadeFromBlack
-  fadeLength: 30
+  fadeLength: 1
   blackScreen: {fileID: 177445657}
 --- !u!1 &326860349
 GameObject:
@@ -414,7 +414,7 @@ TextMesh:
   m_FontSize: 100
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 12800000, guid: ad399d97883cccc468a75721f85b1cf3, type: 3}
+  m_Font: {fileID: 12800000, guid: f97fed9594eb6714fbce8e640b1a847a, type: 3}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -443,7 +443,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ad399d97883cccc468a75721f85b1cf3, type: 3}
+  - {fileID: 2100000, guid: f97fed9594eb6714fbce8e640b1a847a, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -647,7 +647,7 @@ TextMesh:
   m_FontSize: 200
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 12800000, guid: fe836b3be4f802146bfe8d0ec8136f85, type: 3}
+  m_Font: {fileID: 12800000, guid: 8edc1fb91a40ca7438d5e884be0f1724, type: 3}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -676,7 +676,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fe836b3be4f802146bfe8d0ec8136f85, type: 3}
+  - {fileID: 2100000, guid: 8edc1fb91a40ca7438d5e884be0f1724, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -930,7 +930,7 @@ TextMesh:
   m_FontSize: 50
   m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 12800000, guid: ad399d97883cccc468a75721f85b1cf3, type: 3}
+  m_Font: {fileID: 12800000, guid: f97fed9594eb6714fbce8e640b1a847a, type: 3}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -959,7 +959,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ad399d97883cccc468a75721f85b1cf3, type: 3}
+  - {fileID: 2100000, guid: f97fed9594eb6714fbce8e640b1a847a, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

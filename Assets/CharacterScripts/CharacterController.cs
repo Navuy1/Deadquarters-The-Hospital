@@ -230,7 +230,7 @@ public class CharacterController : MonoBehaviour
         ChestSpring = new SpringVec3(0.75f, 0.5f, 0.6f, Vector3.zero, 6.0f);
         CamPosSpring = new SpringVec3(1.0f, 0.5f, 1.0f, LookAnchor.transform.position, 2.0f);
         CamRotSpring = new SpringF(0.5f, 0.6f, 0.8f, 0, 8.0f);
-        CamZoomSpring = new SpringF(1.0f, 0.8f, 1.4f, 0, 6.0f);
+        CamZoomSpring = new SpringF(1.0f, 0.8f, 1.4f, 2, 6.0f);
         RecoilPos = new SpringVec3(0.5f, 0.6f, 0.6f, Vector3.zero, 8.0f);
         RecoilRot = new SpringF(0.25f, 0.6f, 0.8f, 0, 6.0f);
         PelvisSpring = new SpringVec3(0.75f, 0.7f, 1.4f, Vector3.zero, 12.0f);
