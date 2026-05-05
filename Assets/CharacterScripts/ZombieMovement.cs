@@ -511,6 +511,9 @@ public class ZombieMovement : MonoBehaviour
         aggro = true;
         bool comingFromLeft = (dealtFrom.x - transform.position.x) < 0;
 
+        bool headshot = !machete && hitPos.y >= HeadPivot.transform.position.y;
+        if (headshot) print("headshot");
+
         if (comingFromLeft)
         {
             AbdomenSpring.push(new Vector3(0, 0, -30));
@@ -596,7 +599,7 @@ public class ZombieMovement : MonoBehaviour
             soundSource2.Play();
             soundSources.Add(soundSource2);
 
-            if (gameSettings.bloodEnabled && UnityEngine.Random.Range(0f, 1f) > 0f)
+            if (gameSettings.bloodEnabled && (machete || headshot))//UnityEngine.Random.Range(0f, 1f) > 0f)
             {
                 headExploded = true;
                 BloodFX.transform.position = NeckMeat.transform.position;
