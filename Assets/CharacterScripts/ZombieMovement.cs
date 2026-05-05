@@ -536,6 +536,8 @@ public class ZombieMovement : MonoBehaviour
 
         BloodFX.SetVector3("VelocityBias", velocity.normalized * 3);
 
+        bool splatterPlayer = Math.Abs(transform.position.x - PlayerController.transform.position.x) < 3;
+
         if (gameSettings.bloodEnabled)
         {
             if (machete)
@@ -547,6 +549,11 @@ public class ZombieMovement : MonoBehaviour
             {
                 BloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
                 BloodFX.SendEvent("OnPlay");
+            }
+
+            if (splatterPlayer)
+            {
+                PlayerController.AddBlood(UnityEngine.Random.Range(0f, 0.1f));
             }
         }
 
@@ -589,7 +596,7 @@ public class ZombieMovement : MonoBehaviour
             soundSource2.Play();
             soundSources.Add(soundSource2);
 
-            if (gameSettings.bloodEnabled && UnityEngine.Random.Range(0f, 1f) > 0.5f)
+            if (gameSettings.bloodEnabled && UnityEngine.Random.Range(0f, 1f) > 0f)
             {
                 headExploded = true;
                 BloodFX.transform.position = NeckMeat.transform.position;
@@ -600,6 +607,11 @@ public class ZombieMovement : MonoBehaviour
                 soundSource3.Play();
                 soundSources.Add(soundSource3);
                 HUDObject.SetNotifierText("<color=#f00>head popped!", 1);
+            }
+
+            if (splatterPlayer)
+            {
+                PlayerController.AddBlood(UnityEngine.Random.Range(0.33f, 0.67f));
             }
         }
     }

@@ -185,6 +185,7 @@ public class CharacterController : MonoBehaviour
     private bool flashlightOn = true;
 
     private float bloodFactor = 0;
+    private float bloodTarget = 0;
     private float lastHitTaken = 0;
     private float playerStunLength = 1.0f;
 
@@ -501,7 +502,11 @@ public class CharacterController : MonoBehaviour
             playerData.playerHealth -= UnityEngine.Random.Range(10f, 20f);
 
             BloodFX.SetFloat("Amount", Mathf.Lerp(8, 64, bloodFactor));
-            BloodFX.SendEvent("OnPlay");
+            if (gameSettings.bloodEnabled)
+            {
+                BloodFX.SendEvent("OnPlay");
+                AddBlood(UnityEngine.Random.Range(0.1f, 0.2f));
+            }
 
             if (!dead && playerData.playerHealth <= 0)
             {
@@ -839,7 +844,9 @@ public class CharacterController : MonoBehaviour
         }
 
         float damagePercent = (playerData.playerMaxHealth - playerData.playerHealth) / playerData.playerMaxHealth;
-        bloodFactor = Mathf.Lerp(bloodFactor, damagePercent, Time.deltaTime);
+        //bloodFactor = Mathf.Lerp(bloodFactor, damagePercent, Time.deltaTime); // COMMENTED FOR TESTING!!!
+        bloodFactor = Mathf.Lerp(bloodFactor, bloodTarget, Time.deltaTime * 2);
+        bloodTarget = Mathf.Lerp(bloodTarget, 0, Time.deltaTime * 0.01f);
 
         Pelvis.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
         Abdomen.GetComponent<SpriteRenderer>().material.SetFloat("_BloodFactor", bloodFactor);
@@ -1065,5 +1072,11 @@ public class CharacterController : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void AddBlood(float amount)
+    {
+        bloodTarget = Mathf.Clamp(bloodTarget + amount, 0, 1.25f);
+        bloodFactor += amount / 2;
     }
 }
