@@ -1454,7 +1454,7 @@ MonoBehaviour:
   enableRayTracing: 0
   decimationFactor: 1
   raytracedScaleMode: 0
-  needsOwnSort: 0
+  needsOwnSort: 1
   needsOwnAabbBuffer: 0
   m_Topology:
     rid: 1163650070127050997
@@ -1470,7 +1470,7 @@ MonoBehaviour:
     - rid: 1163650070127050998
       type: {class: ParticleShadingShaderGraph, ns: UnityEditor.VFX, asm: Unity.VisualEffectGraph.Editor}
       data:
-        shaderGraph: {fileID: 4333940904281232215, guid: b8b16e184e44b5343b88d6168919af37, type: 3}
+        shaderGraph: {fileID: 4333940904281232215, guid: 189e7bdc609bcd347828de9fecfa98a0, type: 3}
         materialSettings:
           m_PropertyNames: []
           m_PropertyValues: []
@@ -2141,7 +2141,7 @@ MonoBehaviour:
       m_Type:
         m_SerializableType: System.Single, mscorlib, Version=4.0.0.0, Culture=neutral,
           PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 1
+      m_SerializableObject: 3
     m_Space: -1
   m_Property:
     name: _Size
@@ -7368,7 +7368,7 @@ MonoBehaviour:
   enableRayTracing: 0
   decimationFactor: 1
   raytracedScaleMode: 0
-  needsOwnSort: 0
+  needsOwnSort: 1
   needsOwnAabbBuffer: 0
   m_Topology:
     rid: 9062204618323787885
