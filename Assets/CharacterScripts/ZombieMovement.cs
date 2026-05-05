@@ -506,7 +506,7 @@ public class ZombieMovement : MonoBehaviour
         isWalking = velocity.x > 0;
     }
 
-    public void ReceiveAttack(Vector3 dealtFrom, Vector3 hitPos, bool machete)
+    public void ReceiveAttack(Vector3 dealtFrom, Vector3 hitPos, Vector3 velocity, bool machete)
     {
         aggro = true;
         bool comingFromLeft = (dealtFrom.x - transform.position.x) < 0;
@@ -533,6 +533,8 @@ public class ZombieMovement : MonoBehaviour
         BloodFX.transform.position = hitPos;
 
         bloodFactor = Math.Max(0, (maxHealth - health) / maxHealth);
+
+        BloodFX.SetVector3("VelocityBias", velocity.normalized * 3);
 
         if (gameSettings.bloodEnabled)
         {

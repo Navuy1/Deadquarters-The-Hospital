@@ -1055,7 +1055,7 @@ public class CharacterController : MonoBehaviour
                     hit.collider.gameObject.TryGetComponent<ZombieMovement>(out zombie);
                     if (zombie != null)
                     {
-                        zombie.ReceiveAttack(machetePos, hit.point, true);
+                        zombie.ReceiveAttack(machetePos, hit.point, Vector3.zero, true);
                         AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
                         soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/impact1");
                         soundSource1.Play();

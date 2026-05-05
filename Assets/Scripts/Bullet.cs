@@ -51,7 +51,7 @@ public class Bullet
                 Debug.Log(hit.collider.gameObject.TryGetComponent<ZombieMovement>(out zombie));
                 if (zombie != null)
                 {
-                    zombie.ReceiveAttack(lastPos, hit.point, false);
+                    zombie.ReceiveAttack(lastPos, hit.point, velocity, false);
                 }
                 position = hit.point;
                 lifetime = 100;
