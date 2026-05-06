@@ -579,6 +579,7 @@ public class ZombieMovement : MonoBehaviour
                 soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/crit");
                 soundSource.Play();
                 soundSources.Add(soundSource);
+                headshot = true;
             }
         }
 
@@ -599,11 +600,12 @@ public class ZombieMovement : MonoBehaviour
             soundSource2.Play();
             soundSources.Add(soundSource2);
 
-            if (gameSettings.bloodEnabled && (machete || headshot))//UnityEngine.Random.Range(0f, 1f) > 0f)
+            if (gameSettings.bloodEnabled && (headshot))//UnityEngine.Random.Range(0f, 1f) > 0f)
             {
                 headExploded = true;
                 BloodFX.transform.position = NeckMeat.transform.position;
                 BloodFX.SetFloat("Amount", 128);
+                BloodFX.SetVector3("VelocityBias", Vector3.up);
                 BloodFX.SendEvent("OnPlay");
                 AudioSource soundSource3 = CharacterAudioSource.AddComponent<AudioSource>();
                 soundSource3.clip = Resources.Load<AudioClip>("Sounds/Character/Zombie/headpop");
