@@ -32,7 +32,7 @@ public class HUD : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        AmmoDisplay.text = $"<size=128>{playerData.ammo}</size> ROUNDS";
+        AmmoDisplay.text = $"<size=128>{playerData.ammo}</size> shots";
         HealthBar.sizeDelta = new Vector2(playerData.playerHealth / playerData.playerMaxHealth * 750, 0);
         DamageBar.sizeDelta = Vector2.Lerp(DamageBar.sizeDelta, HealthBar.sizeDelta, Time.deltaTime * 10);
         if (Time.time - lastNotification > notificationLength)
