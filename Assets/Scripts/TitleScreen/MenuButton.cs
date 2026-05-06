@@ -9,6 +9,7 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public string ButtonFunction;
     private Button button;
     private AudioSource soundHandler;
+    private float lastPress = -2f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -35,9 +36,13 @@ public class MenuButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     }
     public void OnPointerClick(PointerEventData eventData)
     {
-        soundHandler.clip = Resources.Load<AudioClip>("Sounds/UI/buttonpress");
-        soundHandler.Play();
-        if (ButtonFunction.Equals("play"))
-        transform.parent.GetComponent<MenuHandler>().PlayButton();
+        if (Time.time - lastPress > 2f)
+        {
+            lastPress = Time.time;
+            soundHandler.clip = Resources.Load<AudioClip>("Sounds/UI/buttonpress");
+            soundHandler.Play();
+            if (ButtonFunction.Equals("play"))
+                transform.parent.GetComponent<MenuHandler>().PlayButton();
+        }
     }
 }

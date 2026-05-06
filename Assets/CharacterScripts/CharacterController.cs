@@ -485,7 +485,7 @@ public class CharacterController : MonoBehaviour
                 AbdomenSpring.push(new Vector3(0, 0, -30));
                 ChestSpring.push(new Vector3(0, 0, -15));
                 CamPosSpring.push(new Vector3(0.2f, 0, 0));
-                CamRotSpring.push(-15);
+                CamRotSpring.push(-7);
                 pushX = 6;
             }
             else
@@ -493,7 +493,7 @@ public class CharacterController : MonoBehaviour
                 AbdomenSpring.push(new Vector3(0, 0, 30));
                 ChestSpring.push(new Vector3(0, 0, 15));
                 CamPosSpring.push(new Vector3(-0.2f, 0, 0));
-                CamRotSpring.push(15);
+                CamRotSpring.push(7);
                 pushX = -6;
             }
 
@@ -810,6 +810,7 @@ public class CharacterController : MonoBehaviour
         if (isGrounded && !wasGrounded)
         {
             PelvisSpring.push(new Vector3(0, -0.25f, 0));
+            camShakeTime = 0;
 
             if (facingLeft)
             {
@@ -1027,6 +1028,7 @@ public class CharacterController : MonoBehaviour
             {
                 parrying = true;
                 MacheteParry(Time.time - incomingAttackInvoked > perfectParryWindow);
+                //lastMeleeReady -= 0.25f;
             }
 
             MachetePosSpring.setPosition(OuterWrist.transform.localPosition);
@@ -1077,6 +1079,6 @@ public class CharacterController : MonoBehaviour
     public void AddBlood(float amount)
     {
         bloodTarget = Mathf.Clamp(bloodTarget + amount, 0, 1.25f);
-        bloodFactor += amount / 2;
+        bloodFactor += amount / 4;
     }
 }

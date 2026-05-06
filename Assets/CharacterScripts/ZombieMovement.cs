@@ -550,7 +550,7 @@ public class ZombieMovement : MonoBehaviour
             }
             else
             {
-                BloodFX.SetFloat("Amount", Mathf.Lerp(4, 32, bloodFactor));
+                BloodFX.SetFloat("Amount", UnityEngine.Random.Range(4, 16));
                 BloodFX.SendEvent("OnPlay");
             }
 
@@ -609,7 +609,7 @@ public class ZombieMovement : MonoBehaviour
                 soundSource3.clip = Resources.Load<AudioClip>("Sounds/Character/Zombie/headpop");
                 soundSource3.Play();
                 soundSources.Add(soundSource3);
-                HUDObject.SetNotifierText("<color=#f00>head popped!", 1);
+                HUDObject.SetNotifierText("<color=#f00>headshot!", 1);
             }
 
             if (splatterPlayer)
