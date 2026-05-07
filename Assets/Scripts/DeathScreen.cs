@@ -22,7 +22,7 @@ public class DeathScreen : MonoBehaviour
     {
         if (Time.time - awakeTime > restartDelay)
         {
-            sceneHandler.ChangeScene("MainGame");
+            sceneHandler.ChangeScene("HospitalHall1");
         }
     }
 }
