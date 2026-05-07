@@ -931,7 +931,7 @@ public class CharacterController : MonoBehaviour
 
         ParryFX.Emit(16);
 
-        ParryBlood.SetFloat("Amount", UnityEngine.Random.Range(4, 32));
+        ParryBlood.SetFloat("Amount", UnityEngine.Random.Range(2, 8));
         if (gameSettings.bloodEnabled)
             ParryBlood.SendEvent("OnPlay");
 
