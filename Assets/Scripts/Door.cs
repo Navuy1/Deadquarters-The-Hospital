@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class Door : MonoBehaviour
 {
-    public SceneData sceneData;
+    public SceneData destination;
     public SceneHandler sceneHandler;
     public SpriteRenderer InteractIcon;
     public CharacterController PlayerController;

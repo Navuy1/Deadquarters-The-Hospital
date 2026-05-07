@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleMenu.unity
     guid: 0c97d82dac4a1c4498baf29c8b94c732
   - enabled: 1
-    path: Assets/Scenes/HospitalHall1.unity
+    path: Assets/Scenes/Levels/HospitalHall1.unity
     guid: 32a6fcf52cea1a1458298a05711e0217
   - enabled: 1
     path: Assets/Scenes/Death.unity
