@@ -5,13 +5,14 @@ using UnityEngine.Rendering;
 
 public class ZombieHandler : MonoBehaviour
 {
-    public SceneData sceneData;
-    public List<ZombieData> zombies = new List<ZombieData>();
+    public Persistent currentData;
+    public Dictionary<string, ZombieData> zombies = new Dictionary<string, ZombieData>();
+    public string sceneName;
 
-    void OnEnable()
+    void Start()
     {
         //print(sceneData.zombies.Count);
-        if (sceneData.zombies == null || sceneData.zombies.Count == 0)
+        if (Persistent.persistentZombies[sceneName] == null || Persistent.persistentZombies[sceneName].Count == 0)
         {
             print("creating new zombie data");
             foreach (Transform t in transform)
@@ -21,7 +22,7 @@ public class ZombieHandler : MonoBehaviour
                 data.health = z.GetHealth();
                 data.position = z.transform.position;
                 data.ID = z.zombieID;
-                sceneData.zombies.Add(data);
+                Persistent.persistentZombies[sceneName].Add(z.zombieID, data);
             }
         }
         else
@@ -30,20 +31,15 @@ public class ZombieHandler : MonoBehaviour
             foreach (Transform t in transform)
             {
                 ZombieMovement z = t.GetComponent<ZombieMovement>();
-                foreach (ZombieData d in sceneData.zombies)
+                ZombieData d = Persistent.persistentZombies[sceneName][z.zombieID];
+                if (d.alive)
                 {
-                    if (d.ID.Equals(z.zombieID))
-                    {
-                        if (d.alive)
-                        {
-                            z.transform.position = d.position;
-                            z.SetHealth(d.health);
-                        }
-                        else
-                        {
-                            Destroy(z.gameObject);
-                        }
-                    }
+                    z.transform.position = d.position;
+                    z.SetHealth(d.health);
+                }
+                else
+                {
+                    Destroy(z.gameObject);
                 }
             }
         }
@@ -58,14 +54,9 @@ public class ZombieHandler : MonoBehaviour
     public void ZombieDied(string zombieID)
     {
         print("zombie died");
-        foreach (ZombieData d in sceneData.zombies)
-        {
-            if (d.ID.Equals(zombieID))
-            {
-                d.health = 0;
-                d.alive = false;
-            }
-        }
+        ZombieData d = Persistent.persistentZombies[sceneName][zombieID];
+        d.health = 0;
+        d.alive = false;
     }
 
     public void SaveToScene()
@@ -74,15 +65,9 @@ public class ZombieHandler : MonoBehaviour
         foreach (Transform t in transform)
         {
             ZombieMovement z = t.GetComponent<ZombieMovement>();
-            foreach (ZombieData d in sceneData.zombies)
-            {
-                if (d.ID.Equals(z.zombieID))
-                {
-                    d.health = z.GetHealth();
-                    d.position = z.transform.position;
-                }
-            }
+            Persistent.persistentZombies[sceneName][z.zombieID].health = z.GetHealth();
+            Persistent.persistentZombies[sceneName][z.zombieID].position = z.transform.position;
         }
-        print("exported "+sceneData.zombies.Count+" zombies");
+        print("exported "+Persistent.persistentZombies[sceneName].Count+" zombies");
     }
 }
