@@ -8,6 +8,7 @@ public class DoorHandler : MonoBehaviour
     public SceneHandler sceneHandler;
     public CharacterController playerController;
     public ZombieHandler zombies;
+    public ItemHandler items;
 
     private bool changingScene = false;
     private string destination;
@@ -33,6 +34,7 @@ public class DoorHandler : MonoBehaviour
         changingScene = true;
         startedTransition = Time.time;
         zombies.SaveToScene();
+        items.SaveToScene();
         playerController.ChangeScene();
     }
 

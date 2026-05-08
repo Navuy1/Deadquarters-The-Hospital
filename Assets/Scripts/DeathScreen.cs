@@ -22,6 +22,12 @@ public class DeathScreen : MonoBehaviour
     {
         if (Time.time - awakeTime > restartDelay)
         {
+            sceneHandler.lastScene = "HospitalHall1";
+            sceneHandler.currentScene = "HospitalHall1";
+            Persistent.persistentZombies.Clear();
+            Persistent.persistentItems.Clear();
+            Persistent.globalData.Clear();
+
             sceneHandler.ChangeScene("HospitalHall1");
         }
     }

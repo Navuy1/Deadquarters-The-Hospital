@@ -11,6 +11,8 @@ public class GroundItem : MonoBehaviour
 
     private PlayerControls controls;
     public DataManager playerData;
+    public string itemID;
+    public ItemHandler itemHandler;
 
     private bool canInteract = false;
 
@@ -49,7 +51,8 @@ public class GroundItem : MonoBehaviour
                 PlayerController.PlaySound(Resources.Load<AudioClip>("Sounds/Items/generic"));
                 HUDObject.SetNotifierText($"<color=#0f0>+ {amount} health", 1);
             }
-                Destroy(gameObject);
+            Destroy(gameObject);
+            itemHandler.ItemUsed(itemID);
         }
     }
 

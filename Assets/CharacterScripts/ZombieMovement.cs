@@ -84,6 +84,7 @@ public class ZombieMovement : MonoBehaviour
 
     [SerializeField] private VisualEffect BloodFX;
     [SerializeField] private VisualEffect AltBloodFX;
+    [SerializeField] private VisualEffect MistFX;
     [SerializeField] private SpriteRenderer NeckMeat;
     [SerializeField] private HUD HUDObject;
     [SerializeField] private ZombieHandler ZombieGroup;
@@ -534,11 +535,13 @@ public class ZombieMovement : MonoBehaviour
         speedFactor = 0.5f;
 
         BloodFX.transform.position = hitPos;
+        MistFX.transform.position = hitPos;
         AltBloodFX.transform.position = transform.position;
 
         bloodFactor = Math.Max(0, (maxHealth - health) / maxHealth);
 
         BloodFX.SetVector3("VelocityBias", velocity.normalized * 3);
+        MistFX.SetVector3("VelocityBias", velocity.normalized * 3);
 
         bool splatterPlayer = Math.Abs(transform.position.x - PlayerController.transform.position.x) < 3;
 
@@ -553,6 +556,8 @@ public class ZombieMovement : MonoBehaviour
             {
                 BloodFX.SetFloat("Amount", UnityEngine.Random.Range(2, 8));
                 BloodFX.SendEvent("OnPlay");
+                MistFX.SetFloat("Amount", UnityEngine.Random.Range(16, 32));
+                MistFX.SendEvent("OnPlay");
             }
 
             if (splatterPlayer)
