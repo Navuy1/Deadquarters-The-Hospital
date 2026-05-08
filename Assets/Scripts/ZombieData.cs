@@ -1,9 +1,8 @@
 using UnityEngine;
-
-public class ZombieData
+public class ZombieData 
 {
-    private int ID;
-    private Vector3 position;
-    private bool alive;
-    private float health;
+    public string ID;
+    public Vector3 position;
+    public bool alive;
+    public float health;
 }

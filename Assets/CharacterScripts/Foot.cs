@@ -71,7 +71,7 @@ public class Foot
         if (Mathf.Abs(strength) > 0.1 && k - 0.3f < 0.01 && T - lastStep > soundCooldown && stepSounds.Length > 0)
         {
             lastStep = T;
-            Debug.Log("step");
+            //Debug.Log("step");
             int randomIndex = Random.Range(0, stepSounds.Length);
 
             AudioClip randomSound = stepSounds[randomIndex];

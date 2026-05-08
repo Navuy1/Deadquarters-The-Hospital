@@ -86,8 +86,10 @@ public class ZombieMovement : MonoBehaviour
     [SerializeField] private VisualEffect AltBloodFX;
     [SerializeField] private SpriteRenderer NeckMeat;
     [SerializeField] private HUD HUDObject;
+    [SerializeField] private ZombieHandler ZombieGroup;
 
     public GameSettings gameSettings;
+    public string zombieID;
 
     private IKSolver InnerLeg = new IKSolver(0.5f, 0.5f, false);
     private IKSolver OuterLeg = new IKSolver(0.5f, 0.5f, false);
@@ -489,8 +491,6 @@ public class ZombieMovement : MonoBehaviour
 
         if (stunLength > 0)
         {
-            print("stunned");
-
             float abSpeed = AbdomenSpring.getVelocity().magnitude;
             float chestSpeed = ChestSpring.getVelocity().magnitude;
             AbdomenSpring.push(new Vector3(0, 0, facingLeft ? -abSpeed * 1.5f : abSpeed * 1.5f));
@@ -512,7 +512,7 @@ public class ZombieMovement : MonoBehaviour
         bool comingFromLeft = (dealtFrom.x - transform.position.x) < 0;
 
         bool headshot = !machete && hitPos.y >= HeadPivot.transform.position.y;
-        if (headshot) print("headshot");
+        //if (headshot) print("headshot");
 
         if (comingFromLeft)
         {
@@ -592,6 +592,7 @@ public class ZombieMovement : MonoBehaviour
             alive = false;
             attacking = false;
             died = Time.time;
+            ZombieGroup.ZombieDied(zombieID);
             AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
             soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/burn");
             soundSource1.Play();
@@ -625,5 +626,15 @@ public class ZombieMovement : MonoBehaviour
     public bool IsAlive()
     {
         return alive;
+    }
+
+    public float GetHealth()
+    {
+        return health;
+    }
+
+    public void SetHealth(float health)
+    {
+        this.health = health;
     }
 }

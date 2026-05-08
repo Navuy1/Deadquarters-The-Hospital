@@ -138,6 +138,10 @@ public class CharacterController : MonoBehaviour
     public GameSettings gameSettings;
     public DataManager playerData;
     public SceneHandler sceneHandler;
+
+    private bool changingScene;
+    private float sceneChangeStarted; 
+
     private bool alive = true;
     private float died = 0;
     private float deathLength = 4;
@@ -283,14 +287,10 @@ public class CharacterController : MonoBehaviour
     }
     private void StartWalk(InputAction.CallbackContext context)
     {
-        print("walking");
-        print(context.ReadValue<float>());
         walkDir = context.ReadValue<float>();
     }
     private void EndWalk(InputAction.CallbackContext context)
     {
-        print("stopped walking");
-        print(context.ReadValue<float>());
         walkDir = context.ReadValue<float>();
     }
 
@@ -322,7 +322,6 @@ public class CharacterController : MonoBehaviour
             {
                 if (Time.time - lastShot > shotCooldown && playerData.ammo > 0)
                 {
-                    print("BANG");
                     lastShot = Time.time;
                     MuzzleFlash1.enabled = true;
                     MuzzleFlash2.enabled = true;
@@ -417,7 +416,6 @@ public class CharacterController : MonoBehaviour
     }
     private void ToggleFlashlight(InputAction.CallbackContext context)
     {
-        print("toggle flashlight");
         AudioSource soundSource = CharacterAudioSource.AddComponent<AudioSource>();
         soundSource.clip = Resources.Load<AudioClip>("Sounds/Character/flashlight");
         soundSource.Play();
@@ -902,10 +900,17 @@ public class CharacterController : MonoBehaviour
                 sceneHandler.ChangeScene("Death");
             } else
             {
-                BlackScreen.color = Color.Lerp(BlackScreen.color, new Color(0, 0, 0, 1), (Time.time - died - deathLength / 2) / deathLength * 2);
+                BlackScreen.color = Color.Lerp(BlackScreen.color, Color.black, (Time.time - died - deathLength / 2) / deathLength * 2);
                 Music.volume = Mathf.Lerp(Music.volume, 0, (Time.time - died) / deathLength);
                 lpf.cutoffFrequency = Mathf.Lerp(lpf.cutoffFrequency, 0, (Time.time - died) / deathLength);
             }
+        }
+
+        if (changingScene)
+        {
+            BlackScreen.color = Color.Lerp(BlackScreen.color, Color.black, (Time.time - sceneChangeStarted - 1 / 2) / 1 * 2);
+            Music.volume = Mathf.Lerp(Music.volume, 0, (Time.time - sceneChangeStarted) / 1);
+            lpf.cutoffFrequency = Mathf.Lerp(lpf.cutoffFrequency, 0, (Time.time - died) / 1);
         }
 
         colorAdjustments.colorFilter.value = Color.Lerp(colorAdjustments.colorFilter.value, Color.white, Time.deltaTime * 15);
@@ -1037,14 +1042,15 @@ public class CharacterController : MonoBehaviour
 
         if (beingAttacked && Time.time - incomingAttackInvoked > incomingAttackDelay)
         {
-            if (parrying)
+            /*if (parrying)
             {
                 //MacheteParry();
             }
             else
-            {
+            {*/
+                if (!changingScene)
                 ReceiveAttack(zombieAttacking);
-            }
+            //}
         }
 
         if (swingingMelee && !meleeHit)
@@ -1080,5 +1086,16 @@ public class CharacterController : MonoBehaviour
     {
         bloodTarget = Mathf.Clamp(bloodTarget + amount, 0, 1.25f);
         bloodFactor += amount / 4;
+    }
+
+    public void ChangeScene()
+    {
+        changingScene = true;
+        sceneChangeStarted = Time.time;
+    }
+
+    public void SetCameraPosition(Vector3 cameraPosition)
+    {
+        CamPosSpring.setPosition(cameraPosition);
     }
 }

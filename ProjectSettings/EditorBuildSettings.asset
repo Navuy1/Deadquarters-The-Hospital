@@ -5,18 +5,18 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/TitleMenu.unity
     guid: 0c97d82dac4a1c4498baf29c8b94c732
   - enabled: 1
+    path: Assets/Scenes/Death.unity
+    guid: 93836adec34965d4ab30b32bd37ab8b1
+  - enabled: 1
     path: Assets/Scenes/Levels/HospitalHall1.unity
     guid: 32a6fcf52cea1a1458298a05711e0217
   - enabled: 1
-    path: Assets/Scenes/Death.unity
-    guid: 93836adec34965d4ab30b32bd37ab8b1
+    path: Assets/Scenes/Levels/HospitalRoom1.unity
+    guid: d3bba4f96d296624381ec546bbd247da
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: ade439c604ec04d4a84f34b6f888deb6, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
