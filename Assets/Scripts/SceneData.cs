@@ -1,14 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
-public class SceneData : MonoBehaviour
+
+[CreateAssetMenu(fileName = "SceneData", menuName = "Scriptable Objects/SceneData")]
+[System.Serializable]
+public class SceneData : ScriptableObject
 {
     public string sceneName;
-    public List<ZombieData> zombies = new List<ZombieData>();
+    public List<ZombieData> zombies;
+    public float playerPosition;
     public SceneHandler sceneHandler;
-    void Awake()
-    {
-        DontDestroyOnLoad(gameObject);
-        DontDestroyOnLoad(this);
-        print(zombies.Count);
-    }
 }

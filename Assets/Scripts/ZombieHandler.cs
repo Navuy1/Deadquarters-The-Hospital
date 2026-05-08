@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -7,7 +8,7 @@ public class ZombieHandler : MonoBehaviour
     public SceneData sceneData;
     public List<ZombieData> zombies = new List<ZombieData>();
 
-    void Start()
+    void OnEnable()
     {
         //print(sceneData.zombies.Count);
         if (sceneData.zombies == null || sceneData.zombies.Count == 0)
@@ -20,9 +21,8 @@ public class ZombieHandler : MonoBehaviour
                 data.health = z.GetHealth();
                 data.position = z.transform.position;
                 data.ID = z.zombieID;
-                zombies.Add(data);
+                sceneData.zombies.Add(data);
             }
-            sceneData.zombies = zombies;
         }
         else
         {
@@ -58,6 +58,14 @@ public class ZombieHandler : MonoBehaviour
     public void ZombieDied(string zombieID)
     {
         print("zombie died");
+        foreach (ZombieData d in sceneData.zombies)
+        {
+            if (d.ID.Equals(zombieID))
+            {
+                d.health = 0;
+                d.alive = false;
+            }
+        }
     }
 
     public void SaveToScene()

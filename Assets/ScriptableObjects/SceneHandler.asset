@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a14e1b0ca50f784d9352879f4e93cfd, type: 3}
   m_Name: SceneHandler
   m_EditorClassIdentifier: Assembly-CSharp::SceneHandler
+  lastScene: HospitalRoom1
+  currentScene: HospitalHall1
