@@ -80,8 +80,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.01046586, y: -0.6719266}
-  m_Size: {x: 1.2965655, y: 2.939749}
+  m_Offset: {x: 0, y: -0.6719266}
+  m_Size: {x: 0.6016755, y: 2.939749}
   m_Direction: 0
 --- !u!50 &1139811548774704285
 Rigidbody2D:
@@ -187,9 +187,12 @@ MonoBehaviour:
   PlayerController: {fileID: 0}
   BloodFX: {fileID: 5093272909375896379}
   AltBloodFX: {fileID: 0}
+  MistFX: {fileID: 0}
   NeckMeat: {fileID: 6046477173690620741}
   HUDObject: {fileID: 0}
+  ZombieGroup: {fileID: 0}
   gameSettings: {fileID: 11400000, guid: 540d7b3a41929df46bb61af9a38186b2, type: 2}
+  zombieID: 
 --- !u!1 &450426040881664763
 GameObject:
   m_ObjectHideFlags: 0

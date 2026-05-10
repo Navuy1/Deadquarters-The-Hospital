@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8157e83c456f3d54db27267ce9630d93, type: 3}
   m_Name: PlayerData
   m_EditorClassIdentifier: Assembly-CSharp::DataManager
-  playerHealth: 58.35504
+  playerHealth: 89.71445
   playerMaxHealth: 100
-  ammo: 5
+  ammo: 60
+  scene: HospitalHall1

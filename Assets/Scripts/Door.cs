@@ -41,6 +41,7 @@ public class Door : MonoBehaviour
         if (CanEnter)
         {
             DoorHandler.Enter(Destination);
+            
         }
     }
 

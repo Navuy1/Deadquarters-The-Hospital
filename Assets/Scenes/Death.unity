@@ -361,9 +361,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d3113defd1365940a636d705d3c8476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FadeFromBlack
+  fadeLength: 1
   restartDelay: 10
   sceneHandler: {fileID: 11400000, guid: 2324e921367f3eb40bef982390fdac0f, type: 2}
   playerData: {fileID: 11400000, guid: 00509370f9219854faf294f8f0075c5a, type: 2}
+  blackScreen: {fileID: 177445657}
 --- !u!114 &177445660
 MonoBehaviour:
   m_ObjectHideFlags: 0

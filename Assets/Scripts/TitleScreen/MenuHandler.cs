@@ -47,6 +47,8 @@ public class MenuHandler : MonoBehaviour
     {
         if (Time.time - lastButtonPress > fadeLength && playButtonPressed && !gameLoaded)
         {
+            sceneHandler.lastScene = "HospitalHall1";
+            sceneHandler.currentScene = "HospitalHall1";
             sceneHandler.ChangeScene("HospitalHall1");
             gameLoaded = true;
         }

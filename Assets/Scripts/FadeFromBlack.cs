@@ -19,6 +19,7 @@ public class FadeFromBlack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.time - fadeStart <= fadeLength)
         blackScreen.color = Color.Lerp(new Color (0, 0, 0, 1), new Color(0, 0, 0, 0), (Time.time - fadeStart) / fadeLength);
     }
 }
