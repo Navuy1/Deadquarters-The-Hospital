@@ -1058,6 +1058,8 @@ public class CharacterController : MonoBehaviour
             Vector3 bladeTip = SpriteMachete.transform.position + SpriteMachete.transform.up * (facingLeft ? -1.2f : 1.2f);
             Vector3 bladeBase = Machete.transform.position;
 
+            List<ZombieMovement> zombiesHit = new List<ZombieMovement>();
+
             for (float i = 0; i < 1; i += 0.1f) {
                 Vector3 rayOrigin = Vector3.Lerp(bladeBase, bladeTip, i);
 
@@ -1068,13 +1070,15 @@ public class CharacterController : MonoBehaviour
                     meleeHit = true;
                     ZombieMovement zombie;
                     hit.collider.gameObject.TryGetComponent<ZombieMovement>(out zombie);
-                    if (zombie != null)
+                    if (zombie != null && !zombiesHit.Contains(zombie))
                     {
                         zombie.ReceiveAttack(machetePos, hit.point, Vector3.zero, true);
                         AudioSource soundSource1 = CharacterAudioSource.AddComponent<AudioSource>();
                         soundSource1.clip = Resources.Load<AudioClip>("Sounds/Character/Weapons/Machete/impact1");
                         soundSource1.Play();
                         soundSources.Add(soundSource1);
+                        //zombiesHit.Add(zombie);
+                        //print("hit zombie " + zombiesHit.Count);
                     }
                     break;
                 }
