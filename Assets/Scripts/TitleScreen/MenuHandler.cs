@@ -16,6 +16,11 @@ public class MenuHandler : MonoBehaviour
     private bool gameLoaded = false;
     private float lastButtonPress = 0;
 
+    public Canvas mainMenuCanvas;
+    public Canvas howToPlayCanvas;
+    public Canvas creditsCanvas;
+    public Canvas settingsCanvas;
+
     public void PlayButton()
     {
         lastButtonPress = Time.time;
@@ -25,14 +30,42 @@ public class MenuHandler : MonoBehaviour
     }
     public void SettingsButton()
     {
-
+        lastButtonPress = Time.time;
+        mainMenuCanvas.enabled = false;
+        settingsCanvas.enabled = true;
+    }
+    public void BackFromSettings()
+    {
+        lastButtonPress = Time.time;
+        settingsCanvas.enabled = false;
+        mainMenuCanvas.enabled = true;
+        
     }
     public void CreditsButton()
     {
+        lastButtonPress = Time.time;
+        mainMenuCanvas.enabled = false;
+        creditsCanvas.enabled = true;
+    }
 
+    public void BackFromCredits()
+    {
+        lastButtonPress = Time.time;
+        creditsCanvas.enabled = false;
+        mainMenuCanvas.enabled = true;
     }
     public void HelpButton()
     {
+        lastButtonPress = Time.time;
+        mainMenuCanvas.enabled = false;
+        howToPlayCanvas.enabled = true;
+    }
+
+    public void BackFromHelp()
+    {
+        lastButtonPress = Time.time;
+        howToPlayCanvas.enabled = false;
+        mainMenuCanvas.enabled = true;
 
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
