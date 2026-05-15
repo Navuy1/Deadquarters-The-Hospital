@@ -27,6 +27,9 @@ public class MenuHandler : MonoBehaviour
         playButtonPressed = true;
         playerData.ammo = 0;
         playerData.playerHealth = playerData.playerMaxHealth;
+        Persistent.persistentZombies.Clear();
+        Persistent.persistentItems.Clear();
+        Persistent.globalData.Clear();
     }
     public void SettingsButton()
     {
