@@ -283,8 +283,16 @@ public class CharacterController : MonoBehaviour
         controls.Player.ReadyMelee.started += ctx => ReadyMelee(ctx);
         controls.Player.ReadyMelee.canceled += ctx => ReadyGun(ctx);
 
+        controls.Player.Escape.started += ctx => EscapeToMenu(ctx);
+
         //controls.Player.TestHurt.started += ctx => TestHurt(ctx);
     }
+
+    private void EscapeToMenu(InputAction.CallbackContext context)
+    {
+        sceneHandler.ChangeScene("TitleMenu");
+    }
+
     private void StartWalk(InputAction.CallbackContext context)
     {
         walkDir = context.ReadValue<float>();
